@@ -1,0 +1,291 @@
+ The network layer. So now that we have an understanding as to what the OSI model is, we're
+ going to be exploring the network layer, and then the next video will be exploring the
+ transport layer. These are arguably the most important layers of the OSI model that you
+ need to understand if you are going to again operate efficiently within a network, and again,
+ I'm relating this specifically to, you know, the process of performing both scanning,
+ host discovery, et cetera. So this is something that's very important for you to understand
+ and you'll see why. So to kick things off the network layer, only a three, as it's known
+ as sometimes, of the OSI model is responsible for logical addressing routing and forwarding
+ data packets between devices across different networks. And his primary goal is to determine
+ the optimal path for data to travel from the source to the destination, even if the
+ devices are on the separate network. So the network layer really facilitates transfer
+ between a single network, but also other networks or more than one network. And that's
+ why the network layer pretty much facilitates what you today call the internet, because when
+ you talk about the internet, what you're essentially doing or what the network layer is facilitating
+ is allowing you within your own home network or your office to communicate with other networks
+ across the world. And that is all facilitated through intermediary networks. So when you,
+ for example, make a request for a web page, it goes through your ISP, your ISP, then redirects
+ that traffic to the actual location of the data center where that service is being hosted.
+ And the network layer pretty much facilitates that communication to ensure that the destination
+ or the destination of the packet or the packet is delivered to the correct destination.
+ And likewise, if you just reverse that process when the server or a particular system across
+ the world is communicating with you, that you receive or your computer receives that communication.
+ I shouldn't say your computer should say your IP address receives that communication.
+ So there's multiple layers of abstraction when you're talking about the internet or your
+ larger networks. But that's its primary goal. So the network layer abstracts the underlying
+ physical network, allowing for the creation of a more cohesive internet work. And this
+ will make sense when we take a look at the protocol. So several key protocols operate
+ at the network layer, or layer three of the OSI model. And here are some of the most prominent
+ ones that you are, you probably are aware of. We obviously have the IP or internet protocol.
+ The internet protocol is broken down into two versions. You have IPv4 and IPv6, IPv4 is
+ still the predominant version of the protocol being used. So it essentially employs 32-bit addresses
+ and provides the foundation for communication on the internet. With IPv6, it just has a
+ higher range in terms of the length of addresses. So IPv6 utilizes 128-bit addresses, and it
+ was developed to address the limitations of IPv4 addresses or address lengths, if you will.
+ So IPv6 offers an exponentially larger address space to allow for more devices to communicate.
+ You then have the ICMP protocol, which stands for internet-controlled message protocol.
+ This is typically used for error reporting and diagnostics. It's very important, because
+ again, it's really, you will find ourselves using it for when we will be exploring host
+ discovery. But ICMP messages include ping, which comprise generally of the ICMP echo request
+ and echo replies, as well as other functionality around network functionality and diagnostics
+ like trace routes and various other messages. So it's a separate protocol from IP, but it's
+ typically used to, again, diagnose a network or perform something like a trace route,
+ see if host are alive, stuff like that. So speaking now about the IP protocol or IP as
+ I'll call it, IP or the internet protocol is a central protocol in the suite of
+ protocols that form the foundation of the internet. It operates at the network layer, which as
+ we know is a layer three of the OSI model and is responsible for the logical addressing routing
+ and fragmentation and reassembly of data packets. IP enables communication between devices on
+ different networks by providing a standardized way to identify and locate hosts. So speaking
+ specifically about the different versions, we've already gone through them, but an example
+ you may already be familiar with IP and IPv4. IPv4 addresses are represented as four sets
+ of octets separated by dots and I'll explain what octets are if you're not familiar with
+ the data conversion, but a standard IPv4 address looks like this, you know, 192, 168.0.1.
+ And IPv4 provides a finite address space, which is led to the adoption of IPv6 to address
+ the exhaustion of available IPv4 addresses. So in the case of IPv6, as we as I've already
+ explained, it was developed to overcome the limitations of IPv4 and provides a significantly
+ larger address space using 128-bit addresses. And the addresses are represented in hexadecimal
+ notation. So this is an example of what an IPv6 address looks like. Speaking specifically
+ about IP functionality or more specifically IPv4 functionality, we obviously have functionality
+ like logical addressing. So I'm referring to what it's used for or how it works. So in
+ the case of logical addressing, IP addresses serve as the logical addresses assigned to
+ network interfaces. And these addresses uniquely identify each device or network starting
+ from a small single network to larger interconnected networks or the internet as it were. One thing
+ to note is that IP addresses are hierarchical and structured based on network classes or subnets
+ and cider notation. Cider essentially stands for classless interdomain routing. And I'll
+ explain that once we get to that point. And then of course, referring to the packet structure,
+ which we talked a little bit about in the previous video, IP organizes data into packets for
+ transmission across networks. Each packet consists of a header and a payload. The header contains
+ essential information, including the source and destination IP address, the version number,
+ the time to live and the protocol type. Okay. We then have fragmentation and reassembly. So IP
+ allows for the fragmentation of large packets in the event that, you know, you never want to send
+ all data within a single packet. You typically want to fragment it. So for efficient communication,
+ IP allows for the fragmentation of large packets into smaller fragments when traversing networks through
+ the varying maximum transmission unit, also known as M.T.U. The receiving host reassembles these
+ fragments to reconstruct the original packet. As for the IP addressing types, IP addresses can be
+ classified into three types. You have Unicast, which is one-to-one communication. You then have
+ broadcast that is one-to-all communication within a subnet and multi-cast, which is one-to-many
+ communication to a selected group of devices. And then of course, you have subnetting. So subnetting
+ is a technique that divides a large IP network into smaller, more manageable subnetworks and it
+ enhances network efficiency and security. So, you know, some of you may have experience with subnets.
+ It just allows you to take a big network. So let's say a network with an IP range of 168.1.0,
+ 4/24 and divide it into small networks. So you can segment functionality of a network
+ into, you know, their own small networks or subnets. And you can separate them logically speaking.
+ And it makes for a much more organized way of, again, segmenting a network based on whatever parameters
+ you see fit. And an example of that is a DMZ network or an internal network where DMZ stands for
+ demilitarized only typically see this with organizations where you have a large network and is then
+ divided into an internal network and a DMZ network where the DMZ network is exposed to the internet.
+ And the internal network is used for the workstations within the actual organization. So they can
+ communicate with, they can communicate via the internet externally. But again, there's no internal
+ connections coming in. All those systems aren't exposed to the internet. So if you, you know, try to
+ access the IP address or communicate with it, you wouldn't be able to. But the host within the DMZ
+ network can be accessed. So, you know, DMZ networks are typically set up for, they're typically set up
+ to host web servers or any business critical applications that need to be accessed over the internet.
+ That's an example of how subnetting is utilized. You then of course have ICMP, which is a protocol
+ that works very closely with IP. So ICMP is closely associated with IP and it is used for error
+ reporting and diagnostics and common ICMP messages include the echo request and echo reply,
+ which are used in the ping utility, which is used for host discovery to see if a host is actually
+ active on a network or online. You then have another protocol, which again works very closely
+ with IP and that is DHCP. You may find or you may be familiar with this protocol via your router.
+ So DHCP, which stands for the Dynamicals configuration protocol, is often used in conjunction with
+ IP to dynamically assign IP addresses to devices on a network, simplifying the process of network
+ configuration. So the DHCP protocol is really just used for that and you may be thinking,
+ what exactly does DHCP do when you refer to it as, you know, dynamically assigning IP addresses.
+ Well, in the past, before DHCP, when you plugged in your ethernet cable into your computer or laptop,
+ you actually had to specify an IP address that you wanted to use and if that IP address was already
+ being used, the network would not work. So IP address, the IP address assignment was manual,
+ so the network administrator or system administrator had to come to your computer,
+ configure it to use a particular IP and then it would work. So with DHCP, what that means is that
+ it essentially ensures that, you know, when you connect to a network, a good example of this
+ is Wi-Fi networks in your phone. If DHCP is enabled on your router, when you connect or Wi-Fi
+ network, it automatically assigns a free IP address to that device and you can then configure DHCP
+ to say renew the IP address after a certain amount of time, so on and so forth. So that doesn't mean
+ that modern networks don't have the ability to bind specific devices to IP address and have them
+ static, but again, it was just created really for Wi-Fi networks and to again make it easy or make
+ the assignment of local IP addresses, you know, much more easy or simplified. So that brings us now
+ to the actual inner workings of IP, specifically, you know, the IP packets and when we talk about IP
+ packets, the payload is not really important. What we want to explore or what you need to understand
+ is the actual header. So if you remember the previous video, we talked about packets having
+ the header and the payload. So we're not referring to an IP packet and what is contained within the
+ header, you know, off an IP packet. Now one thing to note is that a TCP packet will also contain
+ an encapsulated IP packet because TCP works on IP or requires IP to function. So that process
+ is called encapsulation where within, if you intercept traffic within Y-Shockers will do in a couple
+ of minutes within this video, you'll see that you'll have the entire OSI model with all the layers
+ and you'll see each of those layer protocol packets encapsulated and you'll essentially see how
+ that all plays together. So the IP protocol defines many different fields in the packet header
+ and these fields contain binary values that the IPv4 services reference as they forward packets
+ across the network. Some important ones included within the IP header is the IP source address which
+ just contains the source, the IP address of the source or where this packet is coming from.
+ Likewise, the destination, the actual IP destination address that contains the destination of this
+ packet, you then have the TTL or time to live, which is an 8-bit value that indicates the remaining
+ life of the packet. You then have other fields like the type of service, which is TOS. The type of
+ service field contains an 8-bit binary value that is used to determine the priority of each packet.
+ So that's used for flow control and then of course the protocol, the 8-bit value, this particular 8-bit
+ field or value contains or indicates the data payload type and the packet that it is carrying in
+ terms of encapsulation. So you typically see reference in the case of IP to
+ maybe TCP, SSH, stuff like that, referencing the layer above which is the transport layer or the
+ transport layer specific packets. So these are some of the common ones that you need to understand.
+ So diving deeper into them, we're not going to go through all of them but we'll actually be
+ exploring it in quite a lot of detail. So within an IPv4 header, you'll have the following fields.
+ As I said, you'll have the version field which indicates the version of the IP protocol being used.
+ In the event IPv4 is being used, the value will be set to 4. Likewise, IPv6 will be set to 6.
+ You then have the type of service which I've gone through and then the header length,
+ this is very important and it usually is immediately after the actual version field,
+ together they make 8 bits which is 1 byte. So the version and header length are pretty much together.
+ So the header length field specifies the length of the IPv4 header in 32-bit words. So the minimum
+ value is 5, indicating a 20 byte header and the maximum is 15, indicating a 60 byte header.
+ And if we just proceed to some of the more important ones like the total length field,
+ so this represents the total size of the IP packet including both the header and the payload data.
+ The maximum size for each packet is 6535 bytes. If it's larger than that, then it's usually
+ fragmented into smaller pieces. You then have identification or the identification field which is used
+ for reassembling the fragmented packets. Each fragment of a packet is assigned at the same
+ identification value and then you have flags. So the flags field which is 3 bits includes 3
+ flags related to packet fragmentation and when packet fragmentation is being performed. So you have
+ reserved which is bit 0. That's always set to 0. You then have don't fragment which is df.
+ That's bit 1. If set to 1, it indicates that the packet should not be fragmented and then you have
+ more fragments which is mf. That's bit 2. If it's set to 1, it indicates that more fragments follow
+ in a fragmented packet and I'll explain all of these ties together with the diagram here.
+ We then have some other IPv4 header fields. So the TTL, our time to live which is usually
+ has an allocation of 8 bits. So that represents the maximum number of hops or routers a packet can
+ traverse before being discarded and it essentially is used to specify the time to live of a packet and
+ ensures that it's just there to ensure quality control in terms of the actual networking and
+ it is usually
+ decrymented by one at each hop. You then have the protocol which is 8 bits. So this identifies the
+ higher layer protocol that will receive the packet after IP processing.
+ So common values include 6 for TCP, 17 for UDP and 1 for ICMP and then of course you have the source
+ and you have the source and destination IP address fields which both individually get 32 bits.
+ So again they just specify the IPv4 source and destination address and very simple to understand.
+ So putting this into a more structured format, we can see
+ using this diagram taken from Wikipedia exactly what I've
+ said. So this is the IPv4 header format and these are the all the fields
+ contained within an IPv4 header. So you obviously have and by the way these are your bits right
+ over here and at the top. You have your octet which is bytes so 4 bytes
+ and in terms of bits you can see this is 8 bits
+ which represents 1 byte. So the first of
+ all bits represent the version, the IP version so that's where you'd see 4.
+ The other one is IHL which I actually highlight
+ here in the table so that's the header length.
+ And that follows immediately after the version and then you have the total length which I highlighted
+ the flags, the identification time to live what ETL, the protocol and the source and destination IP
+ address and if we just move a little bit further you can see that the first 4 bits I did identify
+ the IP version and they either use to represent 4 or 6 depending on the version of IP being used.
+ The 32 bits or 4 bytes starting at the position 96 are allocated for the specification of the
+ source address and the following 4 bytes or the actual bytes after that represent the destination
+ address which we get at 128. Now talking about IPv4 addresses specifically an IPv4 address consists
+ of 4 bytes or octets as it were a byte consists of 8 bits. So when we talk about these 8 bits here
+ and again remember when we're dealing with binary we start from 0 so 0 to 7 is 8 or 8 bits that
+ represents 1 byte and again with bytes we or binaries and said we start with 0 so that 0 represents
+ the first byte second third and fourth so very very simple to understand so the key thing is that
+ the IPv4 address consists of 4 bytes or octets and a byte consists of 8 bits so a dot delimits every
+ octet in the address so the first octet second third and fourth so something very important to
+ understand now when speaking about IPv4 we usually have a few important things that you need to consider
+ that are very important in you know for a play thorough of use cases or scenarios but generally
+ speaking whenever you see you know the following reserved addresses or whenever you see the following
+ addresses just know that they have been reserved for specific functionality so 0.0.0.0 to the
+ mask 255 to 55 to 55 just that just represents this network or the network that you're connected to
+ as you already know famously 127.0.0.1 represents the local host or your computer on the local network
+ and then you have 19 to 16800 which is reserved for private networks typically and you can find
+ more details about the special use of IPv4 addresses in the RFC RFC 5735 specification so with that
+ being said you may be you know quite confused that all of the information I've just thrown at you so
+ the best way to to understand or to contextualize everything we've gone through with regards to the
+ the actual network layer and specifically talking about IP or the internet protocol the best way to
+ contextualize it is to use to make the use of a practical example so in this case there's no lab
+ associated with this video you can pretty much run this on your own calendar next system in my case
+ I'll be using my own calendar next system on my own local network and we'll just be utilizing
+ Wireshark to see you know to pretty much understand what's going on with that being said let me
+ switch over on to my own calendar next virtual machine and we can again hopefully understand what's
+ going on at a much better level so I'll see you there all right so I'm back on my calendar next
+ system and again you can install Wireshark it should come pre-installed with calendar next
+ Wireshark is a traffic analyzer that allows you to intercept to capture a you know or rather
+ intercept and analyze network traffic so I'll just start it up here and I'm just going to capture
+ a network from my interface Ethernet 0 my Ethernet network as it were right over here okay so on my
+ network you can see from this host specifically that we can't really see any traffic so what I need
+ to do is start generating some traffic so you can see we have some random SSDP traffic so that's
+ the protocol here we also have a few other protocols like ARP and you know we can click on any of
+ these right now but I'm just going to stop this just for a second and I'm going to open up my browser
+ right over here we have Firefox and what I'm going to do is I'm not going to start a new capture
+ continue without saving I'm just going to refresh my Google.com page here and you can see we got
+ quite a few or quite a bit of traffic and again you can try this out for yourself so what I'm
+ going to do now is I'm just going to drag these pains here and I'm going to zoom in so you can see
+ what I'm pointing out so I'm going to stop the capture and let's go to the very top here and
+ let's see where we have the first TCP packet being sent so you can see the protocol column that
+ is specified here now you don't need to understand TCP at this point in time this will all make sense
+ to begin with Wireshark already displays the source and destination address as well as the time
+ and the actual packet number but right over here what we're looking for is if we take a look at our
+ TCP packets right over here let's see if we can just click on one like this one here so
+ in the second pane below the actual packet browser you'll actually see your OSI model displayed
+ from layer one at the top where you have your data link there and this is where you have your
+ Ethernet frames so 66 bytes on wire and you can click or click on a drop down and you can see that
+ the encapsulation type is Ethernet so you can see exactly how the communication was handled when I
+ tried to open up google.com right from the my browser or the TCP protocol all the way to the to
+ the actual data link layer sorry the physical layer and then you know moving up to the data
+ link layer the network layer transportation layer so on and so forth so in this case we start
+ from physical right over here and you can then see your data link layer this is where we have ethernet
+ here so on ethernet the identification of systems is handled using the network interfaces or your
+ computers network interface cards mac address so we're not dealing with IP yet so you can see it's
+ referring to this this particular tp link router is referring to the mac address but we're really
+ concerned with the network layer protocol which is IP here so this is the IP packet encapsulated
+ within the communication so right over here you can see that within the IP packet within the
+ the actual header we have the version field which is always first this represents the first four
+ bytes and you can see that the version is set to four which means IPv4 is being used here and then
+ you have the header length which is set to 20 bytes right over here and then you have your
+ differentiated services field you have your identification field of the flags if you remember
+ that we just went through in the slides so we can see that reserve bit is not set the don't fragment
+ bit is set which means this is not fragmented or more fragments is not set and then the total time
+ to live is highlighted here and at the bottom pane you can actually see the the hex representation
+ in bytes or in bits so you can show the bytes is hexadecimal and essentially see you know
+ the actual conversion into hex and likewise into binary if you want you can see the protocol
+ specified is TCP so within the IP packet the layer above it which is the transport layer the
+ protocol if that communication is being performed and remember that is the case because we just opened
+ up a website as we know HTTP operates on the TCP layer the TCP sorry operates on the TCP protocol
+ or on the transport layer and the transport layer protocol TCP operates on the network layer protocol
+ IP so you can see all of this encapsulation just within Y-Shock so that is specified essentially
+ saying that okay this is a TCP packet referring to the actual TCP packet here and then of course you
+ have other pieces of metadata like the source address and the destination address and this is
+ arguably one of the most important aspects of the of the actual network layer so you can see the source
+ address is my local IP on my local network which is 192168.2.134 and the destination address
+ presumably in this case is the IP address of Google's web server depending on my geolocation
+ and then with TCP this is now where you have the source and destination port which will actually
+ be covering in the next video but this is where we have the TCP header flags now set and you can
+ then start to see for you as I said the TCP header flags the fields the options are so on and so forth
+ and pretty much you know you can see the header here and of course the data contained within each
+ of these packets so now that the data is represented right over here you can also it's currently being
+ displayed in ASCII format but you can change it to EBC DIC in ASCII format that's much more readable so
+ our primary focus is the IP or the the network layer here and I just wanted to show you that you can
+ see how this works or the OSI model really gives you a better way of understanding what's going on
+ not just for network analysis but also on a network so the bottom line is every packet that is
+ intercepted with wireshark will have encapsulated packets for each layer for each protocol if that
+ makes sense so at the physical layer we have the ethernet frames so frame 66 you can see 66 bytes
+ captured on the interface ethernet 0 the encapsulation type is ethernet and you can start to see all the
+ fields are relative to that particular layer you then have the data link layer here where you have
+ the ethernet specific communication and mac address here to specify the source and destination
+ and then that contains the type of ip sorry the type of packet above it so you know the layer above it
+ so you know if we say this is layer 1 layer 2 layer 2 this packet here is telling the it's telling
+ the computer that only a 3 expect a packet of type ipv4 and indeed only a 3 we can see it's ipv4
+ 4 and the layer 3 packet tells the computer that are on the next layer using the protocol field
+ the next type of packet to expect is TCP and indeed we see it layer 4 we have the TCP packet right
+ over here which has all of its relative fields or the source and destination ports all and so
+ forth so hopefully this practical demo give you a better understanding of the network layer and
+ likewise we'll pretty much be again taking a look at the same in the next video and we'll be
+ exploring the transport layer specifically taking a look at protocols like TCP and UDP because
+ that's really what we're going to be dealing with when we're talking about ports scanning most of the
+ open ports or the ports on a particular system will either VTCP or UDP more predominantly or more
+ popular more commonly they will be TCP ports so at this point you're starting to understand
+ everything clicks together and what all of this abstraction means and looks like especially when
+ you flies something like YShock so that concludes the practical demo section of this video
+ all right so now that we've taken a look after the network layer we're now going to turn our
+ attention to the transport layer and that in the next video we'll be wrapping up the networking
+ fundamental section of the course as I don't want to spend again I don't attend this course into
+ a networking course but hopefully this is now starting to clarify a lot of the questions you may
+ have had from the theoretical sections or the theoretical sections of these videos within the
+ actual networking fundamental section and maybe even some of the old questions you've been having
+ but weren't able to understand or explain so with that being said I'll be seeing you in the next video.

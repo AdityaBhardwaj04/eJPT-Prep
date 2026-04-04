@@ -1,0 +1,172 @@
+ All right, so now that we've taken a look at the fundamentals of networking specifically,
+ the network and transport layer and the protocols, the primary protocols that operate within
+ those layers, we can now start to put into action what we've learnt.
+ So in this section, we're going to be exploring the process of host discovery.
+ Now as part of host discovery, or rather I should say host discovery fits into a larger process
+ or system that we're going to be exploring to begin with and that is network mapping.
+ All right, so within network mapping, we have a plethora of techniques or tasks that
+ are performed, one of which is host discovery, but it's very important that you understand
+ what network mapping is all about specifically with regards to active information gathering.
+ So to begin with, what is network mapping?
+ Well, the best way to understand it is to look at it historically, specifically when you're
+ talking about information gathering in general during a pen test.
+ So after collecting information about a target organization during the passive information
+ gathering stage, a penetration test that typically moves on to active information gathering,
+ which involves discovering hosts on the network, performing port scanning, enumeration,
+ so on and so forth.
+ Now as you know, every host or every system that is connected to the internet or a private
+ network must have a unique IP address that uniquely identifies it on set network.
+ Now, I do know, and I think this is something I told you in a previous video.
+ In certain cases, IP addresses could be dynamic or they could be static.
+ What that means is that when in the case of dynamic IP address assignment on certain networks
+ even for computers or laptops, you know, utilizing Ethernet, you may be randomly assigned
+ an IP address on the network based on how the network is configured.
+ Now, the main objective is not really going to be about, again, mapping particular computers
+ or their Mac addresses to the IPs.
+ We're really taking a look at or focusing on the process of identifying all hosts on a network
+ that are currently online or currently active.
+ So how does a penetration test determine what hosts within an in-scope network are online?
+ How do they determine what ports are open on the active hosts?
+ And what operating systems are running on these active hosts?
+ Well, the answer to that is network mapping.
+ So as I said, network mapping encapsulates a lot of active information gathering techniques
+ that are specific to, you know, working within a network regardless as to whether the
+ network is external or accessible via the internet or whether you're performing an internal
+ network pen test.
+ So network mapping in the context of penetration testing refers to the process of discovering
+ and identifying devices hosts and network infrastructure elements within a target network.
+ So pen test is utilized network mapping as a crucial initial step to gather information
+ about the network's layout, understand its architecture and identify potential entry points
+ for further exploitation.
+ The primary objective here is if we take an example where you're a pen tester, let's say
+ you work for a company and a company says that, you know, you're supposed to target a
+ particular in-scope domain or IP range.
+ Well, that's the network, right?
+ Now, if it's a black box pen test, you're typically not going to be told anything about
+ the network with regards to how many systems are within that network or subnet, whether
+ there is a domain controller, is it a Windows network, is it primarily used by employees,
+ is it at DMZ?
+ And so you're really starting off blind.
+ You have the IP address range or maybe a set of IPs, but you really don't know what you're
+ dealing with.
+ So your first order of business is to try and map out what hosts are online within that
+ IP range and secondly, try and build out even a very basic network topology as to what
+ you're dealing with.
+ So why map a network?
+ And again, this is an example that I'll be using.
+ So let's say a company asks you or your company to perform a pen test and the following
+ address block is considered in scope.
+ So I've just used a random IP address range or block and that is 200.200.0.0.4/16.
+ That's the side annotation there, which essentially specifies or it essentially tells you the size
+ of the network with regard to how many IP addresses can be assigned.
+ So a 16-bit long net mask means the network could contain up to 206 or 6536 hosts with
+ IP addresses in the 200.200.0.0 to 200.255.255 range.
+ So the first job for the penetration tester will involve determining which of these or which
+ of the 65536 IP addresses are assigned to a host and which of those hosts is or are
+ online or active.
+ And using this particular diagram, you can see that when you start out with the pen test,
+ you need to map out the network into something more useful.
+ And in this example, the pen test is connecting to a remote network via the internet to this
+ target network.
+ Typically, during a pen test, you do this with a VPN, right?
+ And so you're not told anything about the network how many systems are online.
+ You're just given an IP range or an IP block and told we want you to perform a test on
+ any systems within that range.
+ So in this example, we do not know anything about the target network.
+ The objective of network mapping is to develop a picture of the network architecture and the
+ systems that make up the network as a whole and try and understand as best as possible how
+ exactly things are set up.
+ And the reason that is important is because firstly, you have an understanding as to maybe
+ the purpose of the network.
+ So if you see that it's an active directory environment, then you know that it's been used
+ for certain activities, it's at DMZ, so on and so forth.
+ So ideally, this is what you should end up with after performing network mapping.
+ You should have an idea as to how many systems are within the network.
+ Secondly, you should know their IP addresses, the ports that are open on these hosts, what
+ services are running on them, what operating systems are running on these hosts, et cetera.
+ So by the end of the network mapping process as a whole, which again, as I said, encapsulates
+ host discovery, port scanning, OS detection, stuff, and all of that, by the end of that process,
+ you should have a clear picture or even a topology as to what the target network looks like.
+ So network mapping allows us to get a better understanding of what we're dealing with in
+ terms of how many systems exist within their network and their potential functional role.
+ So your primary objective is to identify when performing host discovery, your primary objective
+ is to identify the network IP mask and discover active hosts on the network and their corresponding
+ IP addresses, which is what we're starting off with this, that's what we're going to be
+ starting off with in this particular section.
+ So what are the objectives of network mapping?
+ Well, obviously, firstly, we have the discovery of live hosts, so identifying active devices
+ and hosts on the network, this involves determining the IP addresses that are currently in use.
+ Secondly, identification of open ports and services, which involves determining which
+ ports are open on the discovered hosts and identifying the services running on these
+ ports.
+ This information helps spend us understand the attack surface and potential vulnerabilities.
+ So all of this is feeding into the vulnerability assessment or exploitation phase of the
+ pen test.
+ Thirdly, network topology mapping.
+ So creating a map or diagram of the network topology, including routers, switches, firewalls,
+ and any other network infrastructure elements, understanding the layout of the network assists
+ in planning further penetration testing activities.
+ Obviously, you have operating system fingerprinting or detection.
+ So determining the operating systems running on the discovered hosts, knowing the operating
+ system helps spend test, tailor their attack strategies to target vulnerabilities specific
+ to that OS.
+ So again, for example, if you're performing a black box pen test and you discover that
+ the target network is a Windows environment, or let's say an active directory domain,
+ then you can start focusing your attention on Windows specific attacks or active directory
+ specific attacks.
+ Likewise, the same for a Linux environment, right, or a network that has quite a few Linux
+ servers.
+ You then have service version detection, which involves identifying the specific versions
+ of services that are running on open ports.
+ This information is crucial for pinpointing vulnerabilities associated with particular service
+ versions.
+ So again, feeds into vulnerability assessment and exploitation.
+ Another objective is identifying filtering and security measures.
+ This is very important.
+ So discovering firewalls, intrusion prevention systems, and any other security measures
+ in place.
+ This helps spend testers understand the network's defenses and again helps them plan their
+ approach accordingly.
+ So again, if you know that there is an intrusion detection system, then you may want to slow
+ down the scan and stuff like that.
+ So now that we have an understanding as to what network mapping is all about, let's take
+ a look at the tool that we'll be using to perform network mapping.
+ In that case, or in this case, the tool, as you know, is called NMAP, which literally stands
+ for network mappers.
+ So NMAP or network mapper is an open source network scanning tool that is used for discovering
+ hosts and services on computer networks, finding open ports, and identifying potential
+ vulnerabilities.
+ It is a powerful and versatile tool that has become a standard in the toolkit for security
+ professionals, network administrators, and of course penetration testers.
+ NMAP offers a range of features and functionalities that make it a valuable tool in various network
+ security contexts.
+ So obviously, I'm focusing on the core functionality, more of which will build upon as we progress in
+ this course.
+ But the primary functionality of NMAP specifically in relation to pen testing revolves around
+ one host discovery.
+ So NMAP can identify a live host on a network using techniques like ICMP echo requests,
+ ARP requests, which is the address resolution protocol, or TCP or UDP probes.
+ So you have a lot of flexibility there with regards to what protocols you can use to
+ perform host discovery, which will be exploring.
+ You then have port scanning functionality, arguably one of the best port scanning, you
+ know, functionality is out there.
+ So it can perform various types of port scans to discover open ports on target hosts, again,
+ across different operating systems and different types of devices and configurations.
+ You then have service version, service version detection.
+ So NMAP can determine the versions of services running on open ports.
+ This information obviously helps in understanding the software stack and potential vulnerabilities
+ associated with specific versions.
+ We then have operating system fingerprinting.
+ So NMAP can attempt to identify the operating systems of a target host, or of target hosts
+ multiple based on the characteristics observed during the scanning process.
+ So one way NMAP does this is by taking a look at the open ports, is it running SMB net
+ BIOS?
+ If that's the case, then, you know, NMAP can tell that yeah, that's probably a window system,
+ but it goes even further.
+ And that's something that we'll be exploring when we get to that particular point in
+ the course.
+ So now that you have an understanding of the network mapping process and what we'll be exploring,
+ you know, as we progress now from this point in this course, we can now turn our attention
+ to host discovery with NMAP.
+ With that being said, that's going to be it for this video, and I'll be seeing you in
+ the next video.

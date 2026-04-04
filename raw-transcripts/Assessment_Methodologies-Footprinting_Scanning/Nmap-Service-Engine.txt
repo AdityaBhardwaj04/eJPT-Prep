@@ -1,0 +1,287 @@
+ The end map scripting engine. In this video we're going to be taking a look at how to
+ utilize the end map scripting engine and more specifically end map scripts to increase
+ or augment the type and amount of information we can get specifically with regards to service
+ version detection as well as operating system detection. So we're sort of continuing from
+ where we left off in the previous video and our primary objective is to firstly understand
+ at the fundamental level what the end map scripting engine is all about, what it's used
+ for. And in this particular case we're not really taking a deep dive into it because
+ we'll be exploring the end map scripting engine in detail and how it can be used for
+ enumeration in the enumeration course which comes immediately after this course. So the
+ objective here is going to be, is going to revolve around firstly understanding what
+ it's all about, how to use it, taking a look at the default end map scripts or the prepackaged
+ end map scripts that you get with any install of enmap and then applying the end map scripting
+ engine to our current use case all in this particular case, the lab environment we were
+ using in the previous video. So we're going to be utilizing that same lab environment and
+ we're just going to be picking up from where we left off. So what I'm going to do now is
+ start up the lab environment and I'll see you there. All right, so I'm back within the lab
+ environment and as you already know you'll be provided with a terminal interface and
+ we're just going to check the IP address associated with the interface ethernet one. So
+ in your case it might be different and we're just going to go through the same process
+ of host discovery, port scanning, service detection, operating system detection and then
+ we'll talk a little bit about the enmap scripting engine and let's see what we can do with
+ the enmap scripting engine. So I'm just going to copy that there and I will say we want
+ to perform a ping scan and we're going to perform it on the subnet. So 0.04/24. Remember
+ to change the IP at the end to a 0 to signify that you want to scan the entire range and as
+ you can see we have target one here and this is the IP for target one. So I'll just copy
+ that there and we're now going to perform a synth scan and let's also perform a service
+ version detection scan and why not we can perform an operating system detection scan as well
+ as we'll also perform a port scan on all the entire TCP port range which is 65,535 ports
+ and then we'll use the timing template to speed up the scan and I'll paste in the target
+ IP there and we can now hit enter and I'll just wait for this to complete. All right so
+ the scan is complete and we have pretty much picked up from where we left off in the
+ previous video where we were able to identify the services and the service versions of each
+ of the services running on the open ports which are quite unusual but that was the objective
+ of the lab to show you that you should never disregard you know the entire TCP port range
+ and just focus on a thousand or a hundred of the most commonly used ports. It's extremely
+ important that you are as comprehensive as possible when performing port scanning. With
+ that being said the one bit of information we weren't able to conclusively identify in
+ the previous video was the operating system or the distribution of the host or the target
+ system here and that's where the end map scripting engine comes into play. So that begs
+ the question firstly what is the end map scripting engine? Well the end map scripting engine
+ also known as NSE is a very powerful feature of the end map tool or utility and essentially
+ allows users to write and share scripts to automate a wide variety of tasks. So it is
+ essentially created to facilitate the automation of different types of tasks. Now you may be
+ asking yourself what type of tasks was it used to automate? Well it was what type of task
+ was it created automate? It was created to automate and facilitate the automation of tasks
+ like port scanning, service version detection, vulnerability scanning, exploitation, brute
+ forcing, etc. Now given the fact that it has been around for a while, end map comes with
+ a huge library of already created scripts that have been created by the community because
+ end map is open source and a lot or all of these scripts that have been approved and verified
+ as safe to use and authentic can be found with every install of end map on Linux under
+ the user share end map scripts directly like so. So these are all of the end map scripts.
+ Now end map scripts in terms of their format and structure are very easy to understand.
+ End map scripts have the extension.nse and are programmed or can be developed in the
+ lower programming or scripting language. And based on the current set or collection of
+ end map scripts that come prepackaged with end map, you can see that there's quite a
+ lot of scripts that are again specific to a particular service. For example, my SQL,
+ we also have, you know, there's a ton of scripts here that we can use and you can easily, you
+ know, try and find scripts that are relevant to you by using the grip command. So for example,
+ if I wanted to search for HTTP specific scripts, so scripts relevant to a web server, I can
+ pipe the output of the LS command and then use something like grip and I'll just specify
+ my expression here as HTTP and just hit enter. And now it will limit the results to just
+ HTTP specific scripts. And as you can see, there's quite a lot of them that do different things.
+ So for example, let me show you one that's very, very useful here. Let's see if I can find
+ it HTTP enum. This just performs basic HTTP enumeration on the web server like the website title,
+ the web server banner, if it is again publicly displayed or exposed, so on and so forth.
+ Now, the important thing to note is that end map scripts are organized into categories. The
+ categories are or an example, examples of these categories are discovery, exploitation,
+ brute force and safe. All right, now those categories address or each category addresses a
+ specific type of task or functionality. So users can choose to run scripts from specific categories
+ based on their scanning goals or you can run individual scripts. Now, let me explain some of these
+ scanning or script categories. We have the auth categories. So this will again, this particular
+ category of scripts just refers to scripts related to authentication mechanisms or authentication and
+ credential specific scripts. So scripts that allow you to perform or facilitate authentication.
+ You then have broadcast scripts and these are essentially used to or are essentially used
+ to facilitate broadcast or multicast communication to discover host on the network. We also have
+ the brute category. So these as the name suggests are used to perform brute force attacks or
+ attempt to guess passwords or credentials. And then we have that this is very important. We have
+ the default category. So this particular category is a set of scripts within this larger set of
+ scripts. It's a set of scripts that provide useful information. So exactly what we're looking for
+ without actively engaging with the target system in a dangerous way. What I mean by that is within
+ the actual scripts in the user share map scripts folder. There's a set of scripts that can actually
+ exploit vulnerabilities automatically. Now generally speaking during the active information gathering
+ an enumeration phase of a pen test, we don't want to be exploiting any vulnerabilities yet.
+ All right. So generally speaking, we want to just, you know, we want to ensure that we're performing
+ enumeration and, you know, we're not really targeting the system until we have verified
+ or we have narrowed down and performed our, you know, vulnerability analysis or assessment
+ to identify, you know, what service is the best option to begin with in terms of exploitation.
+ So the default category is very well known and can actually be invoked using a specific command.
+ So what does this mean? When we specify an entire category, a whole set of scripts will be executed
+ or will be run based on the ports that are open and the services that are running on those
+ open ports. So it's not like enmap or the enmap scripting engine will run all of the scripts,
+ you know, regardless as to whether or not those services exist. What that means for us is that we
+ can pretty much take what we already have and run the default, the default enmap script scan.
+ And that will perform a script scan or run the relevant scripts or the scripts relevant to the
+ services that are running on the target system, regardless of their port. All right. So the way
+ this would look if we just take our earlier enmap command here, in order to invoke the default
+ script scan, we just need an algorithm of operating system detection because it's not really relevant
+ in this case. We just need to say hyphen lowercase, lowercase s and uppercase c. So there we are.
+ And we need to ensure that we're performing a port scan. Otherwise the default or the script scan
+ for execution of scripts will not work correctly. So we'll just hit enter and of course given that
+ we're performing a script scan a default script scan, it's going to take a little bit longer than a
+ traditional port scan like the one we ran before this. So we're just going to give this a couple of
+ seconds. And the scan is complete as you can see here. And you may be noticing some very, very
+ interesting difference between the initial scan that we ran and what we're seeing now. And this
+ is where the power of enmap scripts comes into play. So for wherever applicable, wherever enmap
+ has or wherever enmap has a script that is applicable to the service running on a particular port,
+ that script will run. And it will run only if it falls within the default category and is
+ considered non-intrusive or safe to run. Meaning it doesn't exploit or cause any damage to that
+ particular service in the event that we do have a script that exploits of our ability.
+ So we can see that on port 6421, we already knew from the previous video that it was running or
+ we had a MongoDB server running on port 6421 that was already known, right? We also were able to
+ enumerate the version of MongoDB running on that particular port in the previous video. So no
+ issue there. However, now we can see that a particular script called MongoDB databases has been
+ executed on that particular port and has actually written some results. Now, if we take a close look
+ the MongoDB databases script results, we can see that right over here, we have a piece of
+ information relevant to the host system information that pretty much tells us that the target is
+ running Linux. It provides us with the kernel right over here, the kernel version and it tells us
+ that the distribution running on the target system is Ubuntu 14.04 and it provides us with
+ the system time and the architecture, which is absolutely fantastic. So just by adding in one
+ option, one scan option to our earlier scan, we were able to find conclusively what the operating system
+ is or in this particular case, the distribution as well as the version of the Linux kernel running
+ on the target system. So the reason why I wanted to highlight this even though you might be a little
+ bit confused is one of the things you'll realize as you progress in your pen testing career is that
+ you can extract a lot of information from services and if services are misconfigured, they can reveal a
+ lot about the underlying or the host operating system and in this case we have been able to see that.
+ So the MongoDB databases script pretty much performs enumeration, it just enumerates information
+ from the MongoDB database server and this is the information that it was able to gather. So we can
+ see some additional really, really useful information like the name of the databases. So we have a
+ database called local, we also have another database called admin and it tells us whether they're
+ empty. So in this case, the local database is not empty, the admin database is empty and we got
+ this info right over here. We also get additional information regarding the database itself. So for
+ example, some really useful info specific to MongoDB and what we can identify from a MongoDB
+ server is the host name of the operating system and in this case we know it's victim one, the uptime,
+ the process ID and if we take a look at some additional info here, let's see if we can find anything
+ useful. I don't think we'll find anything else that's useful but pretty much just given the fact or,
+ you know, this is something that is generally speaking unexpected but this is where we now start
+ getting into enumeration and MongoDB, it turns out or MongoDB database turns out actually reveals
+ quite a lot of information. So these are the types of mistakes and misconfigurations that you
+ typically see organizations making and from this point on, all of this info is extremely useful
+ to us because now I can start looking for vulnerabilities that affect this version of MongoDB
+ or I can start looking for vulnerabilities that affect the version of Ubuntu that is running on
+ the target system and we can also take a look at additional info like local time. Let's see
+ anything else, nothing else. So there we are, that's we're pretty much we have been able to get
+ the distribution and the version of the Linux kernel running on the target system without relying
+ on enmaps inbuilt operating system detection capability or functionality. Now if you notice and we
+ can actually verify this, if we use the example of MongoDB, let's try and see what other MongoDB
+ scripts exist or what other MongoDB scripts are provided to us. So within the user share enmaps
+ scripts director, you can see that the MongoDB database script was run or was executed. Now why
+ is that the case? Why not MongoDB Brute? Although that may seem obvious because your brute force
+ attack is generally considered dangerous, especially if you're not, if you're doing it or you're letting
+ enmap do it automatically. And why wasn't this script run? Well, one of the really, really useful
+ commands you can run when you want to learn more about a particular script and whether it is intrusive
+ or not is to say enmap and then script hyphen help and you should then say help equals and then you
+ provide the name of the script. So if we say MongoDB databases, the one that was executed automatically
+ by enmap, we can see that it falls within the following categories, the default category,
+ discovery and safe. Okay, now if we take another one or the other scripts here, like for example,
+ MongoDB info, that falls within default discovery and safe and what it does is it attempts to get a
+ list of tables from a MongoDB database. So actually, sorry, that MongoDB info attempts to get a
+ the build info and service status from the MongoDB database. Now why this script was run is not
+ entirely sure, but it could be due to the fact that this script may be redundant in that the
+ MongoDB database is script already displays this information. But your question might be how can
+ I run a particular script instead of a, you know, an entire category of scripts? Well, we can do this
+ and we'll just take the earlier command here. We can do this by getting rid of the default
+ script scan option and saying script is equal to and then the name of the script. So MongoDB
+ and the name of the script in this case was, if I can actually remember, it was MongoDB info,
+ I believe. So MongoDB info when specifying a script, an individual script and an enmap scan,
+ you do not need to provide the extension.nse and you can also negate or remove the
+ equal sign, but I personally like using the equal sign. It's just a personal preference and then
+ I can hit enter. And by the way, you can now specify or limit the port scan to the actual port
+ that MongoDB or the MongoDB server is running on. So we're just going to let the script run and it
+ should again provide us with or that script should run successfully without an issue. And as expected,
+ the script pretty much does what the MongoDB database script does, but with some additional
+ information. So it just displays more information about the MongoDB server. So can we can we also find
+ what we had found earlier like this info, indeed we can. And pretty much exactly what we had previously
+ with a few additions of information relative to or respective to the version of MongoDB running.
+ So we can see that we have some record stats here. So we have record stats for the admin
+ database or table as it were and local. And you can just go through this information. So
+ let's see this here. So nothing else. Now we can also see that we have another service
+ running on port 41288. And that is the memcached server or memcached as it were.
+ So why not check and see whether we have any memcached scripts. So I'm just going to go to and
+ list out whether we have any memcached scripts. And indeed we do. We have a script called memcached
+ info.nse. Why don't we see what it does. So I'll just use the nmap script help option and just say
+ memcached info. And we hit enter and we can see this will retrieve information including system
+ architecture, the process ID and the server time from distributed memory object caching system memcached.
+ All right. And this is considered safe, but it is not under the default category, which is why
+ this script was not executed when we ran the default nmap when we run the default nmap script scan
+ or when we utilize that option. So again, in this particular case, we can try and perform that
+ scan now. So we actually don't need to specify the port because nmap will automatically do that for us.
+ So we'll just say memcached info. We'll just run that script now. And by the way, you can run multiple
+ scripts by separating them with a comma if you so choose. And then we'll just wait for this to
+ complete. And let's see what info we can extract from memcached. All right. There we are. So we
+ can see that that script ran successfully memcached info. We can see indeed we get what the script
+ told us we would get. So the process ID, the server time, the architecture, we also get the total
+ connections, the current connections as well as authentication. And in this case, it looks like the
+ memcached server does not require authentication. And as a pen tester, this is the type of stuff you're
+ looking for because now this is a potential access vector that could allow me to gain initial
+ access to the system. So this is the, this is why nmap is, you know, extremely powerful. And this
+ is why or how important network mapping, port scanning service detection and enumeration is because
+ it sets the stage for the exploitation phase of a pen test. So we're able to gather a lot of
+ information, you know, directly using nmap and the nmap scripting engine. And now you've been
+ able to see how far we've come because within this lab, we have essentially done everything from
+ host discovery to port scanning service detection, OS detection. And we've now also performed
+ enumeration, even though it's a beyond the scope of this course. But thus far, we've been able to build
+ a very good picture or ideas to what we're dealing with in terms of this host. We know that it's
+ running Linux. We know it's running Ubuntu. We know what version of the Linux kernel is running.
+ We know what ports, what TCP ports are open. We know what services are running on those ports.
+ And we've been able to extract very, very useful information from the services,
+ or from the services running on the open ports. And again, you can also, for the other port here,
+ 55413, which is running an FTP server, more specifically, VSFTPD 3.0.3. You can try and search
+ within the user share nmap scripts directly to see whether we have any FTP scripts. And of course,
+ as you'll see, we do. We have quite a few, like the FTP Anon script, which will check the FTP
+ server to see if anonymous logins are allowed. That's usually a very, very, very useful script. So
+ we can actually try and run this now. So I'm going to say script. And why don't we just combine
+ the two scripts here to show you how that works? So memcached. And in this particular case,
+ we know it's called info. And we can then say using a comma, also run the FTP Anon script.
+ And we'll run it. We'll just say we want to run a port scan on the entire TCP port range.
+ You can of course limit it to the ports where those services are running. And that will improve or
+ reduce the amount of time taken to complete the scan. In this case, we'll just go with the default.
+ And doesn't look like that particular script ran. So we may need to, in this particular case,
+ what I can do. Let's just try and run it individually. And we'll specify the port where it is running.
+ So I'll say five, five, four, one, three. And let's hit enter. And let's see whether this script runs.
+ There we are. So it doesn't look like it is running or running successfully.
+ Let's try and run a couple of other scripts. By the way, if you wanted to run a specific
+ category of scripts like all of the FTP scripts, you can use the wildcard operator here,
+ which is just the asterisk. And that'll tell enmap or the enmap scripting engine to run all
+ scripts that match this pattern. In this case, all FTP scripts. And we can then hit enter. And this
+ will actually take a while because I know one of the the FTP scripts. If I just list out the FTP
+ scripts, we'll try and perform a brute force. So we can probably try and run the FTP. And this
+ is the last one that I'll use as an example. But we can probably try and run the FTP assist script
+ right over here. And let's see what info we're able to identify or extract. In this case,
+ does not look like we're, you know, we're able to run these scripts can successfully. So I'm just
+ going to perform the port scan on all ports just to see if that's causing a potential issue here.
+ Then I'm going to wait for this to complete. All right, the scan is complete and doesn't look like
+ we were able to run the scripts successfully. So again, we can just try with different FTP scripts.
+ The bottom line is I just wanted to highlight or to showcase how you can utilize the enmap scripting
+ engine to extract a lot more information than what you would have previously thought. And as you can
+ see, this is where the real power of enmap comes into play. And this is one of the aspects that we
+ will be exploring within the enumeration course that comes immediately after this. So I really hope
+ you're excited about that as I am because I love enumeration. With that being said, you know,
+ you can, I've already covered the process of, you know, specifying multiple scripts or running the
+ default script category scan or just scanning, you know, with the default category using the SC option.
+ We're not going to cover any protocol specific script scans here because I said it's something
+ that we'll be covering. The final thing that I wanted to highlight is how to combine a service
+ version detection scan with an operating system.
+ The default enmap script scan all into one scan option. So if I use or I bring up the enmap
+ help menu, you can see that at the bottom under miscellaneous, we have the the a option,
+ which does exactly that. How cool is that? So instead of typing in SV, SC and O, you can just say
+ hyphen uppercase A and it'll perform OS detection, version detection and default script scanning
+ for you. So why don't we try that? So I'm going to say enmap. We still need to specify the
+ the port scanning option. In this case, we're going with the stealth scan or a sin scan.
+ And I actually, I believe we can just take one of our earlier commands and just modify it. So
+ we will get rid of everything until this point and we'll say just uppercase A and we'll specify
+ the entire TCP port range and we'll use the timing template T4 and we'll hit enter. And given
+ that we're doing all of that now, it's going to obviously take a little bit longer than the previous
+ scans we had run. So you can obviously just hit enter on your keyboard and that'll display the ETA
+ and the current scan progress. So you can see it's now performing the service scan and there should
+ be a couple of seconds before the actual scan is done. So just going to wait for this to complete.
+ And there we are. The A option also performs a trace route for you, which is not really relevant
+ at this point in time. But you can see it performs OS detection, performs service and service
+ version detection for us and also performs or runs the default enmap script scan, which by default,
+ as we had already explored, will execute the MongoDB databases script because it falls within the
+ default scripts category and there we are. So if you ever want to combine those three options,
+ just use the hyphen uppercase A command and of course you can always take a look at the documentation
+ to learn more about it and the man pages. So there we are. So for example, if I go into the man pages
+ here and I search for hyphen A and then we go to where it is explicitly defined. So let's see
+ whether we can find it. We may have to continue going for a while here. There we are. So actually
+ hold on. Let me just do that again because I want to highlight something really important here.
+ So I just want to highlight one aspect of the documentation and that's because people usually
+ get it confused with other with other terminology. So let's just proceed. Where is it explicitly
+ mentioned? It should be there. We are so it's called the aggressive scan. A lot of people refer
+ to it as the advanced scan, but as you can see, it just enables additional advanced and aggressive
+ options. Presently this enables OS detection, version scanning, script scanning and trace route,
+ more features may be added, etc, etc. And you can see there we are. This option only enables features
+ and not timing options such as default over both city options that you might want as well.
+ Options which require privileges, in this case root access, such as OS detection and trace route,
+ will only be enabled if those privileges are available. So always be cognizant of the privileges
+ you're running the advanced, sorry, the aggressive scan with and yeah, with that being said,
+ that brings us to the end of the practical demonstration side of this video.
+ All right. So that was how to utilize the end map scripting engine and end map scripts to aid in
+ the process of performing service version detection and operating system detection. We obviously
+ went a little bit further by taking a look at how we can use it to facilitate or perform an
+ emeration. But with that being said, we're now going to be moving on to the next section of the
+ course. We will be taking a look at how to identify firewalls with end map and some really cool
+ tips and tricks for you if you want to or are in a position where you need to evade intrusion
+ detection systems. And a lot of this will involve utilizing some of end maps scan optimization or
+ scan timing and performance options. And with that being said, that's going to be it for this
+ video and I'll be seeing you in the next video.

@@ -1,0 +1,92 @@
+ So now that we have an understanding as to what network mapping is all about, we're going
+ to kick off the first part of network mapping, which will obviously involve host discovery.
+ Now, before we even start talking about what tools to use or rather how to use end map
+ to perform host discovery, we need to have an understanding of some of the more common
+ or the most widely used host discovery techniques, and also take a look at how this has been
+ done historically in the context of penetration testing or in the context of auditing a network
+ either for purposes of performance or security. So to begin with what is host discovery.
+ So in penetration testing, host discovery is a crucial phase to identify life hosts on
+ a network before further exploration and vulnerability assessment.
+ Various techniques can be employed for host discovery and the choice of technique depends
+ on factors such as the network characteristics, the stealth requirements and the goals of the
+ penetration test. So when we talk about host discovery techniques, one of the most popular
+ techniques or methods for performing host discovery has always been the infamous ping sweep or
+ ping command or utility. Now, this is not really a technique that is specific to the utility.
+ So if you've used Windows or Linux, you know of the ping utility, a lot of the time you
+ probably use ping to check whether you're online or whether you can actually access a site.
+ But ping sweeps, which are in essence the process of sending ICMP echo requests, essentially
+ allow you to utilize ICMP to see if a host is online. Now you can also perform this on an
+ entire subnet using the ping utility on Windows, Mac and Linux. However, as you'll see and
+ we'll be exploring this in the next video, the ping sweep or ping technique, if you will,
+ that utilizes ICMP echo requests really doesn't work for some operating systems or in certain
+ cases, specifically in the case of Windows firewall. Windows firewall by default is configured
+ to block ICMP echo requests. And as a result, if you rely on that one technique or if you rely
+ on ping sweeping, you'll typically find yourself missing out on Windows hosts that are again
+ are online, but are not responding. And from your perspective, you may think that they are offline,
+ which is why I've added some of the other techniques here that will be again exploring specifically
+ with NMAP. The other host discovery technique that applies to a network you are connected to
+ locally is ARP scanning. All right. And ARP scanning involves utilizing the address resolution
+ protocol, which is where we get the abbreviation ARP from. And so it involves sending ARP requests
+ to identify hosts on a local network. And that's the key here. So ARP scanning is effective in
+ discovering hosts within the same broadcast domain. What that means is from a Pinteresters perspective,
+ you actually need to be connected to that particular network because ARP only runs or works on
+ a local network. Another host discovery technique, and this is very, very useful, is the TCP sinping,
+ also known as the half open scan. In NMAP, it is known as the stealth scan and involves sending
+ TCP sin packets or TCP packets with the sin flag set to a specific port, usually port 80 to check
+ if a host is alive. If the host is alive, it responds with a TCP sin act. And of course, as I pointed
+ out, this technique is stealthier than the ICMP ping. So if you take a look closely here, we are sending
+ a TCP sin packet or a TCP packet with a sin flag set. And what happens in this scan, and this is a
+ scan that can be done with NMAP, is if the host is alive, it'll obviously respond with a sin act.
+ However, with the half open scan or the TCP sin ping, once we receive the or once NMAP receives
+ the sin act, it sends an RST or a reset, making it firstly faster, but also stealthier. And there
+ are a lot of nuances to this technique, more of which we'll be exploring when we get to that phase.
+ The other host discovery techniques are more protocol specific. So for example, UDP things,
+ so this involves sending UDP packets to a specific port to check if a host is alive.
+ And this can be very effective for hosts that do not respond to ICMP or TCP probes. So it's usually
+ utilized for very specific cases. And again, we'll talk about the nuances around UDP and host
+ discovery with NMAP when we get to that phase. The other host discovery techniques involves sending
+ different variants of TCP packets with a different flag set. An example of this is sending a TCP
+ act packets to a specific port on a target to check if the host is alive. This technique expects no
+ response, but if a TCP reset is received, it indicates the host is alive. So you're just leveraging
+ how TCP works. So what NMAP is doing is it's leveraging how TCP works. And then based on the
+ responses it's getting from a particular host or a set of IPs, it's able to tell whether a host
+ is online or offline, which is very important. And another variant of that is the sin acting.
+ So that just sends a sin act packet to a specific port to check if a host is alive. If a TCP reset
+ is received, then again, it indicates that the host is alive. Now you may be thinking to yourself,
+ well, I can sort of understand why we should not rely on ICMP pings or a ping sweep as it's
+ colloquially known as. But why on earth would we use multiple techniques or why are these options
+ available? Well, firstly, it's very important to understand that the choice of the best host
+ discovery technique in penetration testing will depend on various factors and there isn't a one-size-fits-all
+ answer. The effectiveness of a host discovery technique can be influenced by the specific characteristics
+ of the target network, the security tools in place, and the goals of the penetration test. And
+ here are a couple of considerations that you need to keep in mind. So in this case, I'm sort of
+ giving an idea as to what the limits are for some of the techniques that have outlined. Now,
+ this will become clearer as we progress in this course when we take a look at live lab demos,
+ you'll sort of get an understanding as to when to use a particular technique over the other.
+ So in the case of ICMP pings, the pros are the fact that ICMP pings or the ICMP ping is a widely
+ supported and quick method for identifying live hosts. However, in terms of the disadvantages,
+ some host of firewalls, as I mentioned, windows being one of them, maybe configured to block ICMP
+ traffic limiting its effectiveness in performing host discovery. So the other thing to factor in is
+ that ICMP pings can also be easily detected and inclusion detection systems usually have that
+ configured to alert the security team if there is an unusual amount of ICMP traffic that is being
+ sent across or on the network. In the case of the TCP sin ping, and again, remember, I'm limiting
+ the techniques here to host discovery. So the reason why I'm saying that is because the TCP sin scan
+ or port scan is also another end map technique that again works the same, but in that case, it's
+ been used to scan for open ports. In this case, we're just limiting the techniques to host discovery.
+ So in terms of the advantages, the TCP sin ping is still fear than the ICMP pingsweep and made
+ bypass firewalls that allow outbound connections. The disadvantages of this particular ping
+ or this particular host discovery technique is that some hosts may not respond to TCP sin requests,
+ and the results can be affected by firewalls and security devices. So why is this? Well,
+ if you're utilizing the TCP sin ping for host discovery, you realize that by default with end map,
+ it'll send a sin packet to the target system on a particular port. Or right now, if that port
+ is closed, then end map may think that the host is dead or is not online because it'll not respond
+ right with the same act. So that's why with end map, you have the ability to specify specifically
+ with the TCP sin ping, other ports that you'd like to probe. So again, that just improves the efficacy
+ of your host discovery scan specifically when using this particular technique. So now that we have
+ an understanding as to what the various host discovery techniques are, let's get started in the
+ next video by exploring pingsweeps traditionally, and obviously we'll be focusing or limiting
+ the next video to the scope of exploring ICMP pings, and what that looks like and how it works,
+ and you'll also get to see the disadvantages of using a traditional pingsweep alone for host
+ discovery. So with that being said, that's going to be it for this video, and I'll be seeing you
+ in the next video.
+ you

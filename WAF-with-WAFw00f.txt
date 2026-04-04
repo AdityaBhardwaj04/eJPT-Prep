@@ -1,0 +1,74 @@
+ WAF Detection with WAFWU. What is WAF? WAF is a web application firewall. And in this
+ video, we're going to be taking a look at how to detect web application firewalls with
+ a tool called WAFWU. Really cool name. So as I said, we're going to be utilizing Calilinux.
+ And in this case, I'm going to be using my own Calilinux VM because again, we're doing
+ this on, you know, we're essentially going to be interacting with the website on the
+ internet. So again, you can follow along and we're going to be utilizing the same sites
+ that we've been using so far. So I'm just going to switch over to my Calilinux VM.
+ All right. So I am back on my Calilinux VM. And as you can see, I'm currently on the WAFWU
+ GitHub repository. It'll give you a little bit of a description as to what it does. So you
+ can see that WAFWU is the web application firewall fingerprinting tool. How does it work?
+ It essentially sends a normal HTTP request and analyzes the response. This will essentially
+ identify a number of WAF solutions. Now, the really cool thing about this tool is I've
+ used it in multiple penetration tests and it's really, really cool or very useful in identifying
+ or quickly identifying whether a website or web application is being protected by a web
+ application firewall and not just that. It just doesn't tell you, you know, that the site
+ is being protected by a firewall or web application firewall. It tells you the actual web application
+ firewall that's protecting the site and you'll actually see this in action. So you can
+ view the list of web application firewalls that can be detected by WAFWUF. So that can
+ be done by, you know, typing in WAFWUF and L. Now, I believe WAFWUF comes pre-packaged
+ with Calilinux. Let's actually test that out. So I'm just going to open up a terminal.
+ And let's see if we have it. Yeah, there we are. Looks like we have it. So we can list
+ out the list of firewalls that WAFWUF will detect. So you can see you pretty much have
+ all the proxies, all the firewalls or web application firewalls like Cloudflare. We also
+ have block DOS, Beluga, so on and so forth. We also have BitNinger, very, very popular.
+ And yeah, this will just give you an idea as to what you're dealing with, right? So whenever
+ you're performing passive reconnaissance on a website, you really want to know whether
+ it's being protected by a web application firewall because as you've seen with hackasploit.org,
+ because it's going through, it's going through Cloudflare, you firstly cannot identify the
+ IP address of the actual web server that's hosting the website. So, you know, identifying that
+ a site is being protected by a web application firewall will help you better strategize what your
+ next steps are. So, what we're going to do now is if we take a look at the instructions,
+ it's very easy to use. We can just type in WAFWUF and then, you know, hackasploit.org.
+ And let's see the output it provides here. So it's going to start it up. You can see we have the
+ really cool dog icon or dog ASCII art here. So you can see it's going to check the site and it
+ tells us the site hackasploit.org is behind Cloudflare. Fantastic. So we could have run this before,
+ but I wanted to actually highlight this, this particular tool in its own video. Well,
+ let's try and see whether zone transfer dot me is being protected by any web application
+ firewall because that's something that we really couldn't tell from the who is lookup or the DNS lookup
+ or when we perform DNS reconnaissance in the previous video. So I'll type in WAFWUF and the domain
+ is zone transfer dot me. So I'll let enter and let's see what happens or let's see whether this site
+ is indeed being protected by some form of a web application firewall or proxy. All right. So you
+ can see that WAFWUF tells us that this site is not being protected by a web application firewall.
+ Fantastic. So that pretty much means that the IP address we identified with DNS dumpster in
+ the previous video could possibly be the IP address of the server that's actually hosting that
+ website. Now let's try this on hackatube.net which I own. So I'm giving you the permission to do
+ this. So hackatube.net. You should see that this one is behind a web application firewall and in this
+ case, it tells us it's behind light speed, which is interesting because it's actually behind security.
+ But there we are. It's fairly simple to use, fairly simple to understand. You can take a look at
+ the usage instructions provided on the GitHub repository. As you can see, we don't really need to install
+ it because it comes prepackaged with Kelly. And all you need to do is just specify the actual
+ website itself. So the correct way of specifying it is by specifying the actual schema or protocol
+ first. And let's see whether that changes the output of WAFWUF. Indeed, it doesn't. And of course,
+ I'm going to assume it doesn't do. It'll not change the output for both the websites that we tested
+ earlier. So that's pretty much how to use WAFWUF. You can take a look at the documentation. It's
+ really well documented and you can test multiple targets. You can test for a single WAF instance
+ or you can test for all possible WAF instances. So let's try that right now. So you can see that if we
+ wanted to test for all possible WAF instances, we can utilize the A argument. So let's try that
+ against Hackettube.net. So I'll just type in A there at the end of the argument or at the end of
+ the command. So it still tells us there we are. We actually get information we were looking for.
+ So it tells us that it's behind light speed and or the security, the security cloud proxy,
+ which is very, very interesting. So you can see that you actually need to tweak your checks. So let's
+ try and do that for zone transfer.me just to see if we missed anything. So I'm just going to let
+ this complete. If it takes longer than that means that there really isn't a proxy or web application
+ firewall intercepting or filtering the traffic. So again, there we are. It looks like it is,
+ there doesn't seem to be a WAF, but right over here you can see when we performed all the checks,
+ it tells us that the site seems to be behind a WAF. The only way to conclusively test this would be
+ within the active information gathering phase where we can perform a port scan on the IP address
+ of the actual web server that we were able to identify. But there we are, that's how to use WAF
+ WAF. And that is going to conclude the practical demonstration side of this video.
+ All right, in the next video, we're going to be taking a look at how to perform passive subdomain
+ enumeration. So the objective here is to identify, you know, these subdomains tied to a specific
+ domain. And we're going to be doing this by leveraging publicly available resources and databases.
+ So again, this is still passive. We're not performing a subdomain brute force. We are going to be
+ utilizing a tool called sublister. So I'll be seeing you in the next video.

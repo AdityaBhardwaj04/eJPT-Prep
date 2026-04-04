@@ -1,0 +1,159 @@
+ So welcome to the next logical section of this course where we'll be taking what we have learned and the information that we've been able to gather in the host discovery phase of this course and putting it into action.
+ And this follows the natural progression that again is also applicable in a pen test where you start off with a network mapping and host discovery to be more specific. So you discover all of the hosts on a target network and now that you've identified them, you need to start learning more about them and where do you begin.
+ You essentially begin with ports scanning. So the objective for this video is to take a look at how to identify open ports on a target system or a host with end map and I'll be walking you through the process of performing this as efficiently and effectively as possible with end map.
+ So this in order for me to do this, we're going to need to utilize a lab and we're going to be using the same lab we used in the previous section just for this video after which in the next video will be taking a look at a different lab. So the reason why I'm sticking or opting to use the same lab is primarily to ensure that there is a consistent experience instead of jumping into a different one.
+ So this will sort of tie this section with the previous section and will sort of outline what the process looks like holistically so how you go from host discovery to port scanning and hopefully that makes sense. So I'm going to fire up the lab environment and I'll see you there.
+ All right, so I'm back within the lab environment as you can obviously tell you should be familiar with it now. You'll be provided with a calendar next system and the target IP address which in your case will be different.
+ So now that we have identified our target IP address and we've pretty much taken a look at host discovery to ensure that it is online.
+ And again, this applies to entire network ranges or even a larger number of IPs your job now is to start identifying or performing port scanning on your target systems to see what ports are open that will then lead to service detection or service version detection operating system detection, which will be exploring in the next video.
+ And throughout this section, we're really just focused on we're going to be focusing on building a better picture of our target system or systems.
+ So we'll copy this IP here, the target IP and of course, in your case, it'll be different, but we'll just open up a terminal now and let's get started with port scanning.
+ So what do we know thus far? We know how to tell if a host is active or not active or offline, right? And in this case, we're referring to the IP address as the identifier can also apply to a domain.
+ And what we explored has just allowed us to do, you know, host discovery and not dive deep into port scanning. So the first thing I need to touch on and this dies in very very closely with the default and map scan is and that is obviously just running an end map command without specifying any option.
+ So when you type in end map and you paste in your target IP, when you run this particular command or when you run your scan like this without any option specified.
+ This is what is known as a default end map port scan. So what does this mean? Well, it essentially means that if you're running as a privileged user, so root privileges, then end map will perform a sin port scan.
+ What that means is that what end map will do is it will first perform host discovery automatically. This is a check that it performs for all scans unless specified otherwise and this is important for a couple of reasons.
+ So it will perform host discovery and then based on the port range you specify, it will send a sin packet to that particular port. And if it gets an RSD, it knows that the port is closed. If it gets a sin act, it knows that the port is open.
+ Now, when you run the default scan, it will send the same packet to all ports. But remember, we haven't specified any port. So when you don't specify any ports or port ranges, end map will scan a thousand of the most commonly used ports.
+ So remember, the target system, as we know, because we've used this lab before is running Windows and by default, end map will perform host discovery. So if we hit enter, let's see what happens.
+ So we can actually just hit enter here. And you can see because it's performing host discovery, it's going to tell us that, you know, the host is not up or not active. It is a check that end map does to avoid any inefficiency when performing scanning on a large number of systems, which makes sense.
+ So ideally, what we want to do when dealing with Windows systems or any systems that are blocking your, your traditional host discovery probes, you want to utilize the PN option, which is the also known as the don't ping scan or the don't ping option.
+ What this does is it skips host discovery and will then perform a port scan in and of itself, unless you specify a different port scanning technique.
+ So if we say end map PN and that's uppercase P lowercase n, it will then again follow the same format and scan a thousand of the most commonly used ports. So we'll now hit enter. All right. So PN specify the target IP address here. And there we are.
+ So you can see that because we skipped host, because we skipped host discovery. And we utilize the default port scanning options when I say default on referring to not specifying any port scanning options yourself.
+ What will be done firstly is you'll see right over here a thousand of the most commonly used ports will be scanned. And secondly, it will use the sin port scanning option if you are a privileged user.
+ If you're running this as a non privileged user without pseudo privileges, end map will instead of running the sin port scan will run the TCP connect port scan.
+ The difference between the two as the name suggests is very simple with the sin port scan. What happens is enmap sends a sin we then get a sin act if the port is open and then enmap sends an RST to terminate the connection. So it does not complete the three way handshake in the case of the TCP connect scan.
+ What happens is the enmap will complete the three way handshake. So enmap sends a sin to the port if it's open in response with a sin act and then enmap sends back an act and I'll explain the advantages and disadvantages of both.
+ But you can see it tells us it confirms that a thousand of the most commonly used ports were scanned because it tells us 993 ports were filtered or closed.
+ Now I want to explain how enmap displays or outputs the port scanning results. Firstly, it will categorize them into columns here where you have the port and the protocol so TCP, UDP, etc. And then the state of the port.
+ Now the state is very interesting because you could you will see typically or commonly you'll see this change from open to filtered or even in certain cases closed depending on the port scanning option you decide to use.
+ You then have the service column which based on our scan options will not perform service version detection. It just performs service detection and sort of tries to to guess what service is running on that port.
+ Now remember because we haven't performed service version detection enmap is making a recommendation based on what services typically run on those ports. So 3389 you can assume is RDP port 80 we know is usually a web server.
+ What we what will be exploring in the next video is how to perform service version detection to conclusively tell us what service is running on that particular port.
+ So that is you know how to skip post discovery and perform the default port scan. Now obviously that is great but we usually or we typically want to be comprehensive or as comprehensive as possible when performing our port scanning.
+ And that will involve specifying the ports that we want to scan and a couple of other options like the port scanning technique and usually that is something that is that we really need to do or specify explicitly.
+ So generally speaking before I move on to those configuration options and those scanning options that are useful enmap also has a fast scanning profile which I find very useful that allows you to for the purpose of saving time it allows you to scan a hundred of the most commonly used ports instead of 1000.
+ The way this can be done is by saying enmap and will skip host discovery so pn the way this can be done is by using the hyphen uppercase f option. This is the fast profile apply named and you then based in your IP address. Now it would not make sense to specify a port you know custom port range or a set of custom ports you want to scan when using the fast profile.
+ So do keep that in mind. So I'll now hit enter and instead of scanning 1000 ports as you can see here it's now 93 and it's scanned a hundred of the most commonly used ports and we can see the results right over here.
+ And there we are and of course the the actual state of the host as to whether it is online or offline is also verified by means of the port scan and not any host discovery scan options so that is the fast profile so now that we're aware of the default enmap port scanning option or profile and we're aware of the fast profile let's dive a little bit deeper into port scanning.
+ And the way we're going to do that or one of the first things you need to know how to do is how to specify specific or multiple ports if you want to be very precise with port scanning so an example of that is will disable host discovery here or just use the don't pay option.
+ And we can now specify a custom port always using the hyphen p option and you can either choose to use a space or not it's entirely up to you but let's say I wanted to scan and see if port 80 is open on the target I can do that so I based in the IP hit enter and you can see it limits the port scan just to that port.
+ This obviously saves a lot of time but it's not comprehensive because ideally you really want to be scanning or trying to discover all of the open ports on a target system so that's how to limit it to one port and as I said you can choose to use a space if you want to it really doesn't affect it.
+ And that's specifying one port now what if I wanted to specify more than one port well similarly to what we took a look at in the previous video you need to separate individual ports by or using a comma so I can say port 80 port 445 3389 and we can specify maybe a port that isn't open like port 8080.
+ The reason for that will become apparent so I've now specified for custom ports that I want to scan and I'll hit enter and there you go you can see that in the case of port 80 80 it is telling us that it is filtered now when dealing with windows systems and this is a really cool trick that you can keep in mind when dealing with windows systems when you have results like filtered that obviously confirms the fact that you're dealing with windows firewall if it says that it is closed then that means that windows firewall is not active or is not they aren't any rules for that particular port that are intercepting traffic.
+ Likewise to verify this if I display my current calendar next IP here you can see I'll just copy the IP for Ethernet one or we can just say enmap perform a first port scan on 127.0.0.1 which is local host I just want to verify something for you so there we are we can see on the calendar next system we have port 3389 which is how we are accessing the lab which is our DP of the NC and then 8000 and 10000 so.
+ If you want to tell that there isn't a firewall in place a stateful host based firewall we can run the same scan again use the same ports and just change the IP to our local system and I want you to take a look at the results so when there's no firewall enmap will be able to tell you conclusively that that port is closed when there is a stateful firewall you see that the results will always point towards the fact that the state is filtered so enmap is not really sure and that's a good thing so that's a little quick tip for you so returning to the scan that we are trying here where we specify the custom port list you also have the ability to specify a port range which is extremely useful because I can say.
+ Enmap I want you to scan the port range from port let's say port 1 to 100 now that's not usually a good thing to do because the number of popular commonly used ports within that range especially on a window system is very limited I would expect to find only one port open especially when we're talking about the windows target system here solid enter and there we are so you can see port 80 and that's because it falls within this range now when performing a pen test and when I'm performing port scanning specifically I always start off with the fast scan to have an understanding as to what I'm doing.
+ The services or open ports usually give me a very brief indication of what operating system I'm dealing with once I've done that I always like scanning the entire TCP port range if you remember when we cover TCP in detail within the networking fundamental section of this course I mentioned that the total amount of TCP ports is 65,535.
+ If you want to scan all of them you can do that by saying hyphen P hyphen so that tells enmap to scan all the TCP ports and once you had entered now this is going to take a long time so be do be wary of that you can increase the performance by saying T4 here or T5
+ but let's go with T4 and I'm not going to let this run and I'll get back to you when this is done because it's going to take up to a couple of minutes.
+ Alright so the scan is done that actually took quite a while but as you can see it scanned the entire TCP port range which is about 65,535 ports
+ and as you can see we're able to discover a couple of others that we weren't able to find with the default port scanning option or the default enmap port scanning profile which scanned a thousand of the most commonly used ports
+ but this is something that is very important that you do because you may end up finding services running on other ports and that is very common as you know.
+ So my rule of thumb is never assume that every system specifically window system is configured the same and likewise for Linux so that is how to scan the entire TCP port range.
+ Now if you hit the enter key when the scan was running you may have noticed that within the lab environment it tells you the scan technique being used the port scanning technique being used to be specific and as I mentioned earlier
+ when running enmap or when running a port scan with enmap as a privileged user or the root user it will utilize the preferred option and the best option in my opinion.
+ And that is the sin stealth scan or the sin scan the reason it's called a stealth scan will become apparent in a few seconds when I get to that.
+ So let's actually take a look at the sin scan given the fact that we have been running it because we are a privileged user you may be saying well what you know how exactly does it work.
+ Well let's take a let's take this example right over here where we performed a port scan on port 80 405 3389 and 8080 on the target system if we open up a new tab here and I'm just going to say pseudo wire shark.
+ The interface is ethernet one and we're just going to start a traffic capture on that interface and the reason for that will be apparent shortly so let's perform let's run this enmap scan now and I want you to pay attention to what's going on here.
+ So I'm not going to maximum maximize wire shark and based on what I told you in the fact that we're running a sin scan a sin port scan or a stealth scan as it's known.
+ You can see that this can works by sending a sin packet to the target port the target ports that you specified or if you're using the default option enmap will again send the sin packets to the 1000 of the most commonly used port.
+ So you can see the way the scan works firstly it does not complete the three way handshake so enmap sends a sin packet to the host or the open part of the target port I should say and waits for a response if the target port is open the target or the actual host that your scanning will respond with a sin packet right that makes sense because it thinks you're trying to establish a TCP communication channel or a TCP session.
+ If the port is closed the target will respond with an RST packet so remember we're not really focused on host discovery we know the system is online so that means if the you know if the port is closed will typically get an RST packet and that conclusively tells enmap that yeah that port is probably closed now in certain cases.
+ A port might not or may not respond with a SINAC or an RST and in those cases that you could usually be caused by the presence of a firewall or a filter that is blocking you know the system from sending back the RST typically now that doesn't mean that the port is closed it just means that the port could be you know potentially open and is usually the case especially after you verify that the host is online if we don't get a response there's a good to fair chance that that port is open and the RST or the SINAC as it were I should say the SINAC is is being filtered or you know it's being dropped.
+ So if we take a look at the traffic capture here you can see that enmap sends a SIN packet to port 3389 on the target it then sends another SIN to the to port 80 to port 80 to port 445 and the first SINAC we get is from port 80 which tells enmap that yes port 80s open and then you can see enmap sends back an RST to terminate the 3 way handshake before it even is established which saves a lot of time and likewise we get a SINAC back from port 445 and we can see based on that response enmap sends an RST to 445 and the first SINAC we get is from port 80 which tells enmap that yes port 80s open and then you can see enmap sends back an RST to terminate the 3 way handshake before it even is established which saves a lot of time.
+ And likewise we get a SINAC back from port 445 and we can see based on that response enmap sends an RST to 445 and 3389 is the same now that's because we specified the ports we want to scan or what happens if we specify a port range or use the default enmap port range like you know a thousand of the most commonly used ports let's try it out and see what happens here.
+ So I'll now not specify any ports which means enmap will resort to its default and let's start a new capture here with wireshark and I'm just going to start it up there we are and wait for the scan to complete so it's going to take a little bit longer because it's a thousand port and there we are the scan is done we go back into wireshark you can see I'm just going to stop the capture here so we can see that enmap begins sending and I'll just go all the way to the top here you can see that enmap begins sending SIN syn syn packets to all of the ports within the port range or the a thousand of the most commonly used ports so we can see port.
+ We're not getting a SIN act but you can see we are getting and this is being sent by right away so we can see that the we're getting an RST from the target system or rather you should say we're sending an RST here so they must have been a SIN act so there we are we have the SIN act right away I didn't see that so we get a SIN act from port 139 which means it's open enmap consequently sends back an RST
+ donating the TCP connection before the connection is established and then we get a SIN act from port 80 as we know 135 so on and so forth but we can see that right over here enmap keeps on sending SIN packets to each of the ports within the default range and let's see looks like we missed something here there we are we get a SIN act from port 389 that makes sense and there we are so we have all of these SIN packets being sent to all of the most commonly used ports and let's see if we can find any we're not getting a response from most of them and as you know
+ based on what I've told you that means that there is a filtering or there is a firewall in place that is blocking you know the is blocking any RST responses or packets from being sent
+ and that makes sense because we know we have windows firewall on the target system now as I said that doesn't mean that the port is closed it just means you know that is probably filtered by firewall and enmap does not display those obviously
+ unless it receives an RST verifying the fact that the port is actually closed so there we are you can actually see how this works and indeed it is working as I describe so all of these SIN packets are being sent
+ and based on what I told you let me just reiterate it one one more time so enmap will send a SIN packet to the target port and wait for a response if the target port is open
+ the target that port responds with a SIN act packet right if the port is closed and when I say closed I mean really closed the that particular host will respond with an RST packet to indicate that the port is not open now
+ if enmap doesn't receive a SIN act or an RST you know as I said earlier it means that there is probably a firewall or filtering and that doesn't necessarily mean that the port is closed
+ it usually means that it is indeed open but just filtered and you can see that those are not displayed here and we'll be exploring the process of identifying or being able to tell if a port is filtered when we get to the firewall detection and evasion section of this course
+ but that is how to run the SIN port scan or the SIN stealth scan or that's really what's happening when you run a default enmap scan as a root user now
+ if you are a non-privileged user you need to or you should specify the SIN port scanning option explicitly and I personally prefer doing this regardless you know as to whether or not I am a privileged user or not
+ the way this can be done is by saying enmap I will skip host discovery and we use the hyphen lowercase S uppercase S and then you specify your port options if you want to so we can go with the fast profile to scan 100 of the most commonly used ports
+ I based in the target IP and you can see that right over here and in this case that's not the target IP that is our local IP or the Calilinux IP so I'm just going to switch that back there
+ so it doesn't look that confusing as to why the results are different there we are so we can see that here and we can see that this entire these ports here are open
+ and we're able to verify that and you can see 93 of the others are filtered when you're dealing with a system without a firewall you'll see that enmap will tell you that they're closed
+ so that is how to perform the SIN scan or the stealth scan as it is known and you may be asking yourself well why is this the preferred method and why is it considered a stealth scan even by enmap
+ so the reason the SIN scan is so popular and widely used is firstly it works it really is sending a packet that a port is expecting which is a SIN
+ and most ports expect that especially TCP ports because they're expecting a TCP 3 way handshake that's the only way of communicating with them before you establish a TCP connection
+ so there's no real issue there SIN packets are not uncommon to see on the network so it doesn't raise any alarms
+ but the primary reason it's considered stealthier is because it doesn't complete the 3 way handshake and as a result
+ this avoids the creation of connection log entries on the target system because most operating systems log the creation of TCP sessions
+ and likewise the same for intrusion detection systems whenever there is an established TCP connection that is logged
+ so this is stealthier in that sense now the scan is also considered much faster again coming down to the fact that it does not complete the 3 way handshake
+ because it's removing one phase or one step of the TCP 3 way handshake so it sends the SIN and based on whether or not the port on the host is open
+ it either receives a SIN act or an RST if it receives a RST then it's even shorter if it receives a SIN act then a NMAP just responds with an RST just holding back process right there
+ all right so now that we've taken a look at the TCP SIN scan it only makes sense that we take a look at the TCP connect scan
+ which is the default port scanning option used when NMAP is run without root or pseudo privileges
+ so in this particular scan the TCP connect scan completes the 3 way handshake
+ the problem with it or the reason why it's not preferred or used is because it's very loud on a network and prone to detection by intrusion detection systems
+ it is really only to be used when there is no concern for detection on a network and is much more reliable in certain cases where accuracy is required
+ because it's completing the 3 way handshake so it's essentially very similar to the SIN port scan or the SIN scan with one difference
+ and that is the fact that it sends the SIN it sends a packet to the target port with the SIN flag set
+ and then based on whether or not the port is open it either sends back a SIN act or an RST
+ if NMAP gets back a packet from the host or that port with the SIN act flag set then that means that it is open
+ and then NMAP responds with an act and that's essentially how it works
+ so the way to specify it explicitly is to say and it's very easy to do so we'll say NMAP and then we'll disable host discovery
+ and we say hyphen lowercase s uppercase t so that's the TCP connect scan and then based in the target IP
+ and we'll run with the default port range of a thousand of the most commonly used ports
+ and will it enter and there we are so we'll just wait for it to complete the results should not differ at all in terms of reliability and accuracy
+ the TCP connect scan is much more reliable or be it in a very minor way
+ so we can also verify this with wireshark so I'm going to start a new capture here and I'll go into my terminal
+ let me just accept this here go into my terminal and we'll run the scan again and now you'll see that for open ports
+ we're going to get a SIN SIN act and then an act being sent by NMAP
+ so there we are looks like the scan is done and I'm not going to just drag this for better visibility here
+ and there will go to the very top here and there's a good reason for that so
+ we can see that NMAP begins sending the SIN packets to all of the ports within that range
+ and we then get a SIN act from port 445 so the target that port is responding with a SIN act which means the port is open
+ and then NMAP responds by sending an act and you can see likewise for port 3389 we get a SIN act back
+ which means it's open and then NMAP sends an act back and you can see port 3389 what happens after that
+ is NMAP then sends an RST an act RST act back and back to terminate the connection that's very common because the TCP connection is not really required
+ so it means that the port is open that's just NMAP terminating the TCP connection because again it's not needed
+ we've gotten the confirmation that we required and there we are we can see that for some of them
+ for specific ports we're getting retransmissions right over here because we haven't received a response back
+ not an RST or anything like that so we can see right over here for we get a SIN act for this particular port
+ and we also get an act being sent for port 80 there from NMAP so yeah it's pretty much very very similar to the SIN scan
+ it just takes much more of an overhead in terms of overall network traffic and the data being sent
+ and obviously it's something you want to avoid because it's very easily detectable and causes a lot of noise on a network
+ and it's easily detectable so that is in essence the TCP connects scan and the only thing you need to know about it
+ is the fact that it completes the three way handshake to aid in the verification as to whether or not a port is open or closed
+ but in terms of the process you know if the target port is open it responds to the SIN act if it's closed it responds to the RST
+ and for open ports as you as I've already explained and demonstrated NMAP completes the connection by sending an act
+ and the TCP connection is established so these are the primary the two primary port scanning options
+ as I've mentioned the best option to use is the stealth scan or the SIN scan or the half open scan as it's known
+ so it's known by three terms in NMAP it's known as the SIN and stealth scan so that's an easy way to remember
+ and the TCP connection is just known as that the TCP connection and it's important to remember I'll reiterate it
+ when you're running as a standard user or when you're running in MAP without route or pseudo privileges
+ the TCP connection is the default option that will be used regardless as to whether or not you specify it
+ if you're running as a privileged user like we are here it's going to run the SIN scan by default when you're performing port scanning
+ so that's the SIN and TCP connect scan very relevant to port scanning and we're now starting to learn a little bit more about our target operating system
+ and to close off the practical demonstration here I want to show you how to scan for UDP ports
+ so scanning for UDP ports is very very simple all we need to do is say NMAP and we then say S so lowercase S uppercase U
+ to invoke or to essentially tell a map that we're scanning UDP ports and we then specify the target IP
+ you can also specify a port range and again if you leave it as it is without a port range specified or a port specified
+ NMAP will just do what it did for TCP and there we are so this is going to begin the UDP port scan and we'll need to skip host discovery here
+ because as I said NMAP always does it to ensure that the host is online before it goes through the process of scanning for open ports
+ because that takes a long time so there we are this is going to take it looks like a couple of seconds here
+ so I'm just going to limit the port scan to let's say port 53 which is very common on you know when you're talking about UDP ports
+ by use for DNS we can also say 137 138 139 for net bios and will then it enter and we'll just wait for this to complete so there we are
+ as you can see it tells us and now we're able to conclusively tell that you know firstly the host is up we already know that
+ and we're now scanning for UDP and not TCP and for all of the ports we specify you can see tells us that the port is a open or filtered
+ which again confirms that we're dealing with a system that has a state full or host base firewall like Windows firewall
+ so that's how to perform port scanning with NMAP will be building on top of this by again taking the info we have gathered
+ you know on on how to discover open ports and will be then taking a look at how to identify the services and the service versions
+ on those open ports or running on those open ports as well as how to identify the operating system running on that host
+ and that's what we'll be exploring in the next video for now that brings us to the end of the practical demonstration side of this video
+ all right so that brings us to the end of the port scanning with NMAP video hopefully you're much much more comfortable and proficient
+ with port scanning now and have an understanding as to what's going on we'll be building on this knowledge by taking a look at as I mentioned
+ a few seconds ago how to detect or identify the services running on open ports as well as the service versions
+ and the operating system running on a host in the next video with that being said that's going to be it for this video
+ and I will be seeing you in the next video
+ [BLANK_AUDIO]

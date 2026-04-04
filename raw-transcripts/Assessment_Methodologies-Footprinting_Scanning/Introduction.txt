@@ -1,0 +1,172 @@
+ Hello everyone and welcome to the put printing and scanning course here at iNEE.
+ My name is Alexis Armed and I'm going to be your instructor for this course.
+ Now before I begin any course in general, I always like giving my students an introduction
+ or a brief foray or idea as to what we'll be covering in the course and that's why we
+ have the introduction video.
+ So the objective here, the one of the primary objectives of this video is to set the stage
+ for what you as a student should expect but more importantly, it'll also set the stage
+ for what we hope to achieve or what I hope you should have achieved by the end of the course.
+ So in a sense, it essentially allows us to set up our goals for the course with regards
+ to learning objectives and then at the end of the course in the course conclusion video
+ we'll be able to revisit these objectives and see whether we were able to hit all of
+ them or cover all of them.
+ So it's a great way for me to define again before we begin the course what we'll be covering
+ and then at the end of the course we'll be able to see whether we actually went through
+ everything we set out to learn or to do.
+ With that being said, let's get some of the formalities out of the way so who am I?
+ My name is Alexis Ahmed.
+ I am a senior penetration tester or a team really at Packersploit.
+ I'm also a red team instructor here at iNi.
+ If you want to reach out to me, you can do so via my email here or my social media profiles
+ both Twitter and LinkedIn have been annotated or added to this particular slide.
+ More importantly, if you have any questions regarding this course or any other courses
+ within this learning path or pertinent to the EJPT certification, you can reach out to
+ me or create a question or thread on the official iNi community forum which is accessible
+ via the urlcommunity.ini.com and on there, I'm actually using on there, you can actually
+ tag me in a particular question you may have or start a discussion with other students
+ going through the course.
+ With that being said, let's begin by taking a look at the course topic overview.
+ So in essence, this gives you a skeleton or an idea as to the topics we'll be covering
+ in the course.
+ So based on the previous course that you've just gone through which covers information
+ gathering, more specifically passive information gathering, the next logical step would be
+ to cover active information gathering, however, very specific to a network or to IP addresses
+ or domains.
+ What do I mean by that?
+ Well, after we've gained information or we've obtained information about a target using
+ what is publicly available, and we have information like IP addresses or domains, we now need
+ to move to active information gathering which actually involves interacting with the target
+ whether it be an IP address or a set of IP addresses or a domain.
+ And of course, given that that is the case, what we are primarily going to be exploring
+ is the process of performing host discovery.
+ So for example, if we use the case of a pen test, if we are performing a standard pen test
+ and you're doing it on an internal network, once you get onto that network, what's one
+ of your first objectives?
+ To identify what hosts exist on the network, and then from that point you move on to performing
+ a port scan on those targets or those hosts, and then identifying the operating system,
+ identify the services running on the open ports on these hosts, so on and so forth.
+ And this will then build into the next phase of the pen test, which will be covering in
+ a different course.
+ We will be taking a look at enumeration, which is the process of enumerating information
+ or I should say useful information from the services that are running on open ports on
+ a particular host within a network.
+ But before we do that, we need to learn how to firstly identify what hosts are active on
+ a network.
+ Secondly, we need to know what operating system they are running, what ports are open on
+ these active systems, and what services are running on these systems.
+ So based on that, or with that as the premise for the course, we'll get started by taking
+ a look at network mapping as a process or methodology, if you will.
+ And because we're going to be dealing with networks and IP addresses and services and ports
+ and TCP and UDP, we'll also be getting a very good, fundamental but good introduction
+ to networking.
+ So we'll be touching upon a few important things that I think are important for you to
+ know if you're to effectively understand what's going on.
+ And that is the OSI model will be getting an understanding as to what the OSI model is,
+ but more importantly, we'll be focusing on two primary layers, the network and transport
+ layer, understanding how IP works, the internet protocol.
+ And furthermore, when we talk about the transport layer, we'll be exploring protocols like TCP,
+ understanding how they work, and of course, UDP as well.
+ Once we have that introduction, we'll then move to the arguably one of the most important
+ phases here, and that is host discovery.
+ So how do you go about discovering systems on a network that are online?
+ So if you are just plugged into a LAN, how do you identify how many systems exist on the
+ network?
+ And more importantly, which of those systems are active?
+ And once we have done that, we'll then move on to port scanning.
+ So once we've identified what IPs are active within the network, you then need to scan
+ them to identify open ports that again, they might be having open for legitimate services
+ or even, you know, misconfigurations.
+ Once we have done that, another good piece of information that we need to identify is the
+ operating system that is running on these active systems or active hosts within the network.
+ And we'll then move on within the course to again, getting an introduction to the NMAP
+ scripting engine, which will actually be exploring in the enumeration course, but I'll
+ be giving you an introduction to the NMAP scripting engine to show you how you can use it
+ to extract a lot of useful information from a target system with NMAP.
+ And we'll also be taking a look at how to detect the presence of firewalls and a couple
+ of evasion, firewall evasion techniques with NMAP.
+ We'll also touch on some really useful features that I have found useful during my time as
+ a pen tester, which is about 10 years now.
+ And that is the ability to customize the NMAP scan timing and performance based on the
+ network conditions or the network hardware and conditions that you're working with.
+ And then finally, we'll touch on the output and verbosity options that NMAP offers, which
+ are very important, especially in the context of reporting.
+ Or if you want to export your NMAP results into an exploitation and post-exploitation framework
+ like Metasploit.
+ One thing that I would like to point out is, as you can obviously tell, we're going to
+ be focusing on the use of one tool.
+ And that tool is NMAP.
+ Now, why are we limiting it to NMAP?
+ Well, we know we have plenty of port scanners that can do essentially the same thing.
+ The reason why we're using NMAP is firstly because of its prevalence within the industry
+ and the fact that there's a lot of documentation on NMAP and how to use it.
+ Secondly, it's been tried and tested and is still the preferred tool by pen testers,
+ red teamers, adversaries, you know, you name it network engineers for, again, testing,
+ assessing, auditing their network.
+ So regardless, it really doesn't matter what side of the spectrum you're on, whether
+ on the offensive side or defensive side, you know, pretty much everyone uses NMAP.
+ Now that's not to say that other tools like Rustcan or Masscan are not good.
+ It's just that this will set up, will set you up to, again, go and choose whatever tool
+ works for you.
+ But before you start using port scanners or network auditing tools, you need to understand
+ how they work with regards to protocols like TCP and UDP.
+ Once you have that understanding, you can go ahead and pick whatever tool you are comfortable
+ with using.
+ So with that being said, I now want to touch on the prerequisites for this course.
+ Now given what will be covering, you need to have a basic familiarity with Windows and
+ Linux.
+ When I say basic familiarity, I'm referring to the fact that you should know about both
+ of these operating systems, the differences between the two, how they work, the file system,
+ some command line commands, or in the case of Linux, some terminal commands.
+ And more importantly, you should have a basic idea of some of the more common TCP and UDP
+ ports and the services that run on those ports.
+ Now we will be covering this within the course, but for example, what do I mean by that?
+ What I mean is you should know that port 22, port 22 TCP is typically used for SSH.
+ That's pretty much the extent of what I mean.
+ Another example is the fact that a web server would typically run on port 80 TCP or port
+ 4443 TCP in the event that the web server is configured to utilize an SSL certificate.
+ So knowing how to use the operating systems you're working on or working with and some of
+ the common ports that you're likely to find open or you're likely to find on both of these
+ operating systems.
+ Another example there is for the fact that you typically always see the SMP port open
+ on Windows typically.
+ Of course, I know in some cases you're not likely to see that, but that's just a general
+ example.
+ With that being said, we now get to the most important aspect of this video and the introduction
+ in general.
+ And that is the learning objectives.
+ So this is where I state out before we begin the course, what you will be able to do
+ or what you will know by the end of the course.
+ And it allows me as an instructor to again ensure that I cover everything.
+ And at the end of the course, you will be able to check for yourself to see whether what
+ I promised was delivered.
+ So to begin with, by the end of the course, you'll have a solid understanding of the importance
+ of network mapping and port scanning.
+ Secondly, you'll have a basic or fundamental understanding of the OSI model and transport
+ layer protocols like TCP and UDP.
+ You'll also be able to comprehensively map out a network and discover different hosts
+ on a target network with end map.
+ So that's host discovery with end map.
+ You'll also be able to identify open ports on target hosts and identify the services that
+ are running on those ports.
+ And you'll also be able to perform operating system and service fingerprinting with end map.
+ So essentially understanding what service is running on a particular port and what operating
+ system is running on that host.
+ And this will be primarily done with end map.
+ You'll also have an understanding of basic understanding of how to detect and evade firewalls
+ with end map using very well-known techniques like packet fragmentation.
+ You'll also be taking a look at how to, again, pretty much identify whether there is a
+ state-from-firewall present, for example, Windows firewall, stuff like that.
+ And more importantly, you'll also be able to speed up or slow down end map scans depending
+ on the target environment and your own requirements.
+ So that's essentially what the learning objectives are.
+ Now, for me, I can boil all of these into one learning objective, and that is the fact
+ that you should be, by the end of this course, you should be extremely comfortable or proficient
+ with using end map to perform, again, active information gathering or host discovery ports,
+ scanning OS detection and service enumeration to a certain extent will obviously be expanding
+ on enumeration in its own course.
+ But by the end of this course, I'm comfortable and I'm certain that you will be proficient
+ with end map and you'll be able to use it in pinterest during this particular phase of
+ the pinterest.
+ So with that being said, I am really excited to get started with this course.
+ And I will be seeing you in the first video.
+ [BLANK_AUDIO]

@@ -1,0 +1,201 @@
+ email harvesting with the harvester. In this video, we're going to be exploring the process
+ of enumerating emails belonging to a specific domain, which is of course your target, through
+ the use of an open source tool called the harvester. And of course, the harvester works
+ quite similarly to a sublister where it utilizes search engines and publicly available, you
+ know, databases to identify emails that might have been leaked or that are available online.
+ So again, we're not performing active information gathering. This is all passive and all
+ of this information is publicly accessible. So again, we're going to be doing this from
+ Calilinux. And in my case, I'll be doing it from my Calilinux VM. And of course, you
+ can follow along if you want to. So I'm just going to switch over to my Calilinux VM
+ really quickly. The harvester is a powerful OSINT tool that every red team and pen tester
+ should have in their arsenal. So if you're looking to, you know, gather email addresses as
+ well as additional intel or information on a target organization, this is definitely a
+ tool that you should be aware of and you should incorporate into your workflow. As I mentioned,
+ your arsenal of tools. So the harvester is an open source reconnaissance tool really.
+ And it's primarily used to gather, you know, what you classify as OSINT, you know, OSINT
+ information or to perform passive reconnaissance. So you can use it to gather emails, subdomains,
+ IP addresses, et cetera, as well as a slew of other information. And the power of the harvester
+ is really dependent on the sources or the public data sources that you essentially ask the
+ harvester to query. And it is, as I mentioned, designed for early stage intelligence gathering,
+ you know, during a pen test or red team engagement. So in order for me to demonstrate this,
+ you can follow along on your own system if you so wish. I'm on a Calilinux virtual machine.
+ And I'm just going to navigate into the GitHub repo here for the harvester. And previously,
+ the harvester will, you know, pretty much have the same name with one small difference and that
+ was the capitalization of the H. So in the older version, it would be the harvester with a lowercase
+ H. In any case, as you can see, you know, described here, email subdomains and names harvester. So
+ OSINT and you can go ahead and, you know, get an intro to it. So I'll just go through, you know,
+ brief or provide you the brief intro, you know, or a description of what the harvester classifies
+ itself to be. So I'm not going to use my own description here. But the harvester, as it says here,
+ is a simple to use yet powerful tool designed to be used during the reconnaissance stage of a red team
+ assessment or penetration test. And it performs open source intelligence, also, you know,
+ abbreviated as OSINT gathering to help determine a domain's external threat landscape. Now,
+ in this video, the focus is really, you know, as the title suggests, email harvesting. But, you know,
+ one thing that you'll see is the harvester really does or gathers a lot more information or goes
+ beyond just gathering email addresses. So you may be asking yourself, well, how exactly is the harvester
+ doing this or achieving this? Well, the harvester works by performing passive reconnaissance. I should
+ say automating what you would be doing manually through, again, various OSINT sources are search
+ engines and, you know, public data repositories, et cetera. So the harvester works by performing
+ or automating passive reconnaissance together publicly available information from various online
+ sources, right? And the way it does this is by querying search engines like Bing, Baidu, Dr. Go,
+ it previously used to support search engines like Google. But that, of course, you know, is not in
+ place anymore for various reasons. Of course, we'll not get into that right now. But, you know,
+ rate limiting so on and so forth. In any case, in addition to search engines or querying search
+ engines and utilizing various type of search engine hacks or docs, if you will, in order to, you know,
+ search for information pertinent, a particular organization or domain. It also queries some very,
+ very useful public data repositories that you can actually see right over here, they're classified
+ as modules in the harvester's nomenclature. So you have a new bus. You also have Baidu here,
+ the Bing search, Microsoft search engine, Bing API, the brave search engine, that's quite new.
+ You also have census, search as age or commodeo certificate search, Dr. Go full hunt. And one
+ of the things you'll recognize or realize is that for some of these, you know, let's say powerful
+ data repositories or services like, for example, I'll just take one here that I can spot like
+ netless. You can see this is described as a showdown or census competitor. You require an API key.
+ So in order to use some of these passive modules or, you know, search engines or sources, if you will,
+ you will need to specify an API key, right? And some of these services, you know, are free or
+ offer you or provide you with the ability to create a free account with, you know, access to the
+ API or an API key. However, that API might have limits associated with it, usage limits, that is,
+ so that means you can only make a certain amount of requests per day. So this is all something,
+ these are all factors that you need to keep in mind. In any case, the great thing about the harvester
+ is you can get this version, i.e. the latest version, pre-packaged on Cali Linux. So if you
+ have a Cali Linux system, you should already have the harvester installed or pre-installed,
+ depending on whether you downloaded the VM image or an ISO. If you don't and you went for something
+ like the minimal ISO or something like this, you can always install it. Now, one of the things you'll
+ realize, if I type in the harvester in its old form, so that means without the uppercase H,
+ you'll get a message from the Cali developers themselves. Pretty cool. So you can see it says here,
+ the command harvester is deprecated, so you need to use the harvester, so with the uppercase H,
+ instead. So just a small little thing I wanted to point out. Now, if you want to install it,
+ I believe the package is still referred to as the harvester with the lowercase H, just a little
+ bit confusing, so I just want to clarify this. So I'll just perform a search here, and indeed it is
+ still identified via or it's still identified using the old form. And if I go to the Cali Linux
+ tool documentation page here, you can see this is indeed the latest version. And yeah, so
+ fairly easy. You have the install instructions there. You also have the restful harvester,
+ and then the harvester right over here. So just keep in mind that in order to invoke the latest
+ version of the harvester or the current version, you need to use the uppercase H. In any case,
+ I'm taking a bit more time, but this is quite important. So what we can do now is, and you can
+ actually see this is installed automatic in any case. In order to use it, you say the harvester,
+ and before we do anything, before we perform any information gathering, let's open up the help
+ page right over here. And you can see this quite a bit of info. So I'll just zoom out slightly.
+ So the first thing you can do is you can specify the domain or company name or domain name to search.
+ You then have the ability to impose limits where you might be asking what exactly are we limiting?
+ Well, you can specify or limit the number of search results. So the default is 500, which is
+ really something that accounts for a lot of domains or data sources. So generally speaking,
+ unless you require more results, the default limit for 500 search results should be okay. You can
+ also start with the result number. The default is zero. Again, that's something that you may not
+ need to modify as you're getting started. You can also utilize a showdown to query the discovered
+ host. Now, this is very important because the harvester has some features or functionality that
+ sort of take you from the realm of passive information gathering into the realm of active
+ information gathering. So you want to be very careful with the type of scan that you run.
+ You also have the ability to take screenshots of the resolved domains. That's extremely useful,
+ but you want to be very careful with this because in certain cases, depending on the target
+ organization or site or the domain, I should say, you may discover if you want to, you may discover
+ some subdomains that have been resolved. And those could be in the hundreds and you may end up
+ with quite a few screenshots. And that might not be something you want to do immediately before you
+ actually know the scope of what you're dealing with. And then of course, you have the ability to specify
+ virtual host. So, you know, this very finds the host named via DNS resolution and searches for
+ virtual host. Very, very useful. And then DNS server. So you can specify the DNS server to use
+ for the lookup and you can also check for potential domain takeovers. You can also, if you want to
+ perform DNS resolution, or if you want to do a DNS resolve, what this means is, you know,
+ perform DNS resolution on subdomains to see whether they're actually active or reachable,
+ if you will, because some maybe or could be private or you could, you know, you can really access them
+ from the internet. You may require VPN, so on and so forth. And then more importantly,
+ at the end here, you have your modules or your sources, as they're called here, which is denoted
+ using the hyphen B option. So this is where you specify the source that you want to, that you
+ want to harvest it to query for information from. So, you know, you have by doing, I'm starting
+ off with the search engines, Dr. Go, let's see what else do we have here? Yahoo, so on and so forth.
+ Now, some of these other sources, like, let's say, URL scan and the commode or certificate
+ search engine, as well as a couple of other ones here, are really relevant when you're performing,
+ let's say, you know, domain resolution or subdomain resolution, or you want to look for subdomains,
+ because that's what those data sources are useful for. So, let's take, you know, let's go through
+ a quick example. Now, before we, I get started with the practical aspect here, you know,
+ I've mentioned that, you know, the harvester works by performing passive reconnaissance,
+ and it does this, you know, by querying or getting information from various online sources,
+ like, you know, it query search engines, and various public data repositories, and it collects
+ a slew of information in addition to email addresses. Now, by leveraging these sources, the harvester
+ identifies and identifies patterns, and then extracts relevant data from indexed pages. So,
+ what I'm trying to point out here to begin with is that these sources are, you know,
+ firstly public. So, you know, this is still urgent. So, there's nothing illegal that you've done
+ thus far, because all of this info is publicly available. You're just using the harvester to
+ automate the retrieval of it in an organized manner. So, with that being said, let's, you know,
+ take a look at a very simple example. So, I'll use the I need domain, and I'll say the harvester,
+ and, you know, if I type in the domain, and I say, you know, the harvester, D, I can specify a
+ company name like so, and then let me just use a data source, like duck, duck, go, right? Let's
+ just see what we get, and there's a very important reason I'm doing this. So, I just say the target is
+ I need. I'm not specified the domain. So, it's now going to operate under the organization name
+ mode, which is, you know, yields slightly different results. So, there we are. We don't get anything,
+ but let's, whatever I wanted to get data from more than one source. Can you do that? The answer is
+ yes. The way you do that is you use a comma separated list. So, Dr. Go, let's try by do
+ how about being some specifically limiting this to search engines, right? So, there we go. You can
+ now see it's still, you know, using the organization name as opposed to a domain, which, as I said,
+ yields different types of results. So, you can see it's such as for being by do, Dr. Go, Yahoo,
+ and ah, interesting. We got one email, very nice, and we got one host. So,
+ jillay.ini, interesting, very interesting. So, this is the info that this is not really an email,
+ but you know, we can't really verify, because we don't have a dot com or anything of that sort,
+ but, you know, this is useful info. So, always important to, you know, extend the,
+ the, not extend, but play around with the various data sources. Now, as I mentioned, I limited that
+ initial scan to an organization name, and these sources I just specified, or I pretty much used
+ a search engine. So, why don't we try and extend this use by, you know, sort of adding the brave
+ search engine here as another data source. Let's see what else can we include. Let's try, because
+ some of these require an API key. Let's see, since we're using an organization name, I believe,
+ Hunter should work, I believe, without an API key, if it does, it doesn't really matter. You can
+ see there, we are still missing an API key for Hunter. That's not really an issue. And I believe,
+ let's see. So, being by do, are we getting, all right, so Yahoo, that looks like it's almost done,
+ and Dr go. Okay, so I'm guessing this is being caused by the brave search engine. So,
+ kind of the content encoding. So, PR, that's weird. So, okay, we can get rid of this. Let's try one
+ more here before I give you a different example. So, if I try URL scan, now I'm sort of going into,
+ or including data sources that you'd not typically, you know, associate or call a search engine.
+ In fact, let me just get rid of brave. I think that's what's causing the issue, and I'll get rid of
+ that there. So, let's see whether we get anything from URL scan.
+ All right, I think we're almost done here. All right, same results. So, now let's change it up a
+ little bit. Instead of just specifying the organization name, let's specify a domain, which, as I
+ mentioned, will yield. Typically, this will yield a lot more information. For obvious reasons,
+ you actually have a concrete target now. So, let's see whether we get anything more. And,
+ of course, you'll see the information is not going to be limited to just emails. But, as you can
+ see here, we have hosts. So, we found 17 hosts. And remember, this is all publicly available
+ information, or Ocent, right? So, it looks like we found quite a few subdomains here. Very nice,
+ interesting. So, as a pen tester, you know, this gives you a fairly good starting point, or gives
+ you an understanding of what the external, you know, threat surface is with regards to iNi.com.
+ And we also have IPs here, which again, equally important. And you can also perform some DNS
+ resolution if you want. Over here, let's see, this gives us a list of links. I'm not sure,
+ interesting URLs found, okay? Interesting. So, it might be interesting to explore that. And some
+ ASNs right over here. So, you know, I can save all that info, you know, as I'm doing right now.
+ So, on and so forth. And why don't we sort of extend or expand this a little bit?
+ So, we take a look at, I'm just going to go into the help page here and take a look at some of
+ these additional sources. Why don't we, so we have Dr. Goh Baidu Bin Yahu URL scan.
+ What about DNS dumpster? That's always a good, by the way, DNS dumpster is a free service,
+ or website, .com. That allows you to, you know, perform DNS reconnaissance. So, I believe the
+ harvester has that module, or has that as a source here, but I'm not sure it works.
+ Ventestool is also a good one, but let me see. DNS dumpster. That should be here somewhere.
+ So, let's see. Ventestool security, I don't think it's there anymore.
+ I believe it was, or unless I'm missing, I'm missing something. So, if the NS dumpster,
+ let's also try Ventestools. I don't think we need your own API for this.
+ We probably do. Yeah, DNS dumpster is no more, but I believe it was there. So, let me
+ missing API key for Ventestools. Okay, so we'll just skip or ignore that. Let me go ahead and
+ get rid of this there. So, URL scan, let's include CRTSH. I will also include, let's try Intel X,
+ and then we also have OTX. So, Ilya involved there. Rapid DNS, I think that's a good one.
+ I'm sure some of these require an API key. Let's try a virus total. That will definitely require
+ an API key, who is XML. That's a good one. Tomber. Okay. Okay, so it looks like all three of those
+ ones require an API key, which I said are fairly simple to obtain. In most cases, they allow it to
+ create a free account and you get an API key. So, it looks like OTX is good there. So, rapid DNS,
+ as well, URL scan that I expected to work are fantastic. So, now we get a lot more information now.
+ So, in terms of subdomains, there's quite a bit of stuff in here. So, okay, this is actually more
+ than I expected. Looks like there might be some interesting stuff going on here. So, hosts found.
+ So, this is where the DNS resolution probably becomes useful, but do we have any emails? So,
+ we have some interesting links or URLs here. That's fine. So, interesting links. Where are the emails?
+ So, nothing in there. IP is found. Not seeing any emails here. No emails found. No people found.
+ Okay, but you get the idea. Now, if I try, just going to try a different domain now, one that you're
+ probably familiar with, that's the zone transfer.me service, which is used to teach DNS zone transfers.
+ You are free to test this or to perform reconnaissance on this domain. It's a service that, as I said,
+ is there to teach DNS reconnaissance, but it serves as a really good example of how powerful
+ the harvester can be. So, I'll just use my previous scan here, and I'll just say, sort of I need
+ .com zone, transfer.me, and I'll get rid of some of the, in fact, actually, we can leave it as it
+ is, and this should give us some emails. Of course, as I said, you can also utilize the organization
+ name if you so wish. So, I will wait for this to complete, and there we are. So, wrap the DNS,
+ and then URL scan, I believe. There we are. Nice. Yeah, who? Okay. So, we get hosts here now,
+ and then emails found. So, there we are. That's an accurate email address there, and then,
+ of course, IPs, interesting URLs, which, again, zone transfer.me has this set up, so you can actually
+ find interesting things. That's the intention of the service, and it's used to train users or
+ end-testers on how to, in this particular case, perform a property and a reconnaissance. In any case,
+ that is the harvester and how to use it. Of course, there's many other domains I could have used as
+ an example, but I just wanted to show you the functionality and the currently active data sources.
+ Do note that the data sources are likely to change. As I just mentioned, DNS dumpster was here one
+ day, and today it's not. So, it's very important that you keep that in mind. In any case,
+ that's going to be it for this video, and I will be seeing you in the next video.

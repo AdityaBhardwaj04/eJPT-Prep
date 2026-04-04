@@ -1,0 +1,95 @@
+ So now that we've got an idea as to what we'll be covering the course, we obviously need
+ to kick this course off by touching on the primary process that we are going to be performing
+ with NMAP and that is active information gathering.
+ So in the previous course where we took a look at information gathering, we were primarily
+ exploring passive information gathering, now we did touch on active information gathering
+ towards the end of the course, but we're now going to be diving deep into that.
+ So in order to understand what we'll be doing, we need to have an understanding as to where
+ this falls within a generalized penetration testing methodology.
+ So for example, I've just put one together here, let's sort of outline at a high level
+ the phases involved in a pentast.
+ So you start off with information gathering, you then have enumeration, which can also
+ be collapsed into information gathering, but generally speaking, I like to consider it
+ its own phase, you then have exploitation, which again can also be considered vulnerability
+ analysis.
+ And then of course, you have post exploitation and cleanup and then of course reporting.
+ So we're currently in this phase here where we've taken a look at passive information gathering
+ using sources that are publicly available, and we're now taking a look at active information
+ gathering, which means we need to get started with network mapping, which is essentially
+ the process of mapping out the network that you're connected to as a pentast, that you
+ will be faced with this quite a few or quite a lot, I should say, where the process itself,
+ which we'll be exploring in the next video, essentially involved just understanding the
+ topology of the network that you're connected to, which of course involves firstly identifying
+ the active host on the network, identifying any potential subnets that may exist, stuff
+ like that.
+ Those discovery, port scanning, service detection and operating system detection, and then of
+ course, when we move to enumeration, you're just trying to take the information you gathered
+ from the active information gathering phase, for example, the open ports and the services
+ that are running on those ports and trying to extract some additional useful information
+ from those services running on those open ports on those active hosts within a network.
+ And then of course, from that point on, we would typically go to vulnerability analysis
+ and threat modeling where you'd try and see whether any misconfigurations exist within
+ those services, whether any of those services are affected by vulnerabilities, perform some
+ threat modeling to find the lowest hanging fruit, sort of the easiest way in.
+ And then you move to exploitation where you develop or modify existing exploits, try and
+ exploit particular services, which you already will already be taking a look at in its
+ own course quite heavily.
+ So the bottom line is that this phase here really feeds the rest of the pentas.
+ Not to say that passive information gathering is not important, it definitely is.
+ But active information gathering is very important and it's important for a couple of reasons,
+ but more of which will be exploring, but it's essential that you perform this phase as
+ thoroughly as possible.
+ And that's why we're going to be focusing really on one tool and ensuring that you understand
+ what exactly is going on when you type in or when you run an enmap scan.
+ And you know, continuing on with the methodology from that point on, you have post exploitation
+ where you typically start with local enemoration, you elevate privileges if required, you gain
+ access to hashes or credentials, you establish persistence on the system, there may be instances
+ where you may need to again evade detection.
+ And then you can perform lateral movement or pivoting to other systems within the network.
+ And then of course you move to reporting and cleanup where you take the results of your
+ engagement for them into a report, and that's what you sell to the client.
+ So that pretty much encapsulates the generalized pentesting methodology in a nutshell.
+ And of course, this process is cyclical, especially when you talk about lateral movements.
+ So once you gain access to another system within a target network, you then go through
+ the same post exploitation phase where you again perform local enemoration, so on and
+ so forth.
+ This will become clear as we progress.
+ But the bottom line is that service enemoration, vulnerability analysis and thread modeling,
+ exploitation, and consequently the other phases, all stem from the information you gathered
+ during the active information gathering phase specifically.
+ And more importantly, when you're talking about exploiting a particular host, whether
+ it be a Windows Linux, BSD, macOS system.
+ So that brings us to active information gathering.
+ And again, I know you're familiar with it as a concept if you've gone through the previous
+ course, but active information gathering in the context of a penetration testing refers
+ to the phase of the assessment where the tester actively interacts with the target system
+ on network to collect data and identify potential vulnerabilities.
+ This phase involves techniques that go beyond passive reconnaissance or information gathering.
+ Passive reconnaissance or information gathering being a process where information is gathered
+ without directly interacting with the target.
+ And again, in the case of active information gathering, it typically includes activities
+ like scanning, probing, and direct interaction with network services or services that are
+ running on a particular host within a network.
+ And I've sort of built out this hierarchy tree here that sort of outlines the differences
+ between the two, but also outlines what we'll be doing specifically in this course, but also
+ the sister course, which is enumeration.
+ So we've taken a look at passive information gathering where we took a look at, what
+ to do when you have a domain, how to perform a who is look up, how to identify the owner
+ of a domain, the IP address owner or the owner of a particular block of IP addresses, how
+ to perform passive DNS reconnaissance, how to perform reconnaissance via social media
+ through leveraging social media profiles, how to utilize search engine docs or in the case
+ of the previous course, Google docs to again find information that is publicly available.
+ And of course, how to leverage search engines correctly.
+ So we're now in the active information gathering course, and primarily in this course going
+ to be focusing on scanning, and then enumeration will be covered in its own course.
+ But primary objective here is network mapping, host discovery, port scanning, service and
+ operating system, a fingerprinting, and this will all be contextualized through the use
+ of enmap.
+ So while we will be covering, well, these techniques may seem few in terms of their number,
+ we'll also be exploring how to efficiently work with a tool like enmap.
+ So you may see additional videos within each of those sections.
+ With that being said, that sort of sums up my very brief introduction to active information
+ gathering, and it sort of gives you an idea as to where we are and what our objectives
+ are.
+ Without out of the way, we can now move on to the next phase.
+ And with that being said, I'll be seeing you in the next video.

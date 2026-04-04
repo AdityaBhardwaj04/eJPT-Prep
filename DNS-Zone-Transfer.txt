@@ -1,0 +1,266 @@
+ >> DNS zone transfers. Welcome to the active information gathering phase or section of this course.
+ We're going to be starting off by taking a look at the DNS zone transfers.
+ Now, before we do that, we need to get an understanding as to what DNS is and how DNS servers or
+ name servers work and more specifically how they can be abused by attackers or penetration
+ testers to obtain more records from DNS server for a specific domain or target, if you will,
+ but more specifically a domain. So what is DNS? And there's a good reason why I'm covering
+ this now as opposed to when we were performing passive DNS reconnaissance. Well, DNS stands
+ for domain name system. It is a protocol that is used to resolve domain names or host
+ names to IP addresses. Now, why is that important? Well, during the early days of the internet,
+ users would have to remember the IP addresses of the sites that they wanted to visit. Because
+ when you type in Google.com into your browser into a modern web browser, your web browser
+ really doesn't know what Google.com is, right? Because the actual server that's hosting
+ the website doesn't have a domain name or cannot be natively accessed via a domain name.
+ It has an IP address, right? And that's how you typically interact with it on a network
+ level. Well, this is where DNS comes into play, right? So DNS was essentially created to
+ solve this issue among many other issues, but it essentially allows your browser to resolve
+ an IP address or a domain name to an IP address, right? So when you type in Google.com in
+ your browser, your browser says, OK, Google.com, it then makes a request to the DNS server
+ that your system has been configured to use. And it says, hey, this user here is trying
+ to access Google.com. Could you please tell me the IP address of Google.com so that I can
+ make a request to that IP address. And then the DNS server says, OK, Google.com, I have
+ that here. Here's the IP address. And the browser then makes a request, the web server
+ then responds with the web page. And it's then rendered in your browser, right? So,
+ as I said, you know, during the early days, when you had to type in IP addresses, you know,
+ IP addresses are very difficult to remember because, you know, they're numbers and human
+ beings remember names instead of numbers. So that's why we have domain names. So Google.com
+ is a domain name easy to remember. You'd pretty much never forget it for the rest of your
+ life. You know, it's easy. It's much easier to remember an address like Google.com instead
+ of 172.56.91.2 or whatever the case. So what is a DNS server also known as a name server?
+ Well, a DNS server is essentially like a telephone directory that contains domain names and
+ the corresponding IP addresses amongst or among many other, you know, records. So believe it or not,
+ you currently use a DNS server, right? Now, where or what DNS server you use is primarily
+ based or, you know, is primarily dependent on your internet service provider. So if you
+ ever log into your router, you should see that a DNS server IP address has been provided
+ there. So that means that all requests going through that through that router, you know,
+ will be will essentially go through or all requests will be made to that DNS server. Now,
+ there are a plethora of public DNS servers that have been set up by companies like Cloudflare,
+ their DNS server addresses 1.1.1.1 and Google, for example, their DNS server is 8.8.8.8. These
+ DNS servers are very popular primarily because they contain records of almost all domains on the
+ internet. So again, the domain, the actual DNS servers provided to you by your ISP are, you
+ know, pretty much contain most or all of the, you know, it contains, they contain records
+ of all almost all of the domains on the on the internet, but individuals typically utilize
+ Cloudflare like myself. So within your operating system, you can actually configure what DNS server
+ you want to use for requests. So on Windows, you can click on, you know, the networking options
+ and, you know, modify your adapter options to essentially make requests to any of these
+ public DNS servers provided to you by Cloudflare or, you know, by Google, for example,
+ or you can use the default ones, you know, set or configured within your default gateway or your
+ router, which I'm going to assume is going to be the case for most of you. All right. So what
+ is typically contained on a DNS server or a name server for, you know, for lack of a better
+ word, well, we have records, right? So I've mentioned these records previously during the passive
+ information gathering section of this course, right? So we typically, these are, these are a list
+ of DNS records. It's not by any means exhaustive, but we typically have A records, which resolve
+ a host name to a domain name, or sorry, resolve a host name or domain name to an IPv4 address. So
+ when we were, you know, utilizing DNS recon or a tool like host, and we typed in, for example,
+ hosttackasplay.org, it would essentially provide us with the A record for that domain name,
+ which is the IPv4 address. When you see the, the AA, AA record, that resolves a host name to an
+ IPv6 address. When you see NS, that is, that's essentially reference to the domain, the actual
+ domain name server. You then have the MX record, which resolves a domain to a mail server. We then
+ have C name, which is, you know, used for domain aliases, TXTs, a text record, the H info, or
+ that's used for host information. And then you have SOA, the SOA record, which is very important,
+ that is the domain authority. You also have the SRV record, which is your, you know, the service
+ records. And then, of course, you have PTR, which resolves an IP address to a host name. All right,
+ so, you know, these are, these are records that are typically, you know, that you typically find,
+ you know, whenever you're dealing with DNS or whenever you're performing DNS reconnaissance
+ regardless of whether it's passive or active. So what is DNS interrogation, right? Because what
+ we're primarily doing here is performing DNS interrogation. I remember this is an active
+ reconnaissance technique. DNS interrogation is the process of enumerating DNS records for a
+ specific domain. Now, we had done this previously with tools or sites like DNS dumpster. However,
+ the process with that, the problem with that is, you know, that will only give you so much with
+ regards to a records or MX records. The objective of DNS interrogation is to probe a DNS server to
+ provide us with DNS records for a specific domain, most specifically additional records that we
+ might not have had access to previously. Now, this process can provide us with important
+ information like the IP address of a domain, subdomains, or mail server addresses, etc, etc. Now,
+ how can this, how can we obtain more records from a DNS server with regards to a particular domain?
+ This is where DNS zone transfers come into play. So in certain cases, DNS server admins may
+ want to copy or transfer zone files from one DNS server to another. A zone file is essentially,
+ you know, a file that contains, you know, records pertinent to a particular domain. And when
+ they want to do this, they utilize a functionality called a zone transfer. Now, if this is left misconfigured
+ and unsecured, this functionality can be abused by attackers to copy the zone file from the primary DNS
+ server to another DNS server, right, typically our own. And, you know, a DNS zone transfer can
+ provide penetration testers or provide us with a holistic view of an organization's network layout.
+ So furthermore, in certain cases, internal network addresses may be found on an organization's DNS
+ servers. So we may be able to find additional subdomains for the company's internal network,
+ etc, etc. This is something that you'll see. We will be targeting the zone transfer.me website.
+ So again, you can do this on your own calendar next VM or your own penetration testing
+ distribution. I'm just going to switch over to my calendar next VM. And we can get started.
+ This will make sense as we actually go through the process. And I'll just show you the difference
+ between performing passive DNS recon and active DNS recon. And then we'll take a look at how to
+ perform a DNS zone transfer to obtain more information or more records from a DNS server regarding
+ a particular domain. So I'll just switch over. All right. So I'm back on my calendar next VM.
+ And I'm currently on the zone transfer.me website. So as you can see, this website was set up to
+ teach, you know, students about DNS security and most specifically problems related to DNS
+ zone transfers, right? So again, this is a really, really cool resource that you can use. It's
+ a publicly available and they've provided you with permission to use it. So, you know,
+ you should be good on that front, right? So again, this will give you a rundown as to how to
+ perform a DNS zone transfer with a utility called a dig, which we will be exploring. Now,
+ if we go to DNS dumpster.com and we type in, you know, zone transfer.me, which is the target website,
+ right? So zone transfer.me. And I'll just click on search there. You'll see that it's going to
+ provide us with the DNS servers or the name servers, if you will. So this is the primary one. And then
+ there's a secondary one. And it provides us with the with both of the name server or DNS server IP
+ addresses. And then it provides us with records like the MX records, which is the used to resolve
+ mail servers and then TXT records and the host records, which are, you know, A records here.
+ So you can see, passively, this really doesn't give us much information. And you know,
+ the same can be obtained with a tool like DNS recon. So we say DNS recon, D zone transfer,
+ zone transfer.me. We'll give this a couple of seconds. And I'll just zoom in here. So you can see,
+ this will give us more records, but you'll actually see what I'm talking about in a couple of seconds.
+ So this will try and enumerate all of the DNS records that I mentioned. And in this case,
+ it looks like we have an error when we're, you know, when it's enumerating SRV records, which is
+ perfectly fine. That's a problem with the tool. But you can see, we get the SOA record here.
+ So that's, as you can see here, that's the SOA record. The SOA record is the domain authority.
+ And then of course, we have the primary name server here. And then of course, the secondary name
+ server. So we have NSZTM1.dg.ninja. And then the corresponding IP address for that particular name
+ server. And then we have the MX, the MX records here. This is, you know, the mail server for this
+ particular domain. And then of course, we have the a record, which points to the IP address of the
+ web server. If it's not being protected by a, by a proxy or web application firewall, which we
+ covered in the previous section of this course. Now, again, you can also utilize other tools that,
+ like, for example, DNS enum, which will get to in a second. So we type in DNS enum and then help.
+ The reason why it did not cover DNS enum is primarily because this also performs active DNS
+ reconnaissance, which again is valid now, but was not valid when we were performing passive DNS
+ reconnaissance. So DNS enum can essentially enumerate the records that are publicly, that are
+ publicly available. And in addition to doing that, it can also be used to perform ADNS zone
+ transfer automatically, which is really great. And, you know, you know, it can also be used to
+ perform ADNS brute force, which can be used to identify records more specifically subdomains,
+ at least from my experience, by performing a brute force, you know, and trying to identify
+ records that way. But that's not something that we'll be exploring in this video because it's
+ beyond the scope of what we're covering. Now, one thing that I wanted to point out that's
+ very important is before DNS, your computer would typically utilize the host file. Now, the host
+ file is present on all operating systems. On Linux, it's stored under the, let me just open it
+ up with them. It's stored under the Etsy, and it's the host file here. So if I open this up,
+ and I'll just provide my password with Kelly, this contains a list of host names firstly,
+ and their corresponding IP addresses, as well as domain names and their corresponding IP addresses.
+ Now, because we don't really need the host file in this case, you can see that we don't have any
+ mapped domain names to IP addresses, but that's one way that, you know, users or individuals
+ were typically, you know, navigating around the issue of not having a system to automatically resolve
+ domain names to IP addresses. So this is sort of like your local DNS server, if you will, but it's
+ good not to think about it in that way. So I'll give you an example, right? So let's say on my local
+ network, the IP address of my router is 192.168.1.1, which it is. You can see three directs me to the
+ admin panel of my router. You know, I need to remember this IP address to access the admin panel,
+ but I can also within my host file map this IP address to a local domain. Remember, this is local,
+ which means it cannot be accessed on the internet because this record is not present, you know,
+ on public DNS server. So in order to do this, I would say 192.168.1.1 and you can try this on your
+ network. And I can say, I can map it to the following local domain. So I can say router.admin.
+ All right. So I'll write and quit. And now if I open up a new tab here and I say router.admin,
+ you can see it results to that local IP address. So you can now see how DNS works. And this is
+ something that I just wanted to point out, right? So fairly simple to understand. And, you know,
+ we can actually perform a few tests on it before we take a look at how to perform a DNS zone transfer.
+ So again, you can utilize the host file, you know, whenever you want to add, you know, custom,
+ or whenever you want to map a specific domain to an IP address. So I'll just get rid of that there
+ because I don't really really require it. And I'll write and quit. All right. So let's talk about
+ zone transfer. So I'm just going to go back to zone transfer dot me, right? And you can see that
+ the domain is on transfer dot me. And the two name servers are nszpm1.digit.ninja and nszpm2.digit.ninja.
+ Feel free to use this domain in your training, et cetera, et cetera. So we can easily perform
+ a DNS zone transfer. Now in order for this to work as I mentioned in the slides,
+ the DNS zone transfer functionality must be enabled on on any one of those name servers,
+ primarily the primary DNS server or name server, if you will. Now, as I said, we can do this automatically
+ using a tool called DNS enum. And we can say DNS enum zone transfer dot me and it enter. All right.
+ So we'll give this a couple of seconds. And the reason for that is very important. All right. So
+ it's performing a brute force automatically, which is not something that I wanted to do. But I'll
+ explain a couple of things. So you can see that firstly, I'll give you what we could, you know,
+ publicly access previously or passively access. We have the host address. This is the a record,
+ which points to the IP address of the web server. You then have the name servers here and their
+ respective IP addresses. And then you have the mail servers. Now it's going to try and perform a
+ zone transfer and we'll get the bind versions. Now you can see the zone transfer is successful
+ and it performs it on this particular name server, right. And it provides us with all the records
+ that were stored on that name server. So now in addition to getting just this information like
+ these a records and MX records, you can see we get other records here. So for example,
+ we have a few TXT records that we could not access previously. We also get a PTR record. We get
+ a subdomain here. And in this case, you know, we'll actually get into that. But for example,
+ this one looks potentially interesting. So it looks like there's a subdomain called Canberra
+ Office. zone transfer.me, the a record points to this particular IP. So that's something that we
+ couldn't identify previously, right. And you know, that's something that we also could not identify
+ by performing, you know, subdomain enumeration with a tool like sublister, which was doing it
+ passively. So you can see that we aren't able to access this on the internet, which pretty much
+ means that this is an internal DNS record. So this could possibly be referring to this could
+ possibly be pointing to an IP address within the company's internal network, which is a huge
+ security issue. We also have the following the following record, which is a TXT record,
+ which essentially, you know, just provides us with the following information. In this case,
+ it's cmdx.zone transfer.me. We can try and access that. And of course, you know, this is,
+ you can see server.found, which makes sense because that's a TXT record. And you know,
+ you can see there are a couple of interesting pieces of information that I've been added in the TXT,
+ you know, the TXT records here. So for example, hi, as I said, this was set up to show you how to
+ perform ADNS zone transfer. So you can see that we have a few, these are the actual name servers
+ here, and these are the corresponding domains. So internal.zone transfer.me, which pretty much confirms
+ what we were already saying, right? That, you know, some of these subdomains may be, you know,
+ some of these records may be, you know, pointing or resolving subdomains to internal network addresses
+ and vice versa. And then, of course, you can see we have a couple of other subdomains that point
+ to a that, you know, are a records here or, you know, IPv6 addresses or AA a records and so on and
+ so forth. We can also see that, for example, staging.zone transfer.me has an alias of Sydney Opera House
+ .com, which means if we try and access staging.zone transfer.me, and I think that this will work because it's
+ a C name record, it'll redirect to, let's see, it will redirect to Sydney Opera House .com, which in
+ this case, it looks like it failed, but that could primarily be because, you know, this is an internal,
+ you know, this is an internal record. Most of them appear to be, you know, that appears to be the case
+ for most of them. And then, of course, you can see there's a couple of other ones. It also then
+ performs a zone transfer on this particular name server here. And in this case, it looks like we
+ get a couple of other records that we weren't able to get previously from this one. Or it actually
+ looks like it's pretty much the same thing. So, nothing new there. We can try and maybe access
+ office.zone transfer.me, but you get the idea. This is very important information because, as I said,
+ if we are able to get internal IP addresses, then, you know, we pretty much are getting on, you know,
+ a very good idea as to what the internal network infrastructure looks like. And we're, you know,
+ identifying subdomains that might be useful once we gain access to the target network. So,
+ that is how to perform ADNS zone transfer with DNS enum. Now, you can also perform a zone transfer
+ with dig. If you're not familiar with what dig is, I can just type in, for example, what is dig.
+ And you can see dig is ADNS look up utility. So, you can take a look at the usage instructions here.
+ We need to specify the name server and then the actual domain, which is our target. So, we can
+ essentially type in, you know, dig and then AXFR, that is the zone transfer switch. And then we specify
+ the actual name server here, which, in this case, let's see if we can identify that there. So,
+ let's try this one first. And then we have, you know, zone transfer. All right. And as you can
+ see, we've performed the DNS zone transfer with dig. And I really like using dig because the problem
+ with a tool like DNS enum is it performs a lot of checks. And most of which you can really control.
+ And then goes ahead and performs DNS brute force. But in this case, you can see we get, you know,
+ different types of records that, you know, firstly, we were able to get publicly. And then, of course,
+ internal ones here. So, yeah, that's how to perform a DNS zone transfer. And, you know, some of these
+ may be public, you know, these domains may be, but some of these domains may be accessible on the
+ internet, which means you can also target them or add them to the scope of the systems that you're
+ testing. So, you know, you can test them out for yourself. So, for example, VPN of zone transfer,
+ dot me, let's see if that works. Some of these servers may not be hosting anything, you know,
+ primarily because that's not really the objective of this project. But, yeah, that's how to perform
+ a DNS zone transfer. Now, one thing I want to point out is, let's say we say DNS recon the hackersploit.org,
+ right? Now, in my case, I'm using Cloudflare, you know, as my, I'm using Cloudflare. So, the name
+ server will point to the, you know, the name servers will be, will essentially be the Cloudflare name
+ server. So, for example, if I wanted to perform a DNS zone transfer on hackersploit.org, maybe with
+ the tool like DNS enum, I could just specify that here. And of course, this would fail because
+ zone transfers have been disabled or, you know, the Cloudflare name servers or DNS servers do not have
+ that option configured, right? Because they know how to secure things correctly. But if I type
+ that here, you can see that the zone transfers fail. And then it'll start performing a DNS
+ brute force. And you can actually view the actual file or the word list that is it is using.
+ And let me explain what's happening on that front. So, if I get out the content of this file,
+ you can see that it's going to, in this case, there's quite a few words here. And in my case,
+ you know, in most cases, DNS brute force can be used to identify different types of records,
+ primarily subdomains as, you know, that makes the most sense. And of course, you can utilize a tool
+ like DNS enum or you can utilize a tool like fierce, which I'll cover right now. So let me just
+ clear my terminal. And if I type in fierce, you can see that it doesn't give us any information
+ regarding the tool. Does it have a man page? No, it doesn't. If I say fierce and open up the help
+ menu here, you can see that fierce is a semi lightweight scanner that helps locate non-contidious
+ IP space and host names against specific domains. It is really meant as a precursor to NMAP,
+ Unicorn scan, an SSNICTO, etc. Since all of those require that you already know what IP
+ space you're looking for, this does not perform exploitation and does not scan the whole internet
+ indiscriminately. It is meant specifically to locate likely targets both inside and outside a
+ corporate network because it utilizes DNS primarily. You'll often find a misconfigured networks
+ that leak internal address space as, you know, we were able to do with, you know, with the zone
+ transfer for zone transfer.me. And, you know, that's specifically useful in targeted malware. So
+ to perform the brute force with fierce, it really is very, very simple. You simply specify,
+ you simply type in fierce and then, you know, DNS. And you can then say, for example, example,
+ you know, or in this case, we can type in zone transfer.me. And this will not perform a DNS
+ zone transfer and then specify the word list. So if I enter, it performs the zone transfer,
+ but you can also disable that if you wanted to. So I believe there is a switch for that.
+ So, for example, if I wanted to perform a DNS brute force on hackersplay.org,
+ you know, in order to identify other records that we might have missed. And more specifically
+ subdomains, you can see that the DNS zone transfer fails. And it's going to check for wildcard DNS
+ that, of course, fails. And then it's going to perform, you know, the following amount of tests
+ based on the entries contained within the default word list. Now this is going to take a while.
+ And this is definitely active information gathering because you're now actively engaging with
+ the, the target. And you can see in this case, it's already been able to obtain subdomains.
+ And this is something that we had trouble with when we were performing passive DNS reconnaissance.
+ So it provides us with the, you know, in this case, it looks like we have two A records for
+ community.hackersplay.org, which probably means that it is behind a cloud flare again. And,
+ you know, that this isn't being protected by a proxy. So that is going to conclude the
+ practical demonstration site of this video. All right. So that concludes the active DNS
+ recon section of this course. We've covered DNS reconnaissance quite quite a bit. We're now
+ going to turn our attention to performing scanning. And more specifically, we're going to be starting
+ off by taking a look at how to perform host discovery on a network that you've gained access to.
+ So this, we're now going to assume that you have gained access to a target network. And, you know,
+ this is pretty much the case for when you're performing a penetration test on an internal network.
+ And you're provided with access to the internal network. So your first objective is to identify
+ all systems on the network. And we're going to be taking a look at how to do this with NMAP. So I'll
+ be seeing you in the next video.

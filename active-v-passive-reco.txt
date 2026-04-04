@@ -1,0 +1,101 @@
+ Passive versus active reconnaissance. Hello everyone and welcome. In this video, we are
+ going to be taking a look at what passive reconnaissance is and what active reconnaissance
+ is or information gathering. Remember in the previous video I mentioned, I'll be using
+ that term interchangeably by the idea here is to understand the difference between the two,
+ what they entail and I'll also be providing you with a recon strategy that I use. So to
+ get things started, let's take a look at what the objectives are in a bit more detail.
+ So by the end of this lesson or video, you will understand the difference between passive
+ and active reconnaissance, you'll have a simple repeatable reconnaissance strategy that
+ you can follow before you use tools or before you actually begin performing information gathering
+ on reconnaissance. And the key thing here is that this video insofar as it covers the actual
+ methodology or strategy will only be focused on just that the methodology will then be implementing
+ this or taking a look at how to implement it with tools later on in this course as well
+ as in the other courses in this learning path. So proceeding on, when we talk about reconnaissance
+ by this point, you should already know this, but if you don't, there's perfectly fine reconnaissance
+ or information gathering in pen testing typically falls into two main categories. You have passive
+ and you have active, right? And hopefully the words themselves for the meanings of the words
+ give you an understanding as to what they entail, but if not, don't worry. That's what I'm going
+ to be explaining. So getting started with passive information gathering, passive reconnaissance
+ or information gathering involves collecting information from a target, regardless of what that
+ target is without directly interacting with the target or target systems, right? So what does this
+ mean? It means that you're not performing an enmap scan where you're actively probing the actual
+ target system or the target network. So the characteristics of passive information gathering
+ are A, no direct connection to the target or target servers. There's a lower risk of detection
+ because you're pretty much your techniques are passive, right? So you're most likely or most
+ commonly going to be leveraging passive techniques using information that's already publicly available,
+ so on and so forth. And another characteristic is that it's usually performed first or before
+ active information gathering. And the reason for that will become apparent later on in this video,
+ but also during this course or during the course of the course. Examples of passive recon data are
+ things like domain registration information. So if you've been provided or you've been tasked with
+ performing a pen test or for a company and one of the targets in scope is there is their public
+ website, then you'd be start with passive information gathering or reconnaissance and you start
+ off with things like domain registration information, DNS records, to better understand the
+ infrastructure, public website content, search engine results through techniques like search engine
+ hacking or Google docking, more specifically. And another example would be publicly available email
+ addresses. Pretty much what you're doing is you're looking at what's publicly available, what is
+ accessible publicly. And that's what makes these techniques passive. You then have active information
+ gathering, which is sort of in direct contradiction to passive information gathering just based on
+ the technique itself. So active reconnaissance or information gathering involves direct interaction
+ with target or target systems. And the characteristics are you're now probing the target. So you're sending
+ traffic to a target, let's say server or a website. So think of an enmap scan performing a directory
+ brute force on a website, performing fuzzing on a website application or an API endpoint. Another
+ characteristic because of what you're doing, the fact that you're actually interacting with a target
+ system is there's going to be increased visibility. So if any of those systems have logging and those
+ systems are being monitored, your interactions are going to be visible. So you need to keep this in mind.
+ You then have another characteristic, which I've mentioned already and that active information
+ gathering is typically performed after you've performed passive reconnaissance. So the reason why
+ passive recon comes first is because you use passive reconnaissance to identify things or to identify
+ targets to learn more about an organization. And then once you've learned what you needed to learn
+ about an organization based on whatever is in scope, you then move on to active information gathering.
+ So active information gathering only makes sense when you've identified a target, you know,
+ what it's used for, how it works, what tech stack it's using. In other words, to simplify it even
+ further, using an example, if you're targeting a website, you don't move directly to active
+ information gathering and you start fuzzing the website or web application or performing a
+ directory brute force. You understand how to just based on what is publicly available. You understand
+ what tech stack it's using. Is it built using PHP? And all of this is all passive, right? And once
+ you've understood that, you then with that information, you're able to tailor your active information
+ gathering specific to that particular target depending on or based on how it's set up, how it works,
+ etc. Another example of active recon data would be things like live hosts, open ports, running
+ services, network responses, etc. So I just want to reiterate the key point here is that you always
+ start with passive reconnaissance before moving to active reconnaissance. So what information are we
+ trying to collect when we're referring to information gathering as a whole? Well, during information
+ gathering, your goal is to build a map of the target. So domains and subdomains, IP addresses,
+ hosting infrastructure, technologies and services, open ports on target servers, and of course,
+ publicly exposed or publicly available information. So this is an example of your typical
+ recon mapping flow where you define the target scope or you have it already defined. You then
+ begin with passive reconnaissance. Passive reconnaissance includes things like checking up domains
+ and subdomains through passive techniques, because you can also perform subdomain enumeration.
+ You can perform it actively, but when we're talking about passive reconnaissance, you want to limit
+ your your techniques to just those that are passive in nature. And I've already described what
+ constitutes passive, whether you're looking at it from a methodology perspective or technique perspective,
+ but more importantly, a tool perspective. You then have things like enumerating DNS records,
+ performing a DNS lookup. You can use tools like DNS enum DNS recon, who is data to get more
+ information about a particular domain, who owns it when it was registered, when it's expiring,
+ very, very important website footprinting. So this means actually navigating around the website,
+ using plugins like what web and built with in your browser to understand what technologies
+ the website uses and then leveraging OSINT or open source intelligence or things like search engines,
+ emails, breach awareness websites, etc. And then in addition to that, you have more specific
+ technology, finger printing, which we'll actually get to. And then in the case of active reconnaissance,
+ you have host discovery, port scanning, basic service identification and enumeration and other
+ techniques that are active in nature like DNS zone transfer, attacks or at least performing the
+ tests. Once you're done with active reconnaissance, you then document and organize your findings,
+ and then you use the information you get from the information gathering phase of a pen test
+ to perform the additional enumeration and subsequently exploitation. So here I'm now going to lay out
+ a strategy for you when performing information gathering all reconnaissance. So it's a four step
+ strategy that I would recommend you use during a pen test. So step one, define the target to you
+ identify the domain IP address on network range, confirm what is in scope. Step two, perform passive
+ reconnaissance so you gather public information, identify potential attack services, and you build
+ an initial understanding of the target. Step three would be active reconnaissance, so discover
+ live hosts, identify open ports, detect exposed services, and step four, document and organize your
+ findings. So your document or record domains IPs and ports that you've found, you then prepare the
+ information for enumeration in a way that makes sense, and then you avoid repeating the work later on.
+ That's the upshot. Some common mistakes made by beginners is you start scans without defining scope,
+ you skip passive reconnaissance completely, you scan everything instead of relevant targets,
+ and you don't document your results or you don't take notes, and you trust the output from tools
+ without verifying what the tool is actually output. And the key thing here or the upshot is that
+ avoiding these mistakes will save you time and will improve your accuracy as a pen tester.
+ Key takeaways here, target scoping defines what you're allowed to test, passive recon comes before
+ active recon, reconnaissance is about collecting meaningful data, and a structured approach improves
+ results and efficiency. All right, so that being said, that brings us to the end of this video,
+ and I'll be seeing you in the next video.
+ [BLANK_AUDIO]

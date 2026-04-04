@@ -1,0 +1,464 @@
+ Alright, so now that we've taken a look at the network layer, it's time to turn our attention
+ to the layer above the transport layer, the network layer, which is the transport layer.
+ So we've taken a look at layer three, we're now moving a little bit higher in terms of
+ abstraction to level four or layer four, which is the transport layer, where we'll be dealing
+ with protocols like TCP and UDP, arguably one of the most important layers given what
+ we are doing or given your role as a pen tester and your understanding of how a tool like
+ NMAP works.
+ So to kick things off, the transport layer is the fourth layer of the OSI model and it
+ plays a crucial role in facilitating communication between two devices on a network really more
+ than one device, I should say.
+ This layer ensures reliable and end-to-end communication, handling tasks such as error detection,
+ flow control and segmentation of data into smaller units.
+ The transport layer is responsible for providing end-to-end communication and ensuring the reliable
+ and audit delivery of data between two devices on a network.
+ Now, why is this distinction important when I mentioned the fact that early on, we're
+ talking about more than one device, in the case of protocols like TCP, as you'll see, we're
+ really narrowing down the actual communication to just two devices, whether they may be on
+ a local network or on the same network or again across the internet.
+ And again, all of this will start to make sense as we progress.
+ So that begs the questions.
+ What protocols operate at the transport layer, and of course we're sticking to the primary
+ ones that are related to the actual subject matter that we'll be covering in this course,
+ and those protocols are, of course, TCP and UDP.
+ So TCP stands for the Transmission Control Protocol.
+ It is a connection-oriented protocol that provides reliable and audit delivery of data.
+ I wanted to pay attention to the first two words or the hyphenated word connection-oriented
+ because that's the primary distinguishing factor between TCP and UDP.
+ So that begs the question again.
+ What is UDP?
+ UDP stands for the user data-gram protocol.
+ This is a connectionless protocol that is faster, but provides no guarantees regarding
+ the order or reliability of data delivery.
+ So in this case, we can see that TCP is connection-oriented, and UDP is a connectionless protocol.
+ So they're sort of the same type of protocol with that one major difference in terms of
+ the actual connection or the type of connection between the two systems that are utilizing either
+ one of these protocols, which also means, and as you'll see, these protocols are all used
+ to achieve different goals, or they're utilized or implemented in specific cases or in instances
+ where their functionality is required or preferred.
+ So let's take a deeper look at TCP or the transmission control protocol.
+ TCP is one of the main protocols that operates at the transport layer or layer four of
+ the OSI model.
+ It is a connection-oriented reliable protocol that provides a dependable and audit delivery
+ of data between two devices over a network.
+ TCP ensures that data sent from one application on a device is received, and this is important
+ accurately and in the correct order by another application on a different device.
+ So this ordered nature of TCP is why it is very, very fundamental or why it was sort of
+ the preferred protocol for implementing other protocols like HTTP protocols that required
+ an audit delivery or correct delivery of data in order to function correctly.
+ So moving along, if we take a look at some of the characteristics of TCP, we've obviously
+ touched on the fact that it is connection-oriented, but let's dive a little bit deeper into this.
+ So what does connection-oriented mean?
+ Well, it essentially means that TCP establishes a connection between the sender and receiver
+ before any data is exchanged.
+ So what's going on here is that in order for you to set up or establish a TCP connection,
+ there needs to be an authentication, if you will, or a handshake, where there is acknowledgement
+ by both the client and the server before any data is sent across.
+ This connection can be thought of as or really is a virtual circuit that enables or ensures
+ reliable and audit data transfer.
+ So the point here is that in order for two systems to send and receive data from one another
+ reliably and in an audit fashion, they need to have an underlying connection or session
+ that again tracks the identity of each other or one another so that they know who they are
+ and as a result, they know what data to send to each other.
+ And of course, I'm using, you know, sort of putting the client and the server on the
+ same side of things.
+ And that's because of the nature of the type of data that you're likely to be, that you're
+ likely to see sent over a TCP connection in that the client can send data to the server
+ and vice versa in order for them to keep a track of one another.
+ They need to have an established TCP connection, which is why when you're utilizing HTTP, when
+ you open up a website in your web browser, an underlying TCP connection or to use this
+ term, virtual circuit is created that then facilitates the HTTP connection or allows your browser
+ to make HTTP requests to the server.
+ Secondly, a second characteristic of TCP is the reliability, which is, again, one very,
+ very important mitigating factor here.
+ So TCP guarantees reliable delivery of data and it achieves this through mechanisms such
+ as acknowledgments as will explore shortly.
+ These are known as acts and retransmission of lost or corrupted packets.
+ So if a segment of data is not acknowledged, TCP automatically resends the segment.
+ So you can sort of see that this type of connection or this protocol works through an authentication
+ or acknowledgement system where there is a very, very formal communication between the
+ client and the server or between two systems.
+ And in order for them to communicate with one another successfully, they need to communicate
+ under the specifications of the TCP protocol, which will actually be getting into shortly.
+ Another characteristic of TCP is the ordered data transfer.
+ So TCP ensures that data is delivered in the correct order.
+ So if segments of data arrive out of order, TCP reorders them before passing them to the
+ higher layer application for further processing.
+ When we're talking about higher layers, we're again referring to the OSI model and the
+ other layers above the actual transport layer.
+ So you may be asking, so what is this communication or authentication process that needs to happen
+ before data can be sent between two systems via TCP or using TCP?
+ And that brings us to the TCP three-way handshake.
+ So the name pretty much says it says the name pretty much in first what it is.
+ It is a handshake, which means it must be a mutual or there must be mutual acknowledgement
+ before anything is transferred.
+ So the TCP three-way handshake is a process that is used to establish a reliable connection
+ between two devices before they begin data transmission.
+ It involves a series of three messages exchanged between the sender, typically called the
+ client and the receiver, typically called or referred to as the server.
+ So what does this look like?
+ Well, in this case, do not put too much precedent on the terms client and server.
+ You can just think of them as two systems or think of the server as a Linux server that
+ is running SSH on port 22, because SSH runs on or rather is built on TCP in this particular
+ case.
+ If you look at HTTP, when you make a request to web server, firstly, before we even get
+ to the, before we're able to even send an HTTP request, a TCP three-way handshake must
+ be established or performed by the client.
+ So it essentially involves sending a packet with the syn, the TCP syn flag set.
+ So syn essentially is an abbreviation for synchronize, okay?
+ The server will then take a look at the syn and if all is good, it will then respond with
+ a syn act.
+ So syn act again, act is an abbreviation for acknowledgement or acknowledge.
+ So in this case, the server is saying, yeah, I got your synchronize, I'm now acknowledging
+ the fact that you send a synchronization.
+ And then the client has to send back an acknowledgement in order for the TCP connection
+ to be established.
+ And only after this three-way handshake has been completed successfully is a TCP connection
+ established, therefore, or consequently allowing for the transfer of data or information
+ between the two.
+ So again, taking a deep dive into the handshake, we can see that we start with the syn,
+ which is again, abbreviation for synchronize.
+ So the process begins with the client sending a TCP segment with a syn synchronize flag set.
+ This initial message indicates the client's intention to establish a connection and includes
+ an initial sequence number also known as an ISN, which is randomly chosen value.
+ You then have the syn act, which is synchronized acknowledge.
+ So upon receiving the syn segment, the server responds with a TCP segment that has both
+ the syn and act flag set.
+ The acknowledgement or the act number is set to one more than the initial sequence number
+ received in the client's syn segment.
+ The server also generates its own initial sequence number.
+ And then, of course, you have the acknowledgement.
+ So finally, the client acknowledges the server's response by sending a TCP segment with the
+ act flag set.
+ The acknowledgement number is set to one more than the server's initial sequence number.
+ At this point, the connection is established and both devices can begin transmitting data.
+ After the three-way handshake is complete, the devices can exchange data in both directions.
+ The acknowledgement numbers in subsequent segments are used to confirm the receipt of data
+ and to manage the flow of information.
+ So you can see TCP is very, very structured and again, it does this for, you know, one of
+ the most important reasons or again, requirements when you're dealing with important data or data
+ that needs to be sent in an audit format.
+ And the fact that, you know, there has to be, you know, mutual agreement between both parties
+ or both systems, whether it be the client and the server.
+ The fact that that is required ensures that once the TCP connection has been established,
+ data is transferred in an audit fashion without any issues.
+ So that's how the TCP three-way handshake works and what it looks like, you know, again,
+ using that visual diagram.
+ So it's very, very simple.
+ I want you to pay very close attention to those flags, the TCP flags that I just pointed
+ out, those being SIN, SIN AC and AC, we'll also be taking a look at some of the others.
+ So now that we have an understanding of what the TCP three-way handshake is all about and,
+ you know, what goes on, we can now turn our attention similarly to, you know, what we did
+ in the previous video and taking a look at the IP packet header fields, we can turn our
+ attention to the TCP header fields.
+ So if you remember in the previous video, I pointed out something very important and that
+ is encapsulation of packets for each individual layer of the OSI model as we also explored
+ in Wireshark.
+ The point I'm trying to make here is, you know, the IP packet has its own unique header
+ that defines it as IP or an IP packet and likewise the TCP or the transport layer protocols
+ all have their own unique packet headers that again are structured in their own unique way
+ and contain again information that is pertinent to that layer of the OSI model.
+ So in the case of the transport layer and again, in the case of the TCP protocol or TCP,
+ the header field is very, it's quite similar to that of the IP packet or the IP header field
+ and it's very, very easy to understand.
+ So you have four bytes here and the key fields are obviously going to be the source port
+ and destination port.
+ So given the nature of the layer that TCP lies within and what it is used for in this case,
+ the transport layer, you can see that this is really now facilitating very specific, very
+ specific type of communication between two systems on a particular port, which is why
+ you see that most services are either TCP or UDP, right?
+ And again, the communication, the underlying communication of the transport layer is built
+ on the network layer.
+ So you'll see TCP/IP, which means TCP working on or over IP.
+ So in this particular case, the TCP packets of the TCP headers contain information that
+ again is an addendum or augmentation of what is found in the IP packet headers or header
+ fields, if you will.
+ So if you remember, in the IP packet, we have the source address and we have the destination
+ address in the TCP header fields or in the TCP header.
+ We have the source port and destination port as well as other fields like the sequence
+ number, the acknowledgement number.
+ We also have the TCP flags that need to be set.
+ So we have urge, push resets in and fin, which will obviously be exploring.
+ So that's in essence what it looks like.
+ So the source and destination port identifies as the name suggests, the source and destination
+ port.
+ They're both 16 bits that again consequently make up the whole 32 bits.
+ And now to touch on these control flags, TCP utilizes a set of control flags to manage
+ various aspects of the communication process.
+ These flags are included in the TCP header and control different features during the
+ establishment, maintenance and termination of a TCP connection or session.
+ So when we've already taken a look at the first one establishing a connection, we know
+ that we have sin, act, and then in this particular case, you can see we're referring to establishing
+ a connection.
+ So we have sin.
+ So that needs to be set.
+ This initiates a connection request, act is set to clear.
+ And then we, so again, this is from the client side, the act is set to clear.
+ So that means no acknowledgement yet.
+ And then we have fin, which is also set to clear.
+ So these flags have attributes of values when they're set, that means they're active.
+ And in this case, when we're establishing a TCP connection from the client's perspective,
+ that packet of segment needs to have the sin flag set.
+ And the rest, those being act and fin, they need to be set to clear.
+ In terms of the response from the server or from the system we're trying to establish
+ a TCP connection with the sin in the response, the sin flag is set.
+ So that acknowledges the connection request and the act flag is set.
+ And that acknowledges the received data fin is still set to clear, which means no termination
+ request.
+ In terms of terminating a particular connection or TCP connection, the sin and act, or
+ rather the sin is set to clear, act is set is set and fin is also set and fin is a flag
+ that is used to initiate a connection termination.
+ You'll also see other flags like RSD, which is again, resets the connection and many others.
+ But in our case, the primary ones you need to be aware of are sin, act, fin, reset and
+ that's pretty much it. The other ones, we will be exploring as we get to that point, but
+ it's very important that you understand those primary flags, TCP control flags, that is.
+ So moving on, you may also be thinking to yourself, well, in the TCP specification, is
+ there a port range or a range of ports that we can actually initiate a TCP connection
+ on?
+ And yes, there is.
+ So TCP utilizes port numbers to distinguish between different services or applications
+ on a device.
+ Port numbers are 16 bit unsigned integers and they're divided typically into three ranges.
+ So the maximum port number in the TCP/IP protocol suite is 65,535.
+ So that means from port 1 to 65,535, you can pretty much run any service you want on
+ those ports.
+ Now, you already know that some ports are well known and what that means is you rarely
+ see any other service running on these ports, just given the fact that they've typically
+ been used for a specific service for a very long time and those usually fall between the
+ range of 0 and 1023.
+ So port numbers from 0 to 1023 are reserved for well-known services and protocols.
+ They are standardized by the Internet assigned numbers, authority, also known as IANA and
+ some examples of these include port 80, which is always reserved for HTTP or a web server
+ without a necessary certificate.
+ You then have 443, which is HTTP, so that's a web server with a necessary certificate.
+ 21 for FTP, that everyone knows 23 for telnet, 22 for SSH, 25 for SMTP, 110 for port 3.
+ So again, those are well-known ones and generally speaking, you can run a service on one of
+ these ports, but it's generally speaking not recommended.
+ You then have registered ports or the registered port range, which ranges from 1024 to 49151.
+ So port numbers within this range are registered for specific services or applications.
+ These are typically assigned by the IANA or IANA to software vendors or developers for the
+ applications.
+ While they are not standardized and this is very important, they are not standardized.
+ They are often used for well-known services.
+ Examples of these are the most popular being 3389, which everyone knows is RDP, 3306,
+ MySQL database, 8080 is an alternative web server port 2717 is MongoDB.
+ The only reason why I'm breaking them down is to again, jog or to refresh your memory on
+ some of these common services or well-known services that you typically see.
+ Because as a pen tester, it's very important that you know what service typically runs on
+ 3389.
+ Now given, a different service could be running on it, but that is highly unlikely.
+ You see a window system and 3389 is open on that system.
+ There's a good to high chance that we're running that that system is actually running RDP
+ or allows RDP connections.
+ That's TCP in a nutshell.
+ That's TCP in a nutshell and you may have been thinking in the server, that's easier than
+ I thought.
+ Yes, indeed.
+ TCP is very easy to understand.
+ UDP likewise, given the fact that it is connectionless, is much easier to understand.
+ UDP also known, or again, UDP stands for user data, the user data ground protocol, is
+ a connectionless and lightweight transport layer protocol that provides a simple and
+ minimalistic way to transmit data between devices on a network.
+ The key thing here is that UDP does not establish a connection before sending data and does
+ not provide the same level of reliability and ordering guarantees.
+ Instead, it focuses on simplicity and efficiency, making it suitable for certain types of applications
+ or use cases.
+ So some characteristics of UDP has already stated are the following.
+ Firstly, and most importantly, it is a connectionless protocol, meaning that it does not establish
+ a connection before sending data.
+ Each UDP packet or datagram is treated independently and there is no persistent statement between
+ the sender and receiver.
+ So that is in stark contrast to how TCP works.
+ So the other characteristic is that it is unreliable.
+ Now, please note that I'm not painting UDP in a negative light.
+ It's just a protocol that works in this way and as you'll see, it's actually used quite
+ a lot in use cases that require this type of protocol.
+ So the unreliability stems from the fact that UDP does not provide reliable delivery of
+ data and it does not guarantee that packets will be delivered and there is no mechanism
+ for retransmission of lost packets.
+ This lack of reliability makes UDP faster, which is one of its advantages, but it makes
+ it less suitable for applications that require guaranteed delivery or require certain integrity
+ of data that is being sent between one or more systems or rather two or more systems.
+ So in terms of its application, it's primarily used for real-time applications.
+ So UDP is commonly used in real-time applications where low latency is crucial, such as audio
+ and video streaming, online gaming and voice over IP or VoIP communication.
+ It is also simple and stateless, given that it is a stateless protocol, that essentially
+ means that it does not maintain any state or information about the communication like
+ sequence numbers, stuff like that, you know, stuff that TCP does.
+ So each UDP packet is independent and unique of previous of future packets, which is again
+ one of the really, really important features of UDP.
+ So putting them side to side, it really is very easy to understand, you know, where you
+ would typically see TCP and UDP.
+ So starting off in terms of the connection, UDP is connectionless, TCP has a three-way handshake
+ in terms of reliability.
+ UDP is unreliable, there is no guarantee delivery of packets.
+ In the case of TCP, it is reliable and guarantees delivery and order of packets and supports
+ retransmission.
+ In terms of the header size, it has a smaller header size, which means lower overhead.
+ TCP has a larger header size, which means a larger overhead.
+ So again, more traffic or more data being sent in the case of TCP.
+ The applications are, as I pointed out in the previous slide, voice over IP, streaming,
+ gaming, etc.
+ In the case of TCP, some examples of where it's applied are the web, the internet, emails,
+ and so on and so forth, in the case of examples or UDP examples or protocols, if you will,
+ we typically see UDP being used for protocols like DNS, DHCP, SNMP, voice over IP, SIP,
+ online gaming, etc.
+ In the case of TCP, the common protocols, and of course, this is not a comprehensive list,
+ but the common ones are HTTP, FTP, Telnet, SMTP, HTTPS, and a plethora of others.
+ So now that we have an understanding of the transport layer and the protocols that make
+ up the transport layer, namely TCP and UDP, we still need to get a better understanding
+ of the TCP/3-way handshake and the best way of doing that is by actually visually seeing
+ what the handshake looks like, and we're going to be doing this with Wireshark or at
+ least trying to capture some packets with Wireshark to actually see what the 3-way handshake
+ looks like.
+ And again, this particular video doesn't have an online lab associated with it, so you
+ can run this example or experiment within your own system, whether it be Windows or Linux,
+ as long as you have Wireshark, you should be able to do this.
+ So I'm going to switch over into my Caledonix virtual machine and I'll see you there.
+ All right, so I'm back within my Caledonix system, and one thing that I want to show you
+ is how to view your active TCP connection specifically on Linux.
+ So if I open up a terminal on Linux and right now I don't have any web browser running
+ or any network activity, what I can do is utilize the net stat utility and use the options
+ A and Tp here, and in this case you can see there are no active TCP connections, so the
+ options I specify they just list out the active TCP connections as well as their process
+ ID or the program name.
+ So the reason why I'm doing this is to show you that we don't have any TCP session or
+ connection established, and I'm also going to be using it to demonstrate that when you
+ connect to a website, a TCP connection is established.
+ So what I'm going to do is I'm just going to drag this to the site here, and I'm going
+ to open up my browser, and of course I'm just going to tie it as well to the right here.
+ And we have just connected to Google.
+ So I'll open up a, I'll open up Google again, if we list out our TCP connections here,
+ you can see that we have various TCP connections established.
+ So if I just maximize my terminal, you can see that these are the active ones.
+ Now that's a little bit strange because again, we don't have any website open, and you
+ can see the foreign addresses here are, we have multiple foreign addresses, and they're
+ all connected to 443, which is a standard web server port, right?
+ The source port is coming from is usually randomly chosen on the client system.
+ So if I list that out again, it looks like Firefox sets them up already.
+ And if I try and open up a website like a iene.com, and we run the same let's start command
+ again.
+ Let's run this here.
+ We should be able to see there we are.
+ So we can see some new sessions established, and by the way, you can always take a look
+ at the state where the state will be time-weight, established, so on and so forth.
+ So the bottom line is TCP, a TCP connection is always established when you're utilizing
+ a protocol like HTTP, or when you're trying to access the web, it's just that you can't
+ see it.
+ But in order for HTTP to work, it needs to run on an underlying protocol, in this case,
+ it's TCP.
+ And TCP also needs an underlying protocol, or layer to work, and that is the network layer
+ or IP in the case of TCP.
+ So you can see what this looks like, and of course, if I just exit from that site, you should
+ see that I should drop some or most of my TCP connections.
+ And if I terminate Firefox, that should terminate all my TCP connections.
+ And in this case, you can see the state is set to time-weight, which means the termination
+ has been requested, but in this case, they haven't been terminated yet.
+ So there we are in a couple of seconds, all of them should be terminated.
+ So that is, in essence, how TCP works or how you can view your active TCP connections.
+ By the way, this also works on Windows, where you can run the same nets.com and but instead
+ of A and Tp, you can run the A and O command, all right?
+ So that was one of the first examples that I wanted to highlight.
+ Now, I'm pretty much just going to open up Y Shark.
+ And what we're looking for is whether we can see the TCP three-way handshake.
+ So I'm just going to start capturing shortly, but before I do that, I'm going to open up
+ my browser.
+ And I'm going to start the capture now.
+ And I'm just going to open up Google.com, all right?
+ So there we are.
+ Google.com.
+ And there we are.
+ So I'll now just terminate the connection.
+ And I can filter my packets based on the protocol.
+ In this case, we can search for TCP packets.
+ And now if you see the source and destination address facilitated by IP or the network
+ layer, and if you take a look at the info here, the info column, you can see that
+ the TCP flags are highlighted or are put into brackets here where you have sin, sin,
+ act, and act.
+ So that is, in essence, the TCP three-way handshake.
+ How cool is that?
+ So we can see, following the demonstration or the explanation I gave you in the slides,
+ if we take a look at the internet protocol or the network layer, the source IP is my
+ IP address, or the IP address of my Caledonix system.
+ And the destination address is that of the web server that I've connected to, right?
+ Now, if I just scroll to the top, you let me collapse that and I click on the TCP packet,
+ you can see the source port is, the port, the request is being made from.
+ So on the Caledonix system and set on the client side, that is usually chosen randomly.
+ And the destination port is 443.
+ Now what I want you to pay attention to is the actual flag set right over here.
+ So you can see right over here, we have the flag set to sin.
+ And for all of the other flags, for example, the urge flag, the push flag, the reset flag,
+ these are not set.
+ So only sin has been set.
+ So that is a proper synchronization request right over here.
+ The other important information is the sequence number.
+ So the sequence number is a relative sequence number, and that is the next one.
+ So that is set to one.
+ The sequence number here chosen, this is in raw format, but you also have the sequence
+ number in decimal format right over here is zero.
+ If we now take a look at the response from the server, in this case, the web server, we
+ can see that the source port is 443 and it is communicating back with the destination
+ port from which the request was made.
+ If we take a look at the right over here, the sequence number and acknowledgement number,
+ they've been both set to one.
+ And the flag is sin act, and you can see that if we scroll right over here, sin is set.
+ And if we take a look at acknowledgement, that is also set.
+ So because these are binary or specified using binary numbers, one means set, zero means
+ not set.
+ And you can see that there.
+ And of course, you also have the, if we take a look at this here, the sequence, the
+ sequence acknowledgement analysis, you can see the RTT to the ac segment was the following
+ number of seconds.
+ So that's usually used to track again, the efficiency of a TCP communication, not really
+ relevant to what we're doing.
+ If we click on the acknowledgement packet that was sent from us or the client to the server
+ acknowledging the connection, we can see that the source port again is the correct one
+ destination port for for three.
+ The sequence number is now one.
+ And if we take a look at the flags, we can see the acknowledgement is the only flag that
+ has been set.
+ And now if we take a look at, yeah, so we've already taken a look at the other ones.
+ But if we take a look at options, you can see no options have been set here.
+ But immediately after that is when we have the TLS protocol coming into play, which again,
+ only happens after again, I'll repeat that only happens after the TCP connection or session
+ has been established.
+ So in this particular case, you can see that we're still working within the transmission
+ control protocol or the transport layer, if you will.
+ We have the sequence number, the next sequence number to expect.
+ And within the flags, we can see that push and AC have been set.
+ And we also have an additional layer now.
+ And we have an additional layer because we are utilizing TLS.
+ So TLS is another layer now.
+ What layer is that?
+ Let's see if anyone remembers.
+ This is the session layer.
+ So this is used for protocols like TLS. And you can see TLS now works at this layer.
+ Now TLS needs all of the other underlying layers in order for it to work.
+ But this is one of the really important reasons, one of the reasons why I recommend using
+ a tool like Wireshark.
+ In order for you to understand what's going on when you make a request on, you know, when
+ you're trying to load up a website.
+ And consequently, this will come into play when we'll be performing in-app scans.
+ I'll be able to show you what different end-app scans do with regards to, for example,
+ what flags they're sending or whether they're only sending a SIN or an AC.
+ And why that is important.
+ And how hosts or target systems respond to TCP packets being sent with only the, the
+ AC flag set and not following that correct sequence of establishing ATCP three-way handshake.
+ So that is again, how to visualize or how to demonstrate the TCP three-way handshake.
+ And that concludes the practical demonstration side of this video.
+ All right.
+ So that was the transport layer of the OSI model.
+ We've been able to took, we've been able to take a look, a closer look at the transport
+ layer, what it is used for more importantly, the most common protocols utilized within
+ the transport layer and how each of them works.
+ We've taken a closer look at TCP because TCP again requires that level of attention.
+ With that being said, that brings us to the end of the networking fundamental section
+ of this course.
+ And we can finally get started with a primary subject matter, which is, of course, performing
+ network mapping, port scanning, operating system detection with end map.
+ So with that being said, in the next section or in the next video, we'll be kicking off
+ the next section of this course, where we'll be getting started with network mapping as
+ a process and consequently host discovery.
+ And then we'll move on to other sections like port scanning, so on and so forth.
+ That being said, that's going to be it for this video and I'll be seeing you in the next
+ video.

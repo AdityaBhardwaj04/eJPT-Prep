@@ -1,0 +1,152 @@
+ Now, before we even begin interacting with the network, there's a couple of very important
+ things or concepts that you need to understand, and of course, this is something that you
+ may already be familiar with if you have worked as a network engineer or a system administrator,
+ but I'm going to be revisiting them as I think they are very important or almost pivotal to your
+ effective functionality or your efficiency when performing port scanning or host discovery for
+ that matter. So, the objective for this video is to give you a very soft introduction to
+ networking and cover some very important concepts that you need to be aware of, and for example,
+ the OSI model, after which we'll actually be diving into the two primary layers of the OSI
+ model that relate very closely to how NMAP works or what NMAP does. So, without being said,
+ let's actually get an understanding of network protocols, because as you already know,
+ they are so pivotal to what you'll be doing as a pen tester. So, to begin with, in computer networks,
+ hosts, and when I refer to hosts, I'm just referring to systems or computers on a network,
+ it could be laptops, mobile devices, routers, IoT devices, pretty much any system that's running
+ an operating system that can communicate on a network is a host. So, in computer networks,
+ hosts communicate with each other through the use of network protocols, and network protocols
+ were essentially created to ensure that different computer systems. So, you can think of
+ variability in the type of hardware or software or the operating systems themselves. For example,
+ Windows and Linux system, so network protocols were created to ensure that different computer
+ systems with the variability parameters that I just specified can communicate with one another
+ without an issue. So, it essentially creates a standardized form of communication between two
+ systems, and of course, a multiplicity of systems. So, with that being said, as most of you know,
+ there are a large number of network protocols that are used by different services to achieve
+ different objectives of functionality or to transfer different types of information. One thing
+ to note is that communication between different hosts via specific protocols or just communication
+ or network in general is transferred or facilitated through the use of packets. You may have heard of
+ network packets before, and if you have, then I know this may be a little bit, again boring to you,
+ but it'll make sense as we approach the end of the video. So, with that being said, when we talk
+ about packets, we need to understand what the objective of networking is. So, the primary goal of
+ networking is the exchange of information between networked computers or computers connected to
+ each other via a network or on a network. In order for this information to be transferred,
+ there needs to be a standardized format or packaging of this data so that, again,
+ different systems can understand what is being sent or can interpret what is being sent,
+ and that's where we have packets. So, packets are nothing but streams of bits running as
+ electric signals on physical media for data transmission. When I say physical media, I'm referring
+ to Ethernet, Wi-Fi, so on and so forth, and again, don't worry if these terms aren't making
+ sense right now. That's why we have the OSI model. So, these electrical signals are then interpreted
+ as bits, so zeros and ones that, again, make up the information or the data that's being sent.
+ Now, when I refer to packets and the standardization or the format of packets, that's where we start
+ having the individual protocols, if you will, that have different packet headers that are used to,
+ again, distinguish them from other types of packets, but more importantly, allow them to send
+ different types of information or contain different types of information. So, what does this mean?
+ Well, in every packet or rather, every packet in every protocol has the following structure.
+ So, if we take an example of a standard IP packet, every IP packet or TCP packet has the
+ following structure. You have the header and the payload. Now, I'll explain what each of these
+ used for, but you can think of the headers containing important information about the packet like
+ where it's coming from or where it's coming from, where it's intended to arrive or its destination,
+ as well as some other metadata that's important for the efficient delivery of the packet.
+ The payload can be considered the actual data that's being sent. So, for example, if I wanted to
+ say hello on a network, and I was using IP or TCP, the payload would contain the source and
+ destination address, more importantly, the TCP header would contain the source and destination port,
+ and the payload would just contain whatever I wanted to send, whether it'd be part of the file,
+ a message, so on and so forth. So, very, very simple to understand in terms of the structure. So,
+ the header has a protocol specific structure, which is something very important to understand.
+ This ensures that the receiving host can correctly interpret the payload and can handle
+ the overall communication. So, the header essentially tells a host on a network that, hey,
+ this is a TCP packet. So, that means it needs to be processed in a certain way, okay?
+ And you may be asking yourself, well, what about other protocols and the fact that, for example,
+ we have TCP IP, what does that mean? Well, that'll all make sense as we progress, but key thing to
+ note is that the header always has a protocol specific structure. As for the payload, the payload is,
+ as I mentioned earlier, the actual information that's being sent, it could be something like part of
+ an email message or the content of a file during a download. So, you can just think of the payload
+ as just data, the actual data that's being sent, all right? And that brings us to the OSI model,
+ that'll clarify a lot of things. So, first things first, what is the OSI model? OSI stands for the
+ open systems interconnection, and it is a model, it's a conceptual framework really, that
+ standardizes the functions of a telecommunication or a computing system into seven abstraction layers.
+ Now, when I refer to it as a conceptual framework, it's more so used to understand how networking works,
+ and how to build services, or how to build a networking stack, for example. So,
+ it was developed by the international organization for standardization, also known as ISO,
+ to facilitate communication between different systems and devices, ensuring interoperability,
+ and understanding across a wide range of networking technology. So, from our perspective,
+ as Pentestas, I know you may be asking yourself, did I just dive into a networking lesson?
+ No, there's a very good reason why I'm going through this. So, just think of the OSI model
+ as a way of understanding how a network works, or how networking works, in terms of,
+ you know, starting off from the most rudimentary layer of cabling all the way to how you're operating
+ system, or your web browser handles incoming traffic. So, the OSI model divides functionality,
+ networking functionality, or is divided into seven layers. Each layer represents a specific
+ functionality in the process of network communication. So, there are seven layers, and they start from
+ the lowest to the highest, so one to seven, and generally speaking, you typically see the layers
+ either starting from one at the top to seven, or in this case, I've ordered them again from one
+ to seven, but one being at the bottom, which is the correct way of doing it, at least, in my mind.
+ So, to kick things off, the physical layer is the lowest layer. It's layer one. What does this layer
+ refer to? Or what is this layer used to accomplish? Well, the physical layer deals with the physical
+ connection between devices. So, within your home office, or, you know, within your office itself,
+ when we're referring to the physical layer, we're referring to the physical connection between
+ devices or the physical mediums. So, you can think of USB, Ethernet cables, coaxial cables, fiber
+ connections, hubs, etc. You then have the data link layer, which is above the physical layer,
+ right? And the data link layer, remember, each layer builds on the next. The point being is that
+ the transport layer cannot work without a physical layer. So, there's one of the reasons why
+ you know, the OSI model is so cool, because you start over the physical layer, so you want, you say,
+ okay, that's referring to the actual cables or the mediums for the transfer of packets or data.
+ You then have the data link layer, which is sort of one of the most important layers, because
+ this layer manages access to the physical medium and provides error detection. So, it's responsible
+ for framing, addressing, and error checking of data frames at a local level. So, if you think of
+ your own local network at home, an Ethernet network, on that level, you're dealing with an Ethernet
+ connection or switches in general. And with Ethernet, you know that communication is transferred,
+ is transferred in the form of Ethernet frames. Okay, so we're not yet at the packet level yet,
+ where we're just dealing with Ethernet frames here. And at this point, we then move on to the
+ network layer, which is layer three, right? The network layer is what we're going to be exploring in
+ the next video, but it's responsible for logical addressing and routing. All right, so what does
+ this mean? It essentially allows, allows, as it says right over here, for the, for a logical
+ addressing system and the routing of information between systems on a network. So, you can think of
+ protocols or examples like IP, the internet protocol, which will also be exploring ICMP and IP SEC,
+ and you then have the transport layer. Remember, the transport layer, the network layer, data link
+ physical, all need each other to operate. So, likewise, the transport layer ensures end-to-end
+ communication and provides flow control. So, it's adding a little bit more complexity to the actual
+ communication by allowing for features like end-to-end communication and the ability to control the
+ flow of data in a structured manner. And that's where we have protocols like TCP and UDP,
+ which is why you usually see the abbreviation or the term TCP IP, essentially inferring that TCP
+ operates on IP and cannot operate on any other network layer protocol. So, IP is provided by the
+ network layer and is really responsible for logical addressing. So, IP addresses, packets, etc.
+ and then the transport layer ensures end-to-end communication and provides flow control.
+ You then have the session layer. Now, this is where we start getting really abstract.
+ The session layer is responsible for managing sessions or connections between applications. So,
+ it handles synchronization, dialogue control, and token management. So, you can think of it as
+ interhost communication. An example of this is APIs and the Net BIOS protocol on Windows systems and
+ RPC, you know, the remote procedure call. You then have the presentation layer, all right? So,
+ the presentation layer is pretty interesting because it translates data between the application
+ layer and the lower layers. And it's responsible for data format translation and encryption and compression
+ to ensure that data is presented in a readable format. So, you can think of examples of SSL TLS,
+ JPEG, GIF, SSH, IMAP, etc. So, the presentation layer does any conversion if required from the other,
+ it does the conversion from layers below it. So, you can think of an example of sending an image or
+ downloading an image. That can be facilitated by network and the transport layer, but the operating
+ system layer, the presentation, sorry, operating system and the presentation layer is responsible for
+ assembling all the packets that make up the image or the file and ensuring that it's in the,
+ you know, in the actual format it was intended when you were downloading it. You then have the
+ application layer, which is now where we, you know, this is the easiest to understand. So,
+ this provides network services directly to end users or applications. This is where you have
+ protocols or examples like HTTP, FTP, IRC, SSH or DNS. That's really when you talk about
+ protocols, TCP protocols or UDP protocols, those operate at the application layer, which means
+ that they're really, this layer handles or provides services, network services or communication
+ to end users or applications. Remember, the application layer rests on the presentation layer,
+ the session layer, the transport layer, the network layer, data link layer and the physical layer.
+ So, this model essentially helps you understand what happens when you plug in your ethernet cable
+ all the way to opening up your browser and searching for Google.com with regards to the flow of data,
+ all the flow of information on the network. So, hopefully this is useful now as we progress.
+ One thing that I want you to understand is that the OSI model service is a guideline for developing
+ an understanding network protocols and the communication processes. While it's a conceptual model,
+ it helps in organizing the complex task of network communication into manageable and structured
+ layers. One important thing to note is that the OSI model is not a strict blueprint for every
+ networking system, but rather a reference model, which is what I like to think of it as,
+ that aids in understanding and the design of network architectures. From our perspective,
+ the OSI model really will allow you to understand what happens, again, from the lowest level possible
+ on a network to the most abstractly, for example, when interacting with a web server.
+ And the fact that what happens when you make a request within your browser for Google.com,
+ how that transfers or cascades all the way down to the physical layer and so on and so forth.
+ So, this will make more sense as we explore the network and the transport layers individually,
+ because that's where we'll be exploring protocols like IP. And then, of course,
+ when we'll be taking a look at the transport layer, we'll be exploring TCP and we'll see how they both fit in.
+ So, hopefully that made sense to you. If it doesn't, don't worry. The next two videos will aid in,
+ again, in explaining or contextualizing everything. So, with that being said, that's going to be
+ for this video and I'll be seeing you in the next video.
+ [BLANK_AUDIO]

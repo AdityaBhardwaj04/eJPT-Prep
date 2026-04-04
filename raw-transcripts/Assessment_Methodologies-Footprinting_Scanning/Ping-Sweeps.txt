@@ -1,0 +1,232 @@
+ Bing sweeps. Alright, so in order to kick off this host discovery section, we're going
+ to be starting off practically by taking a look at Bing sweeps. Now, I sort of explained
+ how Bing sweeps work in the previous video, but I want to take a little bit of a closer
+ look into them. So that begs the question, what is a Bing sweep? Well, a Bing sweep is
+ a network scanning technique that is used to discover live hosts, which again, a comprises
+ of computer servers or other devices or even domains on the internet within a specific
+ IP address range on a network. Now, I've contextualized Bing sweeping in the context of or in the
+ example of, you know, how you would use it in a pen test. So the basic idea is to send
+ a series of ICMP echo request Bing messages or packets to a range of IP addresses and observe
+ the responses to determine which addresses are active or reachable. Now, you may be thinking
+ yourself, do I need to do this manually? Of course not. That's where the Bing utility
+ comes into play that I mentioned in the previous video. So on pretty much all operating systems,
+ there is a command line utility called Bing that allows you to just specify a system or
+ sorry, a domain or IP address and, you know, pretty much see if that, if that IP address
+ or that host or domain is reachable. When I say reachable in the context of the Bing utility,
+ it simply means that we received a response in the context of host discovery. When we receive
+ a response, it means that host is alive. If we do not receive a response, it means it
+ is again offline. So very, very simple in terms of what's going on in the background. So,
+ as I said, you probably already know of the Bing command. It is a utility designed to
+ check if a host is alive or reachable. And the Bing command is available on every major
+ operating system and can be invoked in the command line or terminal as follow. So in this
+ case, I'm simply picking a particular site. And you can see that if it is online, then it
+ will respond with an ICMP echo response. And it'll tell us right over here that yeah,
+ we're getting a reply. And that means that that particular site is online. And again,
+ this could be an IP address. As you can see, the Bing utility resolves the website to its
+ IP address because again, Bing can send an ICMP echo request per domain. It needs to resolve
+ it to the IP address of that particular domain. So you can see that we get to reply the
+ bytes, the time it took, so 57 milliseconds and the TTL, the time to live for that particular
+ packet. So that's in essence what this looks like. All right. And as I pointed out earlier,
+ Bing sweeps or the Bing utility can be used for host discovery, but remember, you need to keep
+ in mind that, and this is very important in the context of a pen tester. When you're scanning
+ a network or a range of IPs where you're likely to have Windows systems, you really don't
+ want to rely on the ICMP echo or ICMP Bing sweep because Windows by default will block,
+ you know, ICMP echo requests. So the my point being is if you rely on this technique alone
+ or this particular tool alone, what will end up happening is you'll end up saying that
+ you're not able to discover any Windows systems. And this is a very common mistake that
+ beginners make. So how do they work with relation to ICMP, the protocol ICMP? So Bing sweeps
+ work by sending one or more specially crafted ICMP packets. And in this case, they are
+ type eight echo requests to a particular host or a, you know, a set of hosts, whether
+ you're talking about multiple IPs within a subnet. If the destination host replies with
+ an ICMP echo reply with the type set to zero, then the host is alive or online. And then
+ the pen utility tells you, yep, that host is reachable in the context of ICMP, which again,
+ just to remind you, is a transport is a transport layer protocol. The ICMP echo request and
+ the echo reply messages are used for the purpose of ping. These messages have specific
+ ICMP type and code values associated with them. So this is what a successful ping would
+ look like if the host was online. So if you take our position here, we're using the
+ pin utility, when we make, when we send a ping, or we just say ping 192.168.0.1, we're
+ essentially sending an ICMP packet with the, in this case, it's an echo request to the
+ type set to 8 and the code set to 0. And if that IP address or the host that again is using
+ that IP is online, it will respond with an ICMP echo reply with the type set to zero and
+ the code set to zero. And that tells us or rather the ping utility that yes, that host
+ is online. Alright, so the type field in the ICMP header indicates the purpose or function
+ of the ICMP message and the code field provides additional information or context related
+ to the type of message. So in the case of the ICMP echo request and echo reply, the
+ type value 8 represents echo request and the type value 0 represents echo reply. So
+ when a device sends an ICMP, when a device sends an ICMP echo request, it creates an ICMP
+ packet with type 8 and code zero. When the destination device receives the echo request
+ and responds with an echo reply, it creates an ICMP packet with the type 0 code zero.
+ So that begs the question, what if a particular host is offline? Do we get a response? Well,
+ when the host is offline or not reachable, the ICMP echo request message sent by the
+ ping utility will not receive a corresponding ICMP echo reply. The absence of a response
+ doesn't necessarily mean that the host is permanently offline. It could be due to various
+ reasons such as in such as network congestion, temporary unavailability or firewall settings
+ that block ICMP traffic. So the ping utility provides a quick and simple way to check the
+ reachability of a host, but it's important to interpret the results in the context of network
+ conditions and the host configuration. So this is, you know, if we try and visualize what
+ it would look like, let's say this is you or me and we have two IPs that we want to check
+ how we want to see if they're actually online, right? So for host day, we send an ICMP echo request,
+ you can see that's type 8 and we get a reply type zero. So we now know that that host
+ is online because you can see that it's green here. For host B, we send the same request
+ type 8, but we don't get a response and we know that that host is offline. However, keep
+ in mind, the nuances pertinent to the host configuration, specifically the operating system.
+ Because as I said, this is very important. If the target operating system is Windows or
+ the operating system running on the host is Windows, it will not reply and you may end
+ up thinking that that IP is dead or is not online. So please keep that in mind.
+ So with that being said now, we're going to take a look at what being sweeping is all about
+ and we're going to do that through the use of a practical lab. So this video should
+ have a live lab associated with it. So all you need to do is just start the lab and
+ it also has instructions that you can follow that cover various techniques. We're going
+ to be utilizing the same lab for the other or for the next video within the host discovery
+ section where we'll be exploring host discovery with Enmap. But all you need to do is just
+ fire up the lab. It'll open up a calendar next system within your web browser and I will
+ take it from there. So I'm going to switch over to my lab environment and I'll see you
+ there. All right. So I'm currently within the lab environment. And as you can see, you'll
+ be provided with a fully functional calendar next system and one other thing you'll be
+ provided with is a target IP address that we are supposed to scan. Now, before we do
+ any of that, remember the scope of this video is limited to ping sweeps and the tools we're
+ going to be utilizing are the ping utility and f ping just so that you understand what's
+ going on. So let's start off with a ping utility, right, which is said is a utility found
+ on most operating systems natively. So I'll open up a terminal and you know, if you've
+ used ping before, you know that using it is very, very simple. So let's say, again,
+ during, let's say we perform your pen test and we're only supposed to, you know, perform
+ a test on this particular IP again, just for the sake of this demonstration. So if I
+ wanted to check and see if it's online, I can just say ping and paste that IP in there.
+ Now in your case, because of the nature of the lab environment, your IP will be different.
+ So just keep that in mind. So I'll just hit enter and you can see that it sent the request
+ right over here. And we're not getting a response. Okay. No problem. This is exactly why
+ we're going through this video. Now, one other thing that you can do with ping is specify
+ the amount of, you can specify the amount of ICMP packets you want to send. So on Linux
+ or the Linux ping utility, you do that by saying hyphen C and then the number of ICMP packets
+ you'd like to send on windows when utilizing the ping utility, you just need to change
+ the C to a lowercase N and on Linux, it's just a lowercase C. So in this case, I'm sending
+ five ICMP echo requests. So you can see a little enter. Now, we're not getting a response
+ which again, could mean one or two things, right? Firstly, it could mean that this host
+ is indeed offline or secondly, it could, my ICMP echo request could be the ICMP echo request
+ I'm sending could be blocked. And that could either be because of the network and how it's
+ configured, the presence of a firewall or the host configuration, specifically the operating
+ system that is running on the host. So from this point of view, we'll get back to this
+ host here and you sort of see the disadvantages of, you know, just performing a simple ping
+ sweep. But what I want to show you is what's going on in the background, just to validate
+ what I covered in the slides in order to do this, what I'm going to do is I'm just going
+ to type in pseudo wire shock. And again, if you're following along, please just follow with
+ my configuration or the way I'm going to go about doing this because wire shock within
+ the lab environment can be a little bit tricky to get functional. So as you can see, it doesn't
+ show, it really doesn't give us the ability to capture traffic on our particular interface.
+ And in this case, if we use the IF config command, you can see that our primary interface
+ is ethernet one. So we can tell wire shock to launch with that particular interface. So
+ we'll just say ethernet one. And now it should show up, but we may get an error, which is
+ perfectly fine. So I'm just going to double click on ethernet one. So you'll get this
+ error, just hit OK, probably a couple of times. And it should start capturing the traffic.
+ So I'm now going to zoom in. So you can see exactly what's going on. And let's perform
+ our ping again to see whether the ICMP echo requests are indeed being sent. So I'm going
+ to just say ping and we'll do a standard ping here and we'll just say we'll paste in the
+ target IP. Again, remember, in your case, it's going to be different. And now we take a look
+ at wire shock. We can see there we are. We are sending the requests. And we're not receiving
+ a response or an ICMP echo reply. So let's just stop the traffic there. Okay, we'll
+ capture there. And first things first, let me just make sure that you can see the individual
+ columns. So that's ICMP, the length. And then of course, we have the info. So you can see,
+ if we click on the one of these ICMP echo request packets, there we are. We can see the OSI
+ module or the layers here. So starting from physical to data link network layer. So IP and then
+ the transport layer where we have ICMP. And you can see exactly what I told you in the slides.
+ The type is set to eight, which is a ping-ping request. And the code is set to zero. Now we should
+ receive a response, right? But based on what we've seen, it looks like this host is offline.
+ Now, is it really offline? Well, that's something that will have to debate or to actually verify.
+ So again, you can go ahead and try out, you can go ahead and try out changing or increasing the
+ amount of ICMP echo request packets. You are sending or limiting them to a specific number. So
+ for example, if I start the capture again with YShark. And again, remember, you might get this error,
+ which is perfectly fine. Doesn't really affect the functionality. But there we are. So there we go.
+ And that should be it. So I don't only send five requests, which is a great way of speeding up your
+ pings. So that's how to scan one particular IP. Now we'll return back to that to the target IP.
+ But if I wanted, for example, to scan, let's say every IP within the subnet that we're currently on.
+ So if I say I have config and we take a look at the network interface ethernet one and the i-net address
+ here. Now, please keep this in mind. In your case, this will be different. So just keep that in mind.
+ It really, really doesn't affect the demonstration. I'll be going through. But let's say we wanted to scan
+ every IP address within this subnet. Now you can see the net mask is 255, 255, 255.0, which means
+ the cider for this subnet is going to be 24, right? Which means there are about 256 IP addresses within
+ this subnet. If I wanted to use ping to do this, I could say ping. Let's send one to each. And in
+ after this, we would say, or just paste in the IP we had copied. In your case, it'll be different.
+ And I'll just change the two at the end to a zero to denote or to tell the ping utility that we
+ need to scan or we want to scan the entire subnet solid enter. Now, it's going to tell you that
+ you want to ping broadcast. Then yes, we're going to do that in certain cases because this is a
+ broadcast network. We will need to do that. But you can see there we are. It's going to try and
+ ping all of the IPs within that particular subnet. Now, in this particular case, that really
+ wasn't a good example. So I can say I have config and let's try this subnet right over here. That's
+ attached to the interface ethernet zero. Again, remember, in your case, the IP will be different. You
+ just need to replace it with with yours. And I'll just paste that in here. And I'll change the
+ 10 at the end to a zero to essentially tell the ping utility that we want to scan the entire subnet.
+ So there we are. And in this case, let's see if this is a broadcast network as well. If it is,
+ we can go back to be. So yeah, there we are. And there we go. And we'll begin that. And let's see
+ whether we're able to find any other active hosts on this network. All right. So we didn't get
+ anything here. Now, that's one of the disadvantages of relying on this particular technique. Because
+ firstly, I can tell you for a fact that the target IP address that you will be given in your case,
+ it'll be different is indeed online. Now, one other tool that you may want to that you may want to
+ use if you want to perform host discovery on an entire network or a subnet is F ping. All right.
+ So you can actually open up the man pages. F ping is just an improvement over ping. So there we
+ are. You can see F ping send ICMP echo request packets to network hosts. And as it says in the
+ description, F ping is a program like ping, which uses ICMP to determine if the target host is
+ responding. So F ping differs from ping in that you can specify any number of targets, which is
+ great. So for example, if I wanted to perform or if I wanted to use F ping here, and let's say,
+ we'll just take the example of the the subnet that we are connected to or the interface ethernet
+ one is connected to here. We can say F ping and I'll use the AG command. I'll explain what they
+ used for. And then I can just paste that in here, change the two at the end to a zero and 24
+ because of the subnet mask and the size of the subnet. And then I hit enter. And it's now going
+ to tell me all of the hosts online. And you can see it's going to give us some error messages
+ here telling us, you know, ICMP host and reachable. So these are all the IPs that are offline
+ on this network. So F ping does a phenomenal job of simplifying and making the ping sweep process
+ much more efficient. So one thing I forgot to do is let me go into my terminal preferences.
+ And if I go to display the scroll back line, I actually just want to have an infinite scroll back.
+ So I think there's a way I can do this here. So I think if I change that to zero, that should set it
+ to infinite scroll back, I think. So let's just go. Let me just configure that. All right. So I
+ have increased my scroll back in the terminal. So you can see all the results. But you can see the
+ command is fairly easy to run and we can run it on an individual host. Now remember, F ping is
+ still utilizing ICMP. So it's not really that there really isn't any difference from F ping and
+ ping. So before I go and run that again, let me open up the help menu to show you what the option A does.
+ So option A will show the targets that are alive, which is important, right? You can also use the
+ uppercase A to show targets by their address. And in terms of the G command, which should actually
+ be visible here. Let me see there we are. So G, this will generate a target list. So only if the
+ if no F option is specified. So this is essentially allows us to specify the subnet, right? So you
+ can see f ping G. This is the example here. I also have a couple of other options. For example,
+ the source IP address that will be very useful for stealth. So you can essentially spoof the source
+ IP address or make it look like the ICMP echo request are coming from another IP address,
+ which again is great for stealth. So one other really cool thing you can do to get rid of the
+ output that we were seeing for the host that were not reachable or offline is just perform a little
+ bit of Unix or Linux magic and just send the other output here to DevNall. And there we are now.
+ You'll have a clean list where you'll only see the IP addresses that are alive or online. So we'll
+ give this a couple of seconds to go through every IP address within that subnet. So there we are.
+ You can see that only these two IPs are active. And in our case, we know that one of them belongs to
+ the Calil Linux system that we're using. And again, remember in your case, this will be different. So
+ there's no other system on that network now. Does that mean that they know other, you know,
+ active host? Not really because if they are Windows host, they're probably blocking them. So
+ if we go back to our target IP address that we were provided and we just run the fpn command again.
+ So we say fpn, but now instead of using the g option, since we're only scanning one IP,
+ we can hit enter. And there we are. So we'll see whether it is indeed reachable. And in this case,
+ it's not telling us that it is reachable. Now why is this the case? Or why, you know, why are we
+ actually encountering this issue? The reason we're encountering this issue is because the target system
+ and we can confirm this using nmap. Now don't worry. I'll explain what this command does when we
+ get to the next video. But for example, we can use the nmap pn option, which skips host discovery.
+ And let's see whether that host is indeed up. So you can see with nmap, it says one host is up.
+ And as I had explained multiple times, the target is a Windows system. So why am I taking you through
+ this or showing you this as an example? The reason I'm walking you through this is because
+ I've seen a lot of beginners or junior pen testers rely on again, the pink sweep technique,
+ which is great. However, you need to also factor in the likelihood or the, you know, the variability
+ in the fact that a network is going to have Windows systems and the pink sweep should never be
+ relied upon. It's great for finding, you know, devices that are not blocking ICMP echo requests,
+ but when you're dealing with Windows systems, you need to have a much more nuanced approach.
+ All right. So you can actually see 993 filtered ports. So that's besides the point.
+ Now you can perform the same ICMP echo, pink sweep with nmap using the nmap sn option. So that's
+ a hyphen lowercase s and lowercase n. And now we'll just say, for example, yeah, so we'll just
+ paste in the target IP here. So there we go. And we enter and you'll see because of how this works,
+ it'll probably tell us that that host is down or it'll tell us it's not online. And that's because
+ nmap can also perform the ICMP pink sweep. So the reason why I showed you the technique that works
+ before that is because again, I just wanted to show you that nmap is not perfect. And you need to
+ know how to use it effectively to get realistic and accurate results. If you do not know how to use
+ nmap or these tools correctly, you may end up being a position where you know, you may not have
+ discovered a particular system or perform with a network mapping process as accurately and as
+ thoroughly as possible. With that being said, that brings us to the end of the practical demonstration
+ side of this video. All right. So now that we've taken a look at the first host discovery technique,
+ namely pink sweeps, we're now going to turn our attention to how to perform host discovery with
+ nmap, which we actually took a look at. And we're going to be using the same lab that we used in
+ this video. So with that being said, I hope you're excited. And in the next video, we get to get
+ our hands dirty with nmap. So I'll see you there.
+ [BLANK_AUDIO]

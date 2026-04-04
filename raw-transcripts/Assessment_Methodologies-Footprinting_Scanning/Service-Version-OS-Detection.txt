@@ -1,0 +1,211 @@
+ So in this video we're going to be taking a look at how to identify the services and the
+ versions of the services running on open ports.
+ So we're again building on what we took a look at in the previous video and as I mentioned
+ as well in the previous video, this is the natural progression or the natural next step
+ after identifying or after finding open ports on a particular host.
+ So the objective here is now to take everything that we've been able to identify or to learn
+ about the target network and the target systems or the hosts that are online and start to
+ learn a little bit more about what they're used for by means of the ports or the services
+ that they're running and in addition to that, what operating system they're running.
+ Why is this important?
+ All of this information comes into play when we'll be performing vulnerability assessment
+ or analysis and threat modeling.
+ So trying to find out whether any service has been misconfigured, whether any particular
+ service is vulnerable to a particular vulnerability is the operating system unpatched and trying
+ to look for our way in.
+ And of course, we'll be building on this in the enumeration course when we'll be taking
+ a look at how to extract even more information from these services and the open ports on
+ a target system.
+ So in this particular video, we'll be utilizing a lab environment, a live lab.
+ So this will be a completely new lab.
+ So we're not using the other lab we had used for quite a couple of videos.
+ So you just need to fire up the lab and you will be provided with terminal access within
+ your browser to a Calilanex system.
+ And this is going to be a very interesting lab because it'll sort of combine everything
+ we've learned thus far ranging from host discovery, report scanning, and then we'll take
+ a look at service version and operating system detection.
+ So I'm going to switch over into my lab environment and I'll see you there.
+ All right, so I'm currently within the lab environment.
+ And as you can see, you will be provided with access to a terminal interface on the
+ Calilanex system and it already has enmap installed.
+ Now the first step or first order of business is host discovery because we need to do that
+ manually now.
+ As in this lab, the target IP or target range will not be provided to you, which is actually
+ perfect.
+ This is the perfect way of testing your skills.
+ So in order to find out what the target range is, network range, that is, we are going
+ to need to run or type in the IF config command and take a look at the interface ethernet
+ one.
+ So let's just assume we've been assigned to perform a pen test on this particular network.
+ In your case, this will be different.
+ And we can see the net mask right over here that tells us that we're dealing with a fairly
+ small network.
+ So the cider value will be 24.
+ And if we use the IPAS command, and we take a look at the interface ethernet one right
+ over here, we can see that it provides us with the subnet range right over here.
+ So pretty much we can begin with host discovery.
+ So we'll run the SN command or the ping scan command right over here.
+ And then we'll just type in the IP address that is assigned to the interface ethernet one.
+ Keep that in mind that yours will most likely be different.
+ And we'll just scan the entire subnet to see what's currently active.
+ So let enter.
+ And there we are.
+ And we can see that we have the primary gateway.
+ So that's most likely the router.
+ And then we have a system called target one.
+ And that has an IP of 192, 31, 214, and three.
+ And then we have the calendar next system that we are using.
+ So these are all the devices within the network.
+ And we really only have one target here.
+ So that's perfect.
+ And this is what host discovery would look like, of course, with many more host in the
+ real world.
+ But we'll just copy this value.
+ And we can now begin taking a look at the process of performing port scanning.
+ And then consequently service version detection and operating system detection to see what
+ type of information we can identify.
+ So to begin with, I will perform a quick port scan.
+ And I will just use the sin scan or the stealth scan as it were.
+ We don't need to skip host discovery unless we find a particular issue.
+ But we can see that we really don't need to provide anything else.
+ We can scan the default in-map port range, which is a thousand of the most commonly used
+ ports.
+ So we'll just run the scan as is and let's hit enter.
+ And here we are.
+ So we can see that all 1,000 scan ports on target one are closed, which is a little bit interesting
+ here.
+ And we may need to scan all the entire port range.
+ So this is sort of showing you what I had mentioned previously in the port scanning video
+ that it is always recommended.
+ It's always good practice to scan the entire TCP port range.
+ And it is always recommended that you do that for UDP ports as well.
+ So I'll also utilize the timing template T4.
+ As I said, I'll be explaining the timing templates in its own video.
+ But for now, let's just use T4 here and I'll hit enter.
+ All right, the scan is done.
+ And now since all 65,535 ports are closed, we can see that these are the only open ports
+ that are on the target system or on this particular system.
+ And this is one of the things that I wanted to highlight.
+ So you're not always going to be in a position where you'll find host or systems with common
+ services.
+ There may be instances like this.
+ So given the port numbers and the fact that the basic service detection here, and I
+ say basic because when you're performing a standard port scan, the service detection
+ is limited to the typical assignment of the port and what services typically found on
+ that port.
+ And the next logical step now is to try and identify what services are running on this
+ port.
+ And the way we do that within map is by performing a service version detection scan.
+ And that can easily be done by, we'll use the previous command by specifying after the
+ since scan specification, hyphen S and uppercase V.
+ All right, so that service version detection and we'll just hit enter now.
+ And that's going to take slightly longer than the initial scan without service version
+ detection.
+ And that's because actual enumeration needs to be done with each of those services and
+ each of those ports that are currently open to identify what versions or what services
+ are running.
+ So you can now see that once we have performed the service version detection scan, we have
+ a new column in the results.
+ Firstly, the service column now tells us accurately what services are running on each
+ of these ports.
+ We can see that we have a MongoDB server, which is a non relational or no SQL database as
+ if you will.
+ That's running on spot 6421.
+ And we have the exact version of MongoDB 2.0 as it says here, 2.6.10.
+ So what a pen test they would do from this point on is take all of this or note all of
+ this down.
+ And then when they get to the exploitation phase, they would try and assess or try and see
+ whether any of these services are misconfigured or are vulnerable to a particular exploit and
+ would then try and exploit the system by means of one of these services.
+ So that's just a very basic stripped down example of what would happen, but you can see
+ we also have a memcache server running on port 41288 TCP, of course.
+ And we have VSFTPD running on port three, sorry, running on that's VSFTPD 3.0.3 running
+ on port 55413. And the service info or the service version detection scan also gives us
+ a little bit of output here in terms of the service info where it says the OS is most
+ likely a Unix based operating system.
+ So based on what we're seeing here, it's very likely that we're dealing with a Linux
+ system or maybe BSD for that matter, which brings us to the next point.
+ And that is how can we possibly tell what operating system is running on the target.
+ Well, we can do that with end map using its own option.
+ And in this case, the scan option is can be specified, the operating system detection
+ option can be specified using an uppercase also hyphen, uppercase O for operating system
+ detection.
+ And we also want to combine it with the SV option or service version detection option
+ because the services tie into correctly identifying the type of operating system.
+ And by the way, this also applies to windows as well.
+ So we'll let enter and give that a couple of seconds.
+ All right, the end map scan is done or the operating system detection scan is done.
+ And as we can see here, end map isn't able to conclusively tell us what we're dealing
+ with.
+ However, if you take a look at the TCP IP fingerprint, you can see that in its current format,
+ I'm pretty sure that is running a version of Linux or a Linux distribution, but it isn't
+ able to tell us or give us an exact OS match for this particular host.
+ Now, that's no cause for alarm.
+ It just means that we need to be very cognizant of how we're performing operating system detection.
+ And in this particular case, we can take advantage of the end map scripting engine.
+ Now, that is something we'll be exploring in the next video.
+ So let me dive a little bit deeper into service version detection and operating system detection
+ because there are a couple of other commands that can be run.
+ For example, when running the operating system detection scan or when using the operating
+ system detection option, we can go a step further by specifying a corresponding argument
+ that will tell end map to perform or to try and detect the operating system aggressively.
+ So essentially telling end map to focus or to try and identify the operating system.
+ And so after the O command, we say OS scan and we utilize the guess option.
+ So we're essentially telling or making end map guess the operating system or aggressively
+ or more explicitly, if you will, and we'll now it enter.
+ And based on that, it'll take again, a little bit longer than some of the other scans just
+ given what we're asking end map to do here.
+ So we're going to give this a couple of seconds.
+ All right, so now that we've told end map to try and guess the operating system aggressively,
+ you can see under the MAC address, it'll say aggressive operating system guesses.
+ And here it will try and list out the version of the kernel and not really the distribution.
+ So you can see there's a very high chance that the kernel version is 2.6.3.2.
+ That's 96% probability, and then we have other probabilities here.
+ So it looks like a balance between 3.2 to 4.9.
+ And again, I must reiterate that this is referring to the kernel.
+ In the case of Windows, it'll most likely tell you the version of Windows.
+ And can even go as far as telling you the build and release versions.
+ So for example, Windows Server 2012 R2, so on and so forth.
+ Hopefully we'll be able to explore this with other videos or labs in this course.
+ But that is how you can do that.
+ Now in the event you're not getting accurate service version information or service version
+ detection, you can also do the same for the service version detection scan,
+ where immediately after the service version option here that is specified,
+ we can also specify the version intensity by saying version intensity.
+ All right, and we then need to assign a value.
+ So the intensity level ranges from 0 to 9.
+ The higher the intensity level increases the possibility of correctness or makes the
+ essentially ensures that whatever service versions are being displayed there,
+ are as accurate as NMAP is able to ascertain.
+ So for example, if we went with one of the highest levels, which is 8,
+ let's see whether that changes the service detection as well as the service version detection
+ or the information displayed therein.
+ So I'll now hit enter.
+ And again, the more we tell NMAP to be more aggressive and more accurate,
+ the longer the scan is going to take.
+ So we'll give this a couple of seconds as well.
+ All right, so we have now ran our very holistic comprehensive service version detection
+ and operating system detection scan.
+ And you can see that the services haven't changed, which actually makes sense,
+ because NMAP rarely provides inaccurate results.
+ The only information we really can't get or ascertain concretely is what Linux distribution
+ is running on the target system.
+ Now, this sort of goes into the realm of enumeration, which as I mentioned,
+ we will be exploring in another course in the next course after this one.
+ But we're going to be taking a look at the NMAP scripting engine in the next video
+ at a very basic level with the same lab to see whether we can find the distribution,
+ the Linux distribution and even the version of the Linux kernel that is running on this
+ target system.
+ So thus far, we've been able to enumerate quite a lot of information.
+ And that brings us to the end of the practical demonstration side of this video.
+ All right, so that is how to perform service detection, service version detection
+ and operating system detection at a very rudimentary level with NMAP.
+ And now that we've done that, we're going to be exploring the NMAP scripting engine
+ and how it can be used in aid of enumeration, at least at a very basic level,
+ because again, this is something we'll be covering in its own course.
+ But more primarily or more interestingly, we'll be using the same lab in the next video
+ and we'll be trying to see whether we can utilize some NMAP scripts with the NMAP scripting
+ engine to try and see whether we can identify the operating system or distribution, the
+ Linux distribution running on the target system within the lab environment.
+ With that being said, that's going to be it for this video and I'll be seeing you in
+ the next video.

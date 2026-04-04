@@ -1,0 +1,63 @@
+ Host Discovery with Enmap. In this video, we're going to be taking a look at how to discover
+ systems or hosts on a network that you are connected to. So again, we're now going to assume
+ that you're performing a pen test on an internal network and your first order of business is to
+ discover all the devices on that network. How can this be done? This can be done through the use
+ of Enmap. More specifically, we're going to be taking a look at how to perform a ping sweep or a
+ ping scan with Enmap in order to discover the active or the host that are currently on
+ the target network that you're currently connected to. So I'll be demonstrating this or I'll be
+ performing this on my own local network via my Calilinux virtual machine. You can also do this
+ on your own local network just to try and see if you can discover devices that are connected to
+ your local network. And yeah, so I'm just going to switch over to my Calilinux VM and we can get started.
+ All right, so I'm currently on my Calilinux VM and my first objective is to identify my current
+ IP address, which I can do by typing in the command IPAS or IPA. And you can see under the
+ interface ethernet zero. In your case, it might be different. My IP address is 192.168.2.190.
+ But this also provides me with the subnet, you know, of the network that I'm currently on.
+ And you can see it also provides you with the net mask of the network here. So we can perform
+ an Enmap ping scan on all of the IP addresses within this particular subnet. So before we do that,
+ I'm just going to open up the man pages for Enmap. If you're not familiar with Enmap, Enmap stands
+ for NetworkMapper. It is an open source tool used for network exploration and security auditing.
+ And it was designed to rapidly scan large networks. And you know, it really is the Swiss Army knife
+ when it comes down to, you know, identifying devices or hosts on a network, performing port scans,
+ you know, also performing service enumeration, et cetera, et cetera. So the option we are looking
+ for right now or that we're going to be using is the SN option. Let me see if I can find it here.
+ The SN option is the no, the no port scan option. So this option tells Enmap not to perform a port scan
+ because remember, we're trying to identify, you know, the list of systems on this network before we
+ start individually targeting them or performing a port scan on them. So this will only print out
+ the available hosts that responded to the host discovery probes. And this is an often known
+ or often referred to as a ping scan or a ping sweep. The way this works is it'll essentially
+ the SN option consists of an ICMP echo request. A TCP sin, a sin packet is sent to port 443,
+ a TCP packet, you know, packet is sent to port 80 and an ICMP timestamp request by default.
+ We're executed by non-privileged user. Only sin packets are sent using the connect call. So we
+ need to run this with the pseudo, you know, the pseudo command because it requires root privileges.
+ So in order to do this, I'm going to say pseudo enmap and SN and based on your own network,
+ you need to specify the subnet. So in my case, the subnet is 192.168.2.04/24. So I'll let enter
+ and let this will take a couple of seconds. There we are. So it's discovered three devices on my local
+ network. So firstly, we have my router or my default gateway. So you can see that this is the IP address
+ of my router. It's a Xiaomi router. It also provides me with the MAC address. In this case, it doesn't
+ provide me with the MAC address of the router, but you know, it actually resolves the name to the
+ manufacturer. And then we have, yeah, it actually provides it to, it actually provides that here. So
+ Xiaomi electronics. So that's the MAC address there. We then have the second system, which has an
+ IP address of 192.168.2.2. And the MAC address tells us that this is, this is the motherboard is
+ essentially manufactured by Asrock. This is my Windows workstation. And then this is the IP address
+ of the Calilinac system or my Calilinac system. So it scanned 256 IP addresses and only three devices
+ are up. So as a penetration tester, this is something that you should always be doing. You should
+ always try and discover, you know, devices on the network that you're targeting. You can then
+ copy all of these IPs and you can then move on to the next phase, which is performing a port scan
+ on each of them in order to identify, you know, services running on the target. And then of course,
+ you can move on to exploitation. Now when performing host discovery, you can also perform a host discovery
+ using a tool called net discover. So by just typing net discover here, it doesn't look like it's
+ installed. So I need to get it installed. So pseudo apt-get install net discover. And I'll just use the
+ Y option to get it installed. Net discover works by sending ARP requests, which essentially resolve
+ Mac addresses to IP addresses and vice versa or vice versa, if you will. So we can use net discover
+ and we can specify the interface. So ethernet zero and then the network range or the subnet. So 192.168.2.0.4/24.
+ In this case, it looks like that's not working. We need to run it with pseudo. There we are. So now it's
+ working. You can see now it's going to discover. It essentially discovers the same devices we were
+ able to discover with end map. This is just another tool that you can use. But the technique that
+ is used to discover devices that are currently on the local network are different. In this case,
+ net discover utilizes ARP requests. So fairly simple to understand. All right. So that concludes the
+ practical demonstration side of this video. Okay. So now that we've identified the IP addresses of
+ systems on a local network, we can now move on to performing port scanning with end map. So we're
+ going to take a look at how to use end map to identify open ports and the services that are running
+ on these open ports. And we'll also be taking a look at the different types of end map scans that
+ can be run based on the target that you're trying to perform the port scan on. So I'll be seeing
+ you in the next video.

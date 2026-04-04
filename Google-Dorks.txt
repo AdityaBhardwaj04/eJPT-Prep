@@ -1,0 +1,221 @@
+ Google Docs. In this video, we're going to be taking a look at the process of utilizing
+ Google Docs or Google hacking, as it's known as by hackers and penetration testers, to
+ essentially identify information pertinent to a target. And in this case, we're going
+ to be primarily focusing on domains as our targets, right? So we're essentially going
+ to be taking it out to utilize search filters, Google search filters, to find exactly what
+ we're looking for. This will include specific subdomain, specific files associated with the
+ target. Like maybe we wanted to find, you know, PDF files for that are publicly available
+ for a particular domain, etc, etc. You get the idea, you'll actually see what this looks
+ like when we get started. So again, I'm going to be utilizing my Cali Linux VM. And of course,
+ you can follow along if you want to as well. Just remember, be very careful with what you
+ actually engage with, because as you'll see, there is quite a lot of content you can find
+ online that is unsecured and could be potentially useful as, you know, as a penetration tester.
+ So let me just switch over. Alright, so I am back on my Cali Linux system. And we can
+ get started. So I'm just going to open up Google because that's what we're dealing with.
+ And then, you know, we'll actually walk through it, right? So there we are, Google.com.
+ So let's say our target is ione.com. So, you know, a standard person who is unenlightened
+ might just type in ione.com, right? Fairly simple. So we type in ione.com, you can see we
+ have ione.com here. They're linked in page Twitter. Okay, that's looking okay. But, you
+ know, this is really not giving me information that might be useful to me, right? With regards
+ to this particular domain. So let's say I wanted to limit all results to this particular
+ domain to do that. I can utilize the site operator. And I'm just going to zoom in here. So I'll
+ say site colon ione.com. Alright, now you'll see what will happen. So as you can see, it
+ will now limit limit all results to specific, it'll limit all the results to the domain ione.com.
+ But not just that. It'll also show you subdomains for this particular domain here. So you can
+ see we have my dot ione.com. We have ione.com here. These are all the pages or categories
+ for the ione.com website. So you can see we have blog careers. So we are already starting
+ to actually identify potentially interesting pages and not just that, but potentially interesting
+ subdomains. Like for example, they have courses dot ione.com, they have community dot ione.com,
+ so on and so forth. But this is still very wide with regards to the scope, right? We can
+ pretty much go through all of these pages and identify subdomains that might be interesting
+ like this one here, although I'm not telling you to do that. But let's say we wanted to look
+ for specific specific results and we want to limit it to ione.com. But let's say within
+ the website title or within the website URL, let's say we were looking for an admin panel.
+ Well, we could say in URL. So that's the next search filter. We can say admin. Will this
+ show us an admin panel? Well, it shows us a Microsoft 365 teams admin page, which looks
+ like a course. Nothing to do with admin. Let's see if we can find anything there. We have
+ another page here. But yeah, we pretty much don't have anything there. So that's a bummer.
+ So we can see we have the forum. By the way, we can also change this to forum. If we
+ are looking for a 90 forum, we can just type in in URL forum. And there we go. We get
+ links pertinent to, you know, the actual search, the search queries we have provided. So
+ you can see that the forum is community. I need.com. So we've been able to identify that
+ conclusively. Now, let's say we were looking for things that are a little bit interesting.
+ What if we wanted to enumerate subdomains via Google? Well, we could do that. And the
+ way we can do that is by saying site and we then use the wildcard symbol or the asterisk.
+ And we say site colon asterisk and then dot I need.com. This will not show I need.com,
+ but it'll show subdomains for I need.com. So let enter. And as you can see now, now we're
+ getting somewhere. So we have my dot I need.com courses. I need.com. So this is essentially
+ what sublist was doing. It was essentially utilizing docs for all the search engines to limit
+ the results to subdomains. And these are, of course, subdomains that have been indexed
+ by Google. Now, you may be thinking to yourself, well, aren't these the subdomains that,
+ you know, I need is exposed by their own choice? Well, that's true. That is the case.
+ But in some cases, companies can become very sloppy and they may expose a subdomain to
+ the internet that, you know, they probably don't want to expose any many cases. Some companies
+ don't even know that these subdomains are accessible via Google. So let's take a look
+ and let's see. Oh, looks like we have the same remote desktop one there. We let's take
+ a look at some of the other ones. Okay, we have shopped on any courses. We've already seen
+ that. But you know, we still aren't getting anything interesting. Nothing interesting
+ so far. So let's try and make this a little bit. Let's try and make our search a little
+ bit more refined. So I can say in URL, we can say maybe admin. Let's say we're looking
+ for an ad subdomain that, you know, has admin in its URL. In this case, that might not
+ be very useful. So we can use the in title operator or filter. That will essentially limit
+ all the results to subdomains with admin within the actual site title. So I'll let enter.
+ And we have a sales admin, which looks like the subdomain is STG, ACP or INI. This looks
+ like a CRM. So you can already see that just by, you know, utilizing the Google search engine
+ and, you know, utilizing Google docs, we can start finding subdomains, you know, manually.
+ And of course, this is something that sublister would do. But it's very important that you
+ learn how to do this yourself. Now, why am I saying that? Well, let's say we wanted to
+ find, we can say, let's limit it to subdomainsofinie.com, but we wanted to find files. So
+ we can say file type. And then we specify the type of file. So let's say PDFs, right?
+ So you can start to see that now it's going to limit the results to, you know, subdomains
+ that have PDFs or pages or subdomains with pages that have PDF. So in this case, it looks
+ like we have a diagram here, network diagram. Okay. Okay. Interesting. Interesting. Let's
+ try and limit this maybe to sales. Let's see. Oh, nothing there. Nothing there. So nothing
+ useful there. And we say CRM maybe. Okay. Nothing there. Maybe marketing. Nothing there.
+ Okay. So you can see that we probably need to make our search query a bit more specific
+ or, you know, we pretty much do not have anything. We didn't get anything returned by Google.
+ So let's try and limit this to XLS X files or Excel spreadsheet files. Nothing there.
+ Okay. That's good. Maybe PDF. We've already done PDF. So can we say documents? So doc or
+ doc X? Nothing there. Maybe zip. I believe zip still works or dot zip, but you get the idea.
+ So we can limit it to specific files. So if we say, you know, PDF for maybe X, we can
+ say file type call on XLS X. And instead of searching for subdomains, we just search
+ for, you know, we limit the results to I need.com. In this case, nothing there. So maybe doc X.
+ Okay. So Google is of course detected that we are making too many requests. Good on them.
+ We are making too many requests. Taxes, taxis. I believe that's all the taxis I can see
+ there. So okay. That looks like it's working. So yeah. Nothing there. All right. So that is
+ how to essentially, you know, limit or how to perform subdomain and enumeration manually.
+ Now one other thing that, you know, we can do, for example, if we're looking for information
+ regarding, you know, employees, for example, we can say sites, I need.com. And then we can
+ say employees. So we can enter a standard search query here. So we can say site I need.com
+ employees. And you can see we get results based on the actual keyword that we specified
+ there. So, you know, if we were trying to look for employees or individuals that work
+ at I need, this would be one of the ways we can do it. So you can see that you can limit
+ it to what information you're looking for specifically. So there we are. We can also
+ say maybe, let's see, I need.com maybe instructors. And this will probably display there we are.
+ So we have the instructors page. So you get the idea. You can pretty much search for whatever
+ you're looking for by utilizing Google docs. Now, let me take you through a couple of examples
+ that might not be too good to show you. But if we were looking maybe for sites with directory
+ listing enabled, we can use the in title search filter and specify that within the title
+ we're looking for index off. All right. So this is a common vulnerability within web
+ servers. So if you're familiar with how web servers work, if you've ever set one up, there
+ is a misconfiguration called directory listing. It's not really a misconfiguration. But
+ you really, really want to have this open or running on a production site. The reason
+ for that is because it allows users to view the contents of that directory. So in this
+ case, it looks like we have a couple of sites that are hosting probably pirated movies.
+ So I wouldn't recommend clicking on that. And you can see that nothing else there. It's
+ not displaying anything else there. So next we have a couple of other sites. There we go.
+ But yeah, you get the idea first to show you how this works. If I click on maybe this looks
+ like a government website. So index of data, that's probably secured. But let's click
+ on that. No, it isn't. So it looks like they have data that's publicly exposed. I'm not
+ really sure what this data is. It looks like yeah, I'm not going to click on that. Anyway,
+ this is publicly available accessible information. But again, I'm just doing this for educational
+ purposes. There are a couple of other searches we can perform that I haven't covered here.
+ But let's say we wanted to try and find an older version of a website. This is very important
+ because companies can modify websites and are constantly making changes to website. So
+ if you wanted to see what a website looked maybe five months ago or maybe one year ago,
+ you can use the cache operator and then specify the site itself. So cache.ini.com. And we'll
+ give this a couple of seconds. And again, looks like I have the same issues of boats.
+ Okay. Do I see any more boats there? Verify. Okay. We'll probably allow us to do that. So
+ there we are. So that'll display the Google web cache for any.com. And in this case, it looks
+ like we don't have any, you know, we, this is pretty much the latest version. We can
+ also utilize the way back machine. The way back machine is a site that stores older
+ versions of websites. It essentially takes a snapshot of a website after a fixed period
+ of time and it stores those snapshots. So I can say HTTPS.ini.com. And it's going to take
+ a second. There we are. So it's taken snapshots all the way from 1999. So we can see the
+ earliest version of this website. So I'll click on the snapshot maybe on the 9th of February.
+ This is very close to when I was born, which is kind of scary, actually. But there we are.
+ Let's see how the website looks. It looks like he's saying, welcome to the great web of
+ China. Okay. I'm guessing that's before I actually set it up for its current use case.
+ Let's see how we looked in 2006. So let's see how we looked on August 3rd. This is really
+ cool. So the snapshot was taken 2200 hours. Let's click on that one there. All right. This
+ is 2006. So I'm expecting it to be. Hmm. Well, that snapshot doesn't really make any sense.
+ Let's take a look at a more recent one. Maybe 2016. Right. That's probably where things started
+ getting really interesting. So maybe March the 12th 2016. All right. So we can start to see
+ how the website looked then. Okay. So you can see we already have a title. We have a CCIE
+ training. So I'm just going to give this a second. A couple of seconds to load up. All right.
+ So if you ever wanted to know how a site looked in 2016, like for example, I need.com. This
+ is this is how it looked like. So the way back machine is really cool, because you know,
+ it gives you a sort of a historical view of what a website looked like. Let me show you
+ something even cooler than that. I'll show you what hackasploit.org looked like during
+ its inception. So hackasploit.org. I know that we really had a very, very bad theme around
+ right around 2018 when I first set the site up. So let's take a look at April the 20th, 2018.
+ Not really sure what to expect, but this had a different title. Hackasploit cyber security.
+ Okay. Let's see what that looked like because I think I've even forgotten that myself. So
+ yeah, we'll just give this a couple of seconds, because it needs to fetch that content and
+ then of course render it so that we can view the web page. All right. So this is how hackasploit.org
+ looked. Nothing, nothing too different, but the theme definitely has changed, but you
+ can sort of get an idea as to how this would be useful. So a good example of this is
+ I'll give you a personal example or personal analogies. When I was performing a pen test
+ for a company that I can't name, they had, you know, information that was, you know, potentially
+ useful for attackers on one of, you know, on an older version of this site, probably a few,
+ you know, probably four or five years in the past. And they thought that that information
+ was, you know, not accessible by anyone. And, you know, with the way back machine, we
+ could go ahead and view it. And there was a lot of, you know, sensitive information that
+ was leaked. So you can definitely take a look at the way back machine to, you know, get
+ a historical view of what the website looked like. And of course, that's not just why you
+ should be doing it. It's because older version of website might have potentially important
+ information like email addresses, contact information, you know, et cetera. So let's head back
+ over to Google.com. And I'll probably explore a few more Google docs that we can use or
+ that you can use rather if you're ever trying to find interesting stuff. So another example
+ of this is, let's say we wanted to see if some website has inadvertently, you know, listed
+ or, you know, save or expose the directory that has passwords. You know, a lot of people
+ do that. So we can, for example, say in URL. And in this case, we can say of user file.txt.
+ And you can already see that a few sites have them. So, for example, this one here, which
+ is just an IP address. And they probably have this exposed on the internet. And that means
+ that there's a login form here. There's probably the password, the passwords are probably
+ leaked on this page. I'm not going to get into that because again, that'll be sort of
+ going over what I'm allowed to do. But it looks like we have another one here. And it looks
+ like the same site. Interesting, very, very interesting. Let's change this around. I think
+ there's another one we can use. So we can say in URL password.txt or maybe in title
+ password.txt. So it looks like we have a couple of sites that have leaked their password.txt
+ file on the internet. Let's take a look at this one here. That's the Etsy password file.
+ And hopefully these individuals or the owners of this website here haven't inadvertently
+ leaked this information to the public. But there you go. You can see that there is password
+ information or at least use the names for a specific domain here. But you get the idea.
+ You can do a lot with Google Docs. Now I've not covered all of the most important ones
+ because I'm really focused on passive enumeration or passive information gathering. One of the
+ greatest resources for whenever you're trying to utilize Google Docs or perform Google
+ hacking is the Google hacking database, right, which is owned by offensive security, the
+ parent company that owns and develops Kali Linux. So this is a database of Google Docs that
+ can allow you to find specific information. So for example, in this case, this will essentially
+ this Google doc can be used to find files that contain juicy information. So these are
+ government sites. So you can see we have site, gov.whatever, in title index of because
+ directory listing is enabled and the file type is CSV. So we can actually test this out.
+ Let's see if we actually find some juicy files, which of course we will because people don't
+ take the time to secure their stuff. So there we are. A lot of sites here. These all look
+ like government sites for different governments. And as I said, I'm not going to be going through
+ this. But you can see that they're all being leaked because directory listing is enabled.
+ Most of these are WordPress sites, which makes a lot of sense because WordPress can be
+ quite hard to lock down. But yeah, you can also limit this to, you know, you can specify
+ additional keywords to find what you're looking for. So maybe you can say passwords. There
+ we are. And in this case, you know, with that will limit it to, you know, any of the any URL
+ with the gov.prefix, you know, and yeah, so you can utilize the Google hacking database
+ to search for to find specific information. So let's take a look at a couple of others.
+ That might be potentially interesting. These are the latest ones here. Let's run a few
+ filters. So let's say we're looking for files containing passwords probably. There we
+ are files containing passwords. We can then utilize these, these particular docs or, you
+ know, search filters to look for files that contains that containing passwords. So, you
+ know, we can use this one, for example, here, or maybe this one here. Let's see whether
+ we able to find any credentials that might have been leaked. There we are. You can see
+ that we might have a few here. So this looks like potentially interesting website. And
+ that is probably won't check them because I don't want to do that. But yeah, you can do
+ a lot of stuff with the Google search engine through the use of Google docs. I've just
+ gone through some of the most interesting ones that you can do from the perspective of
+ a penetration tester, you know, legally speaking sort of limiting the results to a particular
+ URL or a particular title or particular domain or subdomain. So definitely take a look
+ at the Google hacking database. As I said, you know, this will this is pretty much one
+ stop shop. If you ever trying to find potentially interesting files or potentially incriminating
+ our files that, you know, company might not have secured with regards to their website.
+ So definitely take a look at this, especially if they have a WordPress site, then you
+ can limit this again by using the filled option to a particular content management system.
+ Or you can just perform a search, maybe like WordPress. There we are. And in this case,
+ you know, we can also limit this to maybe WordPress. There we are. And these are all the
+ Google docs for WordPress. So you can try and find WordPress, you know, WordPress config
+ backup files. This is this is this is something that I've used before. So let me just take
+ a step back here. So, you know, sites that have taken a backup of the WordPress config file
+ and have not deleted that backup. If you're not familiar with it, the WordPress config file
+ pretty much contains credentials to the mySQL database. So, you know, this could be potentially
+ damning for a particular company. But yeah, that concludes the practical demonstration
+ side of this video. All right. In the next video, we're going to be exploring the process
+ of harvesting email addresses through publicly available sources or databases with a tool
+ called the harvester. So I'll be seeing you in the next video.

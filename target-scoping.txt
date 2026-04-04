@@ -1,0 +1,75 @@
+ Hello everyone and welcome. In this video we're going to be taking a look at target scoping.
+ So giving an understanding as to what scope means in the context of penetration testing
+ and more specifically in the context of information gathering or reconnaissance. So to kick things
+ off, what are the objectives of this particular video? Well by the end of this video or lesson
+ you will understand what target scoping means in a penetration test and more importantly,
+ how to identify what is in scope and what is out of scope. So if you're familiar with
+ pen testing, if you've worked as a pen tester, then you should already have an understanding
+ of what scope is and what in scope is and what out of scope is and what it means for you as a pen
+ tester. If not, that's the objective of this video. So to get things going, we need to understand
+ exactly what target scoping is technically, right? So what is target scoping? Well, target scoping is
+ the process of defining exactly what systems, networks or indeed applications, you as a pen tester
+ are allowed to test. So we're looking at this in the context of an overall, you know, of a pen test as a whole.
+ So the key point here is that in a penetration test or in conducting a penetration test,
+ you're not testing everything you can find. What you're going to be testing is typically laid out
+ in a letter of engagement, more specifically the rules of engagement where the scope is laid out. So
+ what this means for you or what the scope means is it pretty much tells you what you're supposed to
+ test and what you're not supposed to test. If you're whether, if you've ever taken part in a bug
+ bounty, you know, regardless of the organization or the company, they typically have an in scope
+ and an out of scope, essentially telling you what you can test and what you can't, what is out of scope.
+ So fundamentally in the context of information gathering or reconnaissance, scoping answers one
+ simple question. And that question is what exactly or what specifically am I allowed to collect
+ information about? So again, I'm limiting this particular discussion to just information gathering.
+ No, and the broader context of a pen test scope also applies by telling you what you can target,
+ what systems you can target, what networks you can target, etc. So what are some common types of
+ targets, right? Now, during reconnaissance, I'm going to use the word reconnaissance changeably
+ with information gathering, but it's essentially referring to the same thing. But I just wanted to make
+ that clear. In any case, during reconnaissance, the targets are usually defined in one or more
+ of the following ways. So you have domain-based targets. So think of the web or web application
+ websites. So you have domains like example.com, example.net.local is also a local site. So it doesn't
+ really count, but you get the idea. And a domain, a domain-based scope may include the primary domain,
+ but more importantly, more commonly, I should say subdomain. So you may have something like male.example.com,
+ admin.example.com. So the company can essentially specify or tell you, hey, I want you to perform a test
+ on these specific subdomains and not on the primary domain or on the primary domain and these
+ specific subdomains. And the subdomains could also be out of scope. So it's very important to understand
+ that. Anyway, with that being said, we then have your classic IP-based targets. And in the case
+ of IPs, you'll typically have a single IP address. So you'll be told, test this particular host,
+ it has this IP address or you can be told or you can be provided or a network range can be
+ provided to you or can be part of can be in scope, which means you're supposed to test the entire
+ network range or any of the systems within that network range. And IP-based scopes are common in
+ internal or lab-based environments or cloud-based environments, I should say. So what are the other
+ types of targets in addition to your standard domain-based and IP-based targets? Well, you have
+ application-based targets. So examples would be a specific web application. It can also be a mobile
+ application, a login portal or an API endpoint if we're being even more specific. So a company
+ can again tell you to test their website or their web application, but specifically their admin
+ panel or the admin portal. And in this case, reconnaissance focuses on that application only or
+ on that endpoint only, not the entire server or not the entire web application. We then have scope,
+ so I've already explained it. You should understand it by now, but when we talk about in-scope and
+ out-of-scope, in the case of in-scope, these are the assets or targets that you're allowed to.
+ And again, this is in the context of information gathering or reconnaissance. If you extend it to
+ other phases of the pen-testing lifecycle, it applies accordingly. So in the context of information
+ gathering in-scope refers to assets that you're allowed to collect information from, scan,
+ and/or enumerate. And out-of-scope, these assets that you must not interact with or stuff that is
+ out-of-bounds. And examples would be third-party services. That's quite common for companies to
+ tell you, hey, we have a couple of third-party services, or we're using a couple of third-party
+ solutions, and they are out-of-scope. External domains that are not listed in scope, systems owned
+ by another organization. So that's very, very common when you when talking about stuff that is
+ out-of-scope. You'll typically see examples like these. So that brings us to a very important
+ question, and that is why scoping matters. Why does it matter for you? Well, in the context of
+ information gathering or reconnaissance, it's all about collecting useful information, but not
+ collecting all information. And without proper scoping, you may scan a relevant host, which ultimately
+ means the upshot being that you're going to waste time, right? And you may miss the actual target,
+ and your results become noisy and confusing. In essence, you're dealing with quite a lot,
+ and it then becomes a black box pen test or a red dem operation. And a well-defined scope keeps
+ your reconnaissance focused, efficient, and relevant to later stages. So you just have a scope,
+ and this is something that's very important for you to define with a company if they're not
+ entirely sure. You need to be able to sort of explain that. You need to specify exactly what we
+ want to test, and what we don't want to test. And there's multiple reasons, or there's a multitude
+ of reasons for why something at a specific point of time should be in scope, and why something shouldn't,
+ it should be out of scope. Key point here, just before we end this video, is that once you've signed
+ the LOE, and subsequently the rules of engagement, you cannot back out of that, or you cannot test
+ something that is out of scope once it has been defined legally or in black and white. So it's very
+ important that you understand that a scope is legally binding. And if you go outside of that,
+ depending on the outcome, you can be liable for any damage caused by that, or just reaching those
+ specifications. In any case, that brings us to the end of this video, and I will be seeing you in
+ the next video.
